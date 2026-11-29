@@ -442,7 +442,7 @@ dialog{background:var(--sheet);color:var(--ink);border:1px solid var(--glb);back
 .car-dots{position:absolute;right:26px;bottom:22px;display:flex;gap:6px;z-index:3}
 .car-dots button{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.55);padding:0;transition:.25s}
 .car-dots button.on{width:24px;background:#fff}
-.car-arrow{position:absolute;bottom:14px;width:32px;height:32px;border-radius:50%;z-index:3;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.car-arrow-off{position:absolute;bottom:14px;width:32px;height:32px;border-radius:50%;z-index:3;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .car-arrow.l{right:124px}.car-arrow.r{right:86px}
 @media(max-width:860px){.car-arrow{display:none}.car .ad{min-height:300px;padding:22px}.car .ad::after{background:linear-gradient(0deg,rgba(22,20,44,.85) 0%,rgba(22,20,44,.35) 55%,rgba(22,20,44,.05) 100%)}.car-dots{right:50%;transform:translateX(50%);bottom:12px}}
 @media(max-width:860px){.car .hero{padding-bottom:40px}}
@@ -463,6 +463,46 @@ dialog{background:var(--sheet);color:var(--ink);border:1px solid var(--glb);back
 .pbx .two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pbx label.f{margin:0 0 5px}
 @media(max-width:860px){.fp-list{grid-template-columns:1fr}}
+
+.car-track{cursor:grab;user-select:none;-webkit-user-select:none}.car-track.drag{cursor:grabbing}.car-arrow,.car-arrow-off{display:none!important}
+.car-track img,.car-track .bgimg{-webkit-user-drag:none}
+@media(max-width:860px){.car .ad .blurhalf{left:0;right:0;top:30%;bottom:0;width:auto;-webkit-mask-image:linear-gradient(to top,#000 50%,transparent);mask-image:linear-gradient(to top,#000 50%,transparent)}}
+
+/* dark-mode fixes for pieces that had hard-coded light backgrounds */
+.result{background:rgba(27,143,150,.12);color:var(--ink);border:1px solid rgba(27,143,150,.25)}
+.result.wait{background:rgba(255,200,60,.16);color:#8a6200;border-color:rgba(255,200,60,.35)}
+.banner{background:rgba(255,200,60,.2);border-color:rgba(255,200,60,.4);color:#6d5300}
+.pill,.possl,.slot,.slot .th,.chip,.wn,.seg,input[type=color]{background:var(--chipbg);color:var(--ink)}
+.slot.on{background:rgba(27,143,150,.18);border-color:var(--teal)}
+.slot.multi .th{background:rgba(255,200,60,.2)}
+.seg button{color:var(--mute)}.seg button.on{background:var(--on);color:var(--onfg)}
+.sb{background:var(--soft)}
+@media(prefers-color-scheme:dark){
+  .result{background:rgba(95,217,208,.12);border-color:rgba(95,217,208,.28)}
+  .result.wait{background:rgba(255,209,102,.14);color:#ffd166;border-color:rgba(255,209,102,.3)}
+  .banner{background:rgba(255,209,102,.14);border-color:rgba(255,209,102,.3);color:#ffd166}
+  .item .t small,.item .t b,.s-body b,.rate-row,.rec,.phase,.show,.v-app{color:var(--ink)}
+  .item .t small{color:var(--mute)}
+}
+/* elements on pastel/butter backgrounds always keep dark text */
+.mt,.pk-v,.pk-opt.on,.pk-opt.on span,.short.dark,.short.dark *{color:#1c1a2e}
+.pk-opt{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+.pk-opt.on{background:var(--butter);color:#1c1a2e}
+.moment span[style*="1c1a2e"]{color:#1c1a2e}
+
+/* same button size on every banner slide */
+.hero .row .btn.butter{font-size:13px;padding:11px 18px}
+.car .hero .row,.car .ad .row{margin-top:18px}
+/* collapsible comeback folders (Content) */
+.cdet{margin-bottom:12px}.cdet .rcb{padding-top:4px}
+.cdet .cgrid,.cdet .pgrid{margin-bottom:6px}
+.cdet summary:hover .chev{background:var(--tile)}
+.rcp .chev{background:var(--tile);border:1px solid var(--glb);box-shadow:inset 0 1px 0 var(--glh)}
+/* See more / Show less */
+.morebtn{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 4px;padding:13px 24px;border-radius:99px;font-size:14px;font-weight:800;color:#1c1a2e;background:linear-gradient(180deg,#f3f7a8,#e2e87a);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),0 10px 22px rgba(0,0,0,.2);transition:.2s}
+.morebtn i{font-style:normal;background:#1c1a2e;color:#f3f7a8;border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;padding:0 7px;font-size:12px}
+.morebtn svg{transition:transform .25s}.morebtn.up svg{transform:rotate(180deg)}
+.morebtn:hover{transform:translateY(-2px)}
 </style>
 </head>
 <body>
@@ -582,7 +622,7 @@ const LANGS={
 };
 
 LANGS.id.dict={
-"Calendar":"Kalender","Fan project":"Fan project","No fan projects yet.":"Belum ada fan project.","View info":"Lihat info","See details":"Lihat detail","Start supporting":"Mulai support",
+"Calendar":"Kalender","See more":"Lihat lainnya","Show less":"Tutup","Fan project":"Fan project","No fan projects yet.":"Belum ada fan project.","View info":"Lihat info","See details":"Lihat detail","Start supporting":"Mulai support",
 "Know a fan project that is not listed? Tell the editor in Playground, LOOP POSTBOX.":"Tahu fan project yang belum terdaftar? Kabari editor lewat Playground, LOOP POSTBOX.",
 "If you spot a missing group, unit, or solo schedule, a fan project that has not been listed, or have an idea to improve the site, let us know. Your messages will go straight to the editor and stay private.":"Kalau kamu menemukan jadwal grup, unit, atau solo yang belum ada, fan project yang belum terdaftar, atau punya ide untuk memperbaiki situs, kabari kami. Pesanmu langsung masuk ke editor dan tetap privat.",
 "Project name":"Nama project","e.g. Renjun welcome event":"mis. Penyambutan Renjun","Member":"Member","Venue / location":"Venue / lokasi","Venue":"Venue","City":"Kota","Start date":"Tanggal mulai","End date (optional)":"Tanggal selesai (opsional)","Link (info or poster)":"Link (info atau poster)","Organizer account (optional)":"Akun penyelenggara (opsional)",
@@ -862,18 +902,21 @@ async function fillYtTitles(){
 let fCT="yt",fCM="all";
 const relTitle=id=>{const r=RELS().find(x=>x.id===id);return r?r.title:id};
 const relOrder=()=>{const L=RELS().slice();return L.sort((a,b)=>(b.active?1:0)-(a.active?1:0)||new Date(b.release_at||0)-new Date(a.release_at||0))};
+const openCG=new Set();
 function pContent(){
   const keep=x=>fCM==="all"||memOf(x).includes(fCM);
+  const fold=(r,n,unit,inner)=>`<details class="rcp cdet" data-cg="${esc(r.id)}" ${openCG.has(r.id)?"open":""}><summary><div style="flex:1;min-width:0">${memTag(r)}<div class="rt">${esc(r.title)}</div><div class="muted">${esc(r.album||"")}${r.album?" · ":""}${n} ${unit}${n===1?"":"s"}</div></div><span class="chev">⌄</span></summary><div class="rcb">${inner}</div></details>`;
   const groups=relOrder().map(r=>{
-    if(fCT==="yt"){const L=ytAll().filter(c=>c.release===r.id&&keep(c));return L.length?`<div class="cgrp"><b>${esc(r.title)}</b><span class="muted">${L.length} video${L.length===1?"":"s"}</span></div><div class="cgrid">${L.map(ytCard).join("")}</div>`:""}
+    if(fCT==="yt"){const L=ytAll().filter(c=>c.release===r.id&&keep(c));return L.length?fold(r,L.length,"video",`<div class="cgrid">${L.map(ytCard).join("")}</div>`):""}
     const L=momentsAll().filter(m=>relOf(m)===r.id&&keep(m));
-    return L.length?`<div class="cgrp"><b>${esc(r.title)}</b><span class="muted">${L.length} photo${L.length===1?"":"s"}</span></div><div class="pgrid">${L.map((m,i)=>{const c=PAL[[0,3,1,5,4,2,6][i%7]];return `<div class="moment" style="--c:${c}"><img src="${esc(phSrc(m.src))}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></div>`}).join("")}</div>`:""}).join("");
+    return L.length?fold(r,L.length,"photo",`<div class="pgrid">${L.map((m,i)=>{const c=PAL[[0,3,1,5,4,2,6][i%7]];return `<div class="moment" style="--c:${c}"><img src="${esc(phSrc(m.src))}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></div>`}).join("")}</div>`):""}).join("");
   return `${banner()}<div class="top"><div><h2>Content</h2><p>Official videos and photos, grouped by comeback.</p></div></div>
   <div class="tabs"><button class="tab ${fCT==="yt"?"on":""}" data-ct="yt">YouTube</button><button class="tab ${fCT==="ph"?"on":""}" data-ct="ph">Photos</button></div>
   ${memChips(fCM,"cm")}
   ${groups||'<div class="empty">Nothing here yet for this filter.</div>'}`;
 }
 async function afterContent(){
+  $$("details[data-cg]").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)openCG.add(d.dataset.cg);else openCG.delete(d.dataset.cg)}));
   $$("[data-ct]").forEach(b=>b.onclick=()=>{fCT=b.dataset.ct;render()});
   $$("[data-cm]").forEach(b=>b.onclick=()=>{fCM=b.dataset.cm;render()});
   await fillYtTitles();
@@ -957,20 +1000,27 @@ function carHtml(){
   </div></div>`;
   const ad=x=>`<div class="ad"><div class="bgimg" style="background-image:url('${esc(x.img)}');background-position:${x.fan?"center":"right 20%"}"></div><div class="blurhalf"></div><div>${x.fan?'<span class="tag">FAN PROJECT</span><br>':""}<h2>${esc(x.title)}</h2>${x.text?`<p>${esc(x.text)}</p>`:""}${x.url?`<div class="row"><a class="btn butter" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a></div>`:""}</div></div>`;
   const slides=[first,...ex.map(ad)],n=slides.length;
-  return `<div class="car" id="car" data-n="${n}"><div class="car-track" id="cart">${slides.join("")}</div>${n>1?`<button class="car-arrow l" data-car="-1" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="car-arrow r" data-car="1" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><div class="car-dots" id="card">${slides.map((_,i)=>`<button data-cd="${i}" class="${i?"":"on"}" aria-label="Slide ${i+1}"></button>`).join("")}</div>`:""}</div>`;
+  return `<div class="car" id="car" data-n="${n}"><div class="car-track" id="cart">${(n>1?[...slides,slides[0]]:slides).join("")}</div>${n>1?`<div class="car-dots" id="card">${slides.map((_,i)=>`<button data-cd="${i}" class="${i?"":"on"}" aria-label="Slide ${i+1}"></button>`).join("")}</div>`:""}</div>`;
 }
 let carTimer=null;
 function carInit(){
   clearInterval(carTimer);const tr=$("#cart");if(!tr)return;const n=+$("#car").dataset.n;if(n<2)return;
-  const go=i=>{i=(i+n)%n;tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"})};
-  const cur=()=>Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));
-  const dots=()=>$$("#card button").forEach((d,i)=>d.classList.toggle("on",i===cur()));
-  tr.addEventListener("scroll",()=>{clearTimeout(tr._t);tr._t=setTimeout(dots,60)},{passive:true});
-  $$("[data-car]").forEach(b=>b.onclick=()=>{go(cur()+ +b.dataset.car);reset()});
+  const W=()=>Math.max(1,tr.clientWidth),cur=()=>Math.round(tr.scrollLeft/W());
+  const go=i=>tr.scrollTo({left:i*W(),behavior:"smooth"});
+  const dots=()=>{const c=cur()%n;$$("#card button").forEach((d,i)=>d.classList.toggle("on",i===c))};
+  const wrap=()=>{if(cur()>=n){tr.style.scrollSnapType="none";tr.style.scrollBehavior="auto";tr.scrollLeft=0;requestAnimationFrame(()=>{tr.style.scrollSnapType="";tr.style.scrollBehavior=""})}};
+  tr.addEventListener("scroll",()=>{dots();clearTimeout(tr._t);tr._t=setTimeout(wrap,120)},{passive:true});
   $$("[data-cd]").forEach(b=>b.onclick=()=>{go(+b.dataset.cd);reset()});
-  let paused=false;const reset=()=>{clearInterval(carTimer);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;carTimer=setInterval(()=>{if(!paused&&document.visibilityState==="visible"&&$("#cart"))go(cur()+1)},6000)};
-  ["pointerdown","touchstart","mouseenter"].forEach(ev=>tr.addEventListener(ev,()=>paused=true,{passive:true}));
-  ["pointerup","touchend","mouseleave"].forEach(ev=>tr.addEventListener(ev,()=>{paused=false;reset()},{passive:true}));
+  let paused=false,drag=null;
+  const reset=()=>{clearInterval(carTimer);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;carTimer=setInterval(()=>{if(!paused&&document.visibilityState==="visible"&&$("#cart")){if(cur()>=n)wrap();go(cur()+1)}},6000)};
+  /* mouse drag for desktop (touch already swipes natively); autoplay always moves to the right */
+  tr.addEventListener("pointerdown",e=>{paused=true;if(e.pointerType!=="mouse"||e.button)return;drag={x:e.clientX,l:tr.scrollLeft,m:false};});
+  addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;if(!drag.m&&Math.abs(dx)>5){drag.m=true;tr.style.scrollSnapType="none";tr.style.scrollBehavior="auto";tr.classList.add("drag")}if(drag.m)tr.scrollLeft=Math.max(0,drag.l-dx)});
+  const end=e=>{if(drag&&drag.m){const dx=(e&&e.clientX!=null?e.clientX:drag.x)-drag.x,b=Math.round(drag.l/W()),to=Math.max(0,b+(dx<-50?1:dx>50?-1:0));tr.style.scrollSnapType="";tr.style.scrollBehavior="";tr.classList.remove("drag");go(to);tr._nc=1;setTimeout(()=>tr._nc=0,60)}drag=null;paused=false;reset()};
+  addEventListener("pointerup",end);addEventListener("pointercancel",end);
+  tr.addEventListener("click",e=>{if(tr._nc){e.preventDefault();e.stopPropagation()}},true);
+  tr.addEventListener("mouseenter",()=>paused=true);tr.addEventListener("mouseleave",()=>{if(!drag)paused=false});
+  tr.addEventListener("dragstart",e=>e.preventDefault());
   reset();
 }
 function pHome(){
@@ -1069,13 +1119,16 @@ const iosUrl=a=>a.ios||`https://apps.apple.com/search?term=${encodeURIComponent(
 const appLink=a=>a?(OS_==="ios"?iosUrl(a):OS_==="android"?playUrl(a):(a.site||a.ios||playUrl(a))):"";
 const vBtns=a=>[a.site&&["Website",a.site],a.ios&&["App Store",a.ios],["Google Play",playUrl(a)]].filter(Boolean).map(([l,u],i)=>`<a class="btn sm ${i?"ghost":""}" href="${esc(u)}" target="_blank" rel="noopener">${l}</a>`).join("");
 const openBtn=(a,l="Buka aplikasi")=>a&&a.url?`<a class="btn sm" href="${esc(a.url)}" target="_blank" rel="noopener">${l}</a>`:`<span class="btn sm dis">Link coming soon</span>`;
+let vsMore=false;
 function pStream(){
+  let left=vsMore?1e9:5,total=0;
   const votes=D.votes.filter(verified);
   const shows=[...new Set(votes.map(v=>v.show))];
   const activeCount=n=>votes.filter(v=>v.apps.includes(n)&&vStatus(v)==="ongoing").length;
   const keep=v=>(fApp==="all"||v.apps.includes(fApp))&&(fStat==="all"||vStatus(v)===fStat);
   const blocks=shows.map(sh=>{
-    const ph=votes.filter(v=>v.show===sh&&keep(v)).sort((a,b)=>a.start_date.localeCompare(b.start_date));
+    const ph0=votes.filter(v=>v.show===sh&&keep(v)).sort((a,b)=>a.start_date.localeCompare(b.start_date));
+    total+=ph0.length;const ph=ph0.slice(0,Math.max(0,left));left-=ph.length;
     if(!ph.length)return"";
     const all=votes.filter(v=>v.show===sh),apps=[...new Set(all.flatMap(v=>v.apps))];
     return `<div class="show"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b style="font-size:16px">${esc(sh)}</b><div class="chips">${apps.map(a=>`<span class="chip">${esc(a)}</span>`).join("")}</div></div></div>
@@ -1096,11 +1149,11 @@ function pStream(){
   <section class="h">Voting schedule</section>
   <div class="tabs">${[["all","All"],["ongoing","Live"],["upcoming","Upcoming"],["ended","Ended"]].map(([k,l])=>`<button class="tab ${fStat===k?"on":""}" data-s="${k}">${l}</button>`).join("")}</div>
   <div class="tabs"><button class="tab ${fApp==="all"?"on":""}" data-a="all">All apps</button>${VAon().map(a=>`<button class="tab ${fApp===a.name?"on":""}" data-a="${esc(a.name)}">${esc(a.name)}</button>`).join("")}</div>
-  <div class="list">${blocks||'<div class="empty">No events for this filter.</div>'}</div>
+  <div class="list">${blocks||'<div class="empty">No events for this filter.</div>'}</div>${total>5?`<button class="morebtn${vsMore?" up":""}" data-vm="1" aria-expanded="${vsMore}"><span>${vsMore?"Show less":"See more"}</span>${vsMore?"":`<i>${total-5}</i>`}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`:""}
   ${streamRecap()}
   <p class="muted" style="margin-top:14px">Live, upcoming and ended status is calculated automatically from the dates. This site is only a directory: voting happens in the official apps. Final results appear once the official announcement is entered.</p>`;
 }
-function afterStream(){bindTz();recBind();$$("[data-s]").forEach(b=>b.onclick=()=>{fStat=b.dataset.s;render()});$$("[data-a]").forEach(b=>b.onclick=()=>{fApp=b.dataset.a;render()})}
+function afterStream(){bindTz();recBind();$$("[data-vm]").forEach(b=>b.onclick=()=>{vsMore=!vsMore;const y=scrollY;render();if(!vsMore){const t=$(".tabs");t&&t.scrollIntoView({block:"start"})}else scrollTo(0,y)});$$("[data-s]").forEach(b=>b.onclick=()=>{fStat=b.dataset.s;render()});$$("[data-a]").forEach(b=>b.onclick=()=>{fApp=b.dataset.a;render()})}
 
 const cal={y:+todayKey().slice(0,4),m:+todayKey().slice(5,7)-1,sel:todayKey(),mem:"all"};
 let schTab=store.get("schtab","cal");if(!["cal","fp"].includes(schTab))schTab="cal";
