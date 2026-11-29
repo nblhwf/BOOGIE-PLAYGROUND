@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DREAMLOOP — NCT DREAM hub: groups, solos, every era</title>
 <meta name="description" content="DREAMLOOP: fan-made NCT DREAM hub. Track MV views, stream, vote, schedule, and content for the group and every member.">
-<meta name="theme-color" content="#1c1a2e">
+<meta name="theme-color" content="#fbfbfe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060608" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta property="og:title" content="DREAMLOOP">
 <meta property="og:description" content="Track, stream, vote and follow every NCT DREAM and member activity.">
 <meta property="og:image" content="assets/hero.jpg">
@@ -303,6 +305,164 @@ dialog{margin:auto}dialog.sheet{padding:0;width:min(440px,calc(100vw - 32px));he
 .an{position:relative;background:#f6f7fb;border-radius:16px;padding:12px 14px}.an.new{background:#fff;box-shadow:inset 0 0 0 1.5px #f2b5c8}.an.new::after{content:"NEW";position:absolute;top:10px;right:12px;font-size:10px;font-weight:800;color:#e8336d;letter-spacing:.6px}
 .an small{display:block;font-size:11px;color:var(--mute);font-weight:700;margin-bottom:3px}.an b{display:block;font-size:14px;padding-right:34px}.an p{margin:4px 0 0;font-size:13px;line-height:1.55;color:var(--ink)}.an a{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:800;color:var(--teal,#1b8f96)}
 .bp-f{border-top:1px solid #eef0f4;background:#fafbfd;padding:12px 16px 14px;font-size:12px;color:var(--mute);line-height:1.5}.bp-b{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}.bp-b .btn{width:auto}.bp-on{display:none;font-size:12px;color:#0b7a55}
+
+/* ======================================================================
+   DREAMLOOP glossy (liquid-glass) layer. Light by default, near-black in dark.
+   Everything above stays; this block only restyles it.
+   ====================================================================== */
+:root{
+  color-scheme:light;
+  --ink:#1c1a2e;--mute:#5b5f78;--line:rgba(120,130,190,.18);--bg:#fbfbfe;--panel:transparent;
+  --onfg:#fff;--on:#1c1a2e;
+  --gl:linear-gradient(150deg,rgba(255,255,255,.86),rgba(255,255,255,.5));--glb:rgba(255,255,255,.95);--glh:#fff;--gls:rgba(70,80,140,.14);
+  --tile:rgba(255,255,255,.78);--sheet:rgba(255,255,255,.62);--chipbg:rgba(255,255,255,.8);--chipbd:rgba(255,255,255,.95);
+  --soft:rgba(120,130,190,.12);--okbg:#dff3ea;--okfg:#1c8a5e;--acc:#e8336d;
+  --shadow:0 18px 50px rgba(70,80,140,.16);
+}
+@media(prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --ink:#f4f4fc;--mute:#aeb1cf;--line:rgba(255,255,255,.12);--bg:#060608;
+  --onfg:#15131f;--on:#f4f4fc;
+  --gl:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.05));--glb:rgba(255,255,255,.2);--glh:rgba(255,255,255,.4);--gls:rgba(0,0,0,.55);
+  --tile:rgba(255,255,255,.12);--sheet:rgba(14,14,18,.6);--chipbg:rgba(255,255,255,.1);--chipbd:rgba(255,255,255,.18);
+  --soft:rgba(255,255,255,.1);--okbg:rgba(60,200,140,.22);--okfg:#7be8b4;--acc:#ff7aa8;--rasp:#ff7aa8;--teal:#5fd9d0;
+  --shadow:0 18px 50px rgba(0,0,0,.6);
+}}
+html{background:var(--bg)}
+body{background:var(--bg);background-image:radial-gradient(700px 420px at 0% -8%,rgba(255,127,179,.10),transparent 60%),radial-gradient(700px 420px at 100% 0,rgba(127,166,255,.10),transparent 58%),radial-gradient(600px 400px at 40% 110%,rgba(223,233,79,.08),transparent 60%);background-attachment:fixed;color:var(--ink)}
+@media(prefers-color-scheme:dark){body{background-image:radial-gradient(700px 420px at 0% -8%,rgba(232,51,109,.07),transparent 60%),radial-gradient(700px 420px at 100% 0,rgba(74,109,255,.06),transparent 58%),radial-gradient(600px 400px at 40% 110%,rgba(22,181,174,.05),transparent 60%)}}
+.app{background:var(--sheet);border:1px solid var(--glb);box-shadow:inset 0 1.5px 1px var(--glh),var(--shadow);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);border-radius:36px}
+.side,.right{border-color:var(--line)}
+/* glass surfaces */
+.card,.item,.s-card,.v-app,.show,.rate-row,.rec,.pk-row,.rcp,.rcp-c,.wn,.pwa-m,.empty,.zoombar,.possl,.slot,.sbig,.stage,.an,.hero-photo+*,.cal button.day,.stars button{
+  background:var(--gl);border:1px solid var(--glb);box-shadow:inset 0 1.5px 1px var(--glh),0 12px 30px var(--gls);
+  backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7)}
+.card,.s-card,.v-app,.show,.rcp,.rcp-c{border-radius:26px}
+.item{border-radius:20px}
+.empty{border-style:solid}
+.item .d,.stars button,.favb,.badge,.chip,.bar,.sb,.cal button.day,.rcp .chev{background:var(--soft)}
+.item .d{border-radius:14px;background:var(--tile);border:1px solid var(--glb)}
+.cal button.day{box-shadow:inset 0 1px 0 var(--glh);background:var(--tile)}
+.cal button.day.sel,.tab.on,.chips button.on,.mchips button.on,.stabs button.on,.seg button.on,.langsw button.on,.nav a.on,.stars button.on{background:var(--on);color:var(--onfg);border-color:transparent}
+.cal button.day.today{border-color:var(--teal)}
+.badge.ok{background:var(--okbg);color:var(--okfg)}.badge.warn{background:rgba(255,200,60,.25);color:#a67800}.badge.bad{background:rgba(232,51,109,.18);color:var(--acc)}.badge.teal{background:rgba(27,143,150,.18);color:var(--teal)}
+@media(prefers-color-scheme:dark){.badge.warn{color:#ffd166}}
+.tab,.chips button,.mchips button,.stabs button,.favb,.bell,.langsw,.btn.ghost,input[type=text],select,textarea,.pbx textarea,.pbx input[type=text],.pbx input[type=date],.pk-opt{
+  background:var(--chipbg);border:1px solid var(--chipbd);color:var(--ink);box-shadow:inset 0 1px 0 var(--glh),0 6px 14px var(--gls);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.mchips button{box-shadow:inset 0 1px 0 var(--glh),0 6px 14px var(--gls)}
+.langsw button{color:var(--mute);background:transparent}.langsw button.on{color:var(--onfg)}
+.bell{border-radius:50%;width:44px;padding:0}.bdot{border-color:var(--bg)}
+.btn{background:var(--on);color:var(--onfg);border-radius:99px;box-shadow:0 8px 18px var(--gls)}
+.btn.butter{background:linear-gradient(180deg,#f3f7a8,#e2e87a);color:#1c1a2e;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),0 8px 18px rgba(0,0,0,.2)}
+.btn.glass{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.45)}
+.dlb,.btn[style*="--rasp"]{color:#fff!important}
+.top h2,.hero h1,.hero p,.hero .tag{color:#fff}
+.tag{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45)}
+.stat .v{letter-spacing:-.6px}
+.bar i{background:linear-gradient(90deg,#1b8f96,#f48fb1,#e8336d)}
+.bar{background:var(--soft)}
+/* banner + page headers: half blurred photo */
+.top,.hero{border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),0 18px 40px rgba(40,40,90,.25);border-radius:32px}
+.hero{min-height:320px}
+.hero::before,.top::before{filter:none}
+.hero::after{background:linear-gradient(90deg,rgba(22,20,44,.8) 0%,rgba(22,20,44,.35) 48%,rgba(22,20,44,0) 78%)}
+.hero .blurhalf{position:absolute;left:0;top:0;bottom:0;width:62%;z-index:-1;backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);-webkit-mask-image:linear-gradient(to right,#000 55%,transparent);mask-image:linear-gradient(to right,#000 55%,transparent)}
+.top::before{filter:blur(7px) saturate(1.1)}
+.top::after{background:linear-gradient(90deg,rgba(22,20,44,.84),rgba(22,20,44,.5) 62%,rgba(22,20,44,.3))}
+.top .pill,.top select{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top select option{color:#1c1a2e}
+.hero-photo{display:none}
+.hero .row .btn.butter{font-size:14px;padding:13px 24px}
+/* ticker strip: black glossy */
+.ticker{background:linear-gradient(180deg,#38346a,#15132e);border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 10px 24px rgba(20,20,60,.35)}
+/* countdown: plain glass (no colour) */
+.count{background:var(--gl);color:var(--ink);border:1px solid var(--glb);box-shadow:inset 0 1.5px 1px var(--glh),0 12px 30px var(--gls);backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7)}
+.count::after{display:none}
+.count .n div{background:var(--tile);border:1px solid var(--glb);box-shadow:inset 0 1px 0 var(--glh)}
+.count>div:first-child{color:var(--acc);opacity:1!important;font-weight:800;letter-spacing:.4px}
+/* results cards: smaller, fully visible boxes */
+.vr2{grid-auto-columns:140px;gap:10px}
+.rc2{min-height:136px;height:136px;border-radius:24px;border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),0 10px 24px var(--gls)}
+.rc2 .no{font-size:36px}
+.rc2 .sh{font-size:15px}.rc2 .ap{font-size:10.5px}
+.yt .th,.moment{border:1px solid var(--glb);box-shadow:0 8px 20px var(--gls)}
+.moment{border-width:5px;border-color:var(--glb);border-radius:20px;background:var(--gl)}
+.short{border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 12px 26px var(--gls)}
+.pk-hero{background:linear-gradient(160deg,#1c1a2e,#2b2750);border:1px solid rgba(255,255,255,.2)}
+.sales-l{background:linear-gradient(160deg,#1c1a2e,#2b2750)}
+/* sidebar nav: flat glass pill for the active item, with icons */
+.nav a{border-radius:18px;height:48px;padding:0 16px;font-size:15px;font-weight:700}
+.nav a svg,.mobnav a svg{flex:none}
+.nav a i{display:none}
+.nav a:hover{background:var(--soft)}
+.nav a.on{background:var(--tile);color:var(--ink);border:1px solid var(--glb);box-shadow:inset 0 1px 0 var(--glh),0 6px 14px var(--gls)}
+.nav a.on svg{color:var(--acc)}
+.brand b,.wm b{color:var(--acc)}
+/* phone: floating glass bar */
+@media(max-width:860px){
+  .app{background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0}
+  .mtop{background:transparent}
+  .mobnav{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));border-radius:32px;height:64px;padding:0 9px!important;align-items:center;gap:0;
+    background:var(--gl);border:1px solid var(--glb);box-shadow:inset 0 1.5px 1px var(--glh),0 16px 36px var(--gls);backdrop-filter:blur(26px) saturate(1.8);-webkit-backdrop-filter:blur(26px) saturate(1.8)}
+  .mobnav a{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;width:40px;height:40px;padding:0!important;font-size:0!important;border-radius:50%;color:var(--mute);background:transparent!important;box-shadow:none!important}
+  .mobnav a.on{width:auto;height:46px;padding:0 14px!important;border-radius:23px;font-size:13px!important;font-weight:800;color:var(--ink);background:var(--tile)!important;border:1px solid var(--glb);box-shadow:inset 0 1px 0 var(--glh),0 6px 14px var(--gls)!important}
+  .mobnav a.on svg{color:var(--acc)}
+  main{padding-bottom:120px}
+  .vr2,.mchips,.yts,.moments{padding-bottom:16px}
+  .mchips{padding-top:4px;padding-bottom:16px;margin-bottom:2px}
+  .mright{margin-top:14px}
+  .toast{bottom:96px}
+  .hero{min-height:300px;padding:22px}
+  .hero::after{background:linear-gradient(0deg,rgba(22,20,44,.82) 0%,rgba(22,20,44,.4) 45%,rgba(22,20,44,0) 78%)}
+  .hero .blurhalf{left:0;right:0;top:28%;bottom:0;width:auto;-webkit-mask-image:linear-gradient(to top,#000 50%,transparent);mask-image:linear-gradient(to top,#000 50%,transparent)}
+}
+/* page spacing: chips -> cards */
+.mchips{padding:4px 2px 14px;margin-bottom:4px}
+.tabs{margin-bottom:16px}
+.list{gap:12px}
+.cgrp{margin:10px 0 8px}
+dialog{background:var(--sheet);color:var(--ink);border:1px solid var(--glb);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6)}
+@media(prefers-color-scheme:dark){dialog{background:#101015}.an{background:rgba(255,255,255,.08)}.an.new{background:rgba(255,255,255,.14)}.bp-f{background:rgba(255,255,255,.04);border-color:var(--line)}.bp-x{background:rgba(255,255,255,.12)}}
+.stage{background:repeating-conic-gradient(var(--soft) 0 25%,transparent 0 50%) 0 0/20px 20px}
+.toast{background:var(--on);color:var(--onfg)}
+.legend,.muted,.stat .l,.stat .s{color:var(--mute)}
+/* ---- hero carousel ---- */
+.car{position:relative;border-radius:32px}
+.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:32px;-webkit-overflow-scrolling:touch}
+.car-track::-webkit-scrollbar{display:none}
+.car-track>*{flex:0 0 100%;scroll-snap-align:center;min-width:0}
+.car .hero{margin:0}
+.car .ad{position:relative;min-height:320px;border-radius:32px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:34px;isolation:isolate;border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),0 18px 40px rgba(40,40,90,.25)}
+.car .ad .bgimg{position:absolute;inset:0;z-index:-3;background:#1c1a2e center/cover}
+.car .ad::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(22,20,44,.86) 0%,rgba(22,20,44,.5) 50%,rgba(22,20,44,.1) 100%)}
+.car .ad .blurhalf{position:absolute;left:0;top:0;bottom:0;width:62%;z-index:-2;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(to right,#000 55%,transparent);mask-image:linear-gradient(to right,#000 55%,transparent)}
+.car .ad h2{font-size:clamp(28px,4vw,46px);line-height:1;letter-spacing:-1.4px;margin-bottom:10px}
+.car .ad p{max-width:440px;opacity:.92;font-size:14px;line-height:1.55}
+.car .ad.poster{background-position:right}
+.car-dots{position:absolute;right:26px;bottom:22px;display:flex;gap:6px;z-index:3}
+.car-dots button{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.55);padding:0;transition:.25s}
+.car-dots button.on{width:24px;background:#fff}
+.car-arrow{position:absolute;bottom:14px;width:32px;height:32px;border-radius:50%;z-index:3;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.car-arrow.l{right:124px}.car-arrow.r{right:86px}
+@media(max-width:860px){.car-arrow{display:none}.car .ad{min-height:300px;padding:22px}.car .ad::after{background:linear-gradient(0deg,rgba(22,20,44,.85) 0%,rgba(22,20,44,.35) 55%,rgba(22,20,44,.05) 100%)}.car-dots{right:50%;transform:translateX(50%);bottom:12px}}
+@media(max-width:860px){.car .hero{padding-bottom:40px}}
+/* ---- fan project cards ---- */
+.fp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.fp{display:flex;gap:14px;padding:12px;border-radius:28px;background:var(--gl);border:1px solid var(--glb);box-shadow:inset 0 1.5px 1px var(--glh),0 12px 30px var(--gls)}
+.fp .ph{flex:none;width:96px;height:132px;border-radius:20px;background:var(--c) center/cover;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;overflow:hidden}
+.fp .ph img{width:100%;height:100%;object-fit:cover}
+.fp .bd{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.fp .mem{align-self:flex-start;background:var(--c);color:#1c1a2e;font-size:10px;font-weight:800;padding:4px 9px;border-radius:99px;letter-spacing:.4px}
+.fp h4{font-size:16px;line-height:1.2}
+.fp .ln{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700}.fp .ln svg{flex:none;width:14px;height:14px}
+.fp .by{font-size:11px;color:var(--mute);font-weight:600}
+.fp .btn{align-self:flex-start;margin-top:auto}
+.seg2{display:flex;padding:4px;border-radius:99px;background:var(--gl);border:1px solid var(--glb);box-shadow:inset 0 1.5px 1px var(--glh);margin-bottom:14px;gap:2px;max-width:420px}
+.seg2 button{flex:1;padding:10px 0;border-radius:99px;font-size:13px;font-weight:700;color:var(--mute)}
+.seg2 button.on{background:var(--on);color:var(--onfg);font-weight:800;box-shadow:0 6px 14px var(--gls)}
+.pbx .two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pbx label.f{margin:0 0 5px}
+@media(max-width:860px){.fp-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -422,6 +582,12 @@ const LANGS={
 };
 
 LANGS.id.dict={
+"Calendar":"Kalender","Fan project":"Fan project","No fan projects yet.":"Belum ada fan project.","View info":"Lihat info","See details":"Lihat detail","Start supporting":"Mulai support",
+"Know a fan project that is not listed? Tell the editor in Playground, LOOP POSTBOX.":"Tahu fan project yang belum terdaftar? Kabari editor lewat Playground, LOOP POSTBOX.",
+"If you spot a missing group, unit, or solo schedule, a fan project that has not been listed, or have an idea to improve the site, let us know. Your messages will go straight to the editor and stay private.":"Kalau kamu menemukan jadwal grup, unit, atau solo yang belum ada, fan project yang belum terdaftar, atau punya ide untuk memperbaiki situs, kabari kami. Pesanmu langsung masuk ke editor dan tetap privat.",
+"Project name":"Nama project","e.g. Renjun welcome event":"mis. Penyambutan Renjun","Member":"Member","Venue / location":"Venue / lokasi","Venue":"Venue","City":"Kota","Start date":"Tanggal mulai","End date (optional)":"Tanggal selesai (opsional)","Link (info or poster)":"Link (info atau poster)","Organizer account (optional)":"Akun penyelenggara (opsional)",
+"Please fill in the required fields so the editor can list it.":"Isi kolom wajib dulu supaya editor bisa mencantumkannya.","The end date can't be before the start date.":"Tanggal selesai tidak boleh sebelum tanggal mulai.","One message per minute. Links must start with https://":"Satu pesan per menit. Link harus diawali https://","No account needed. Please don't include personal information. One message per minute. Links must start with https://":"Tanpa akun. Jangan sertakan data pribadi. Satu pesan per menit. Link harus diawali https://",
+"Promo calendar, voting schedule and official YouTube content.":"Kalender promosi, jadwal voting, dan konten resmi di YouTube.","Previous":"Sebelumnya","Next":"Berikutnya","Thank you!":"Terima kasih!",
 "Announcements":"Pengumuman","Close":"Tutup","No announcements yet.":"Belum ada pengumuman.","Open link":"Buka link","Open DREAMLOOP from your home screen and get alerts for new announcements.":"Buka DREAMLOOP dari layar utama dan dapatkan notifikasi pengumuman baru.","Add to home":"Pasang di layar HP","Turn on alerts":"Aktifkan notifikasi","Alerts on":"Notifikasi aktif",
 "Track, stream, vote and follow every NCT DREAM and member activity.":"Pantau, streaming, vote, dan ikuti semua aktivitas NCT DREAM dan member.",
 "Voting has ended. The final result is waiting for the official announcement.":"Voting sudah berakhir. Hasil akhir menunggu pengumuman resmi.",
@@ -538,7 +704,7 @@ async function loadData(){
   D.ratings=r;D.moments=seed.moments||SEEDV.moments||[];D.songs=seed.songs||SEEDV.songs||[];D.meta=(ej&&ej.meta)||{};D.settings=seed.settings||SEEDV.settings||{};
   const oid=D.settings.onesignal_app_id||CFG.ONESIGNAL_APP_ID;if(oid)initPush(oid);
   const gc=D.settings.goatcounter||CFG.GOATCOUNTER;if(gc&&!document.getElementById('gc')){const sc=document.createElement('script');sc.id='gc';sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter='https://'+String(gc).replace(/[^\w-]/g,'')+'.goatcounter.com/count';document.head.appendChild(sc)}D.content=seed.content||SEEDV.content||[];
-  D.releases=seed.releases||SEEDV.releases||[];D.ann=(seed.announcements||SEEDV.announcements||[]);D.voting_apps=(seed.voting_apps||SEEDV.voting_apps||[]);D.vlatest=(vl&&vl.views)||{};applyRelease();
+  D.banners=seed.banners||SEEDV.banners;D.fan_projects=seed.fan_projects||SEEDV.fan_projects||[];D.releases=seed.releases||SEEDV.releases||[];D.ann=(seed.announcements||SEEDV.announcements||[]);D.voting_apps=(seed.voting_apps||SEEDV.voting_apps||[]);D.vlatest=(vl&&vl.views)||{};applyRelease();
 }
 
 
@@ -674,6 +840,7 @@ function contentHtml(){
   return `<section class="h">YouTube content <a href="#/content">Semua</a></section><div class="yts">${out.slice(0,10).map(ytCard).join("")}</div>`;
 }
 async function afterHome(){
+  carInit();
   $$('[data-hm]').forEach(b=>b.onclick=()=>{fMemH=b.dataset.hm;render()});
   $$('[data-photos]').forEach(a=>a.onclick=()=>{fCT='ph'});
   await fillYtTitles();
@@ -767,6 +934,45 @@ function vresHtml(){
     const r=v.result,fin=vStatus(v)==="ended",inner=`<div class="no"><sup>#</sup>${esc(Number(r.rank))}</div><span class="tmp">${fin?"AKHIR":"SEMENTARA"}</span><div class="bt"><div class="sh">${esc(v.show)}</div><div class="ap"><b>${esc(v.phase)}</b> · ${esc(v.apps.join(" & "))}</div></div>`,st=`--a:${A[i%5]};--p:${P[i%5]}`;
     return r.url?`<a class="rc2" href="${esc(r.url)}" target="_blank" rel="noopener" style="${st}">${inner}</a>`:`<div class="rc2" style="${st}">${inner}</div>`}).join("")}</div></div>`;
 }
+/* ---- Home banner carousel: slide 1 = current comeback, 2-6 = extra slides from the editor ---- */
+const DEFAULT_BANNERS=[{id:"crash2",image:"assets/banners/crash2.jpg",title:"Crash 2: Fury Road",text:"Jisung joins the new drama. Watch it now.",label:"See details",url:"",from:"2026-11-28",to:"2026-12-31",active:true}];
+const safeUrl=u=>/^https:\/\//i.test(String(u||""))?String(u):"";
+const fpToday=()=>todayKey();
+const fpEnd=p=>p.end||p.start||"";
+const fpList=()=>(D.fan_projects||[]).filter(p=>p&&p.active!==false&&p.name).slice().sort((a,b)=>String(a.start).localeCompare(String(b.start)));
+const fpLive=()=>fpList().filter(p=>(p.start||"")<=fpToday()&&fpEnd(p)>=fpToday());
+function extraSlides(){
+  const t=todayKey(),src=Array.isArray(D.banners)?D.banners:DEFAULT_BANNERS;
+  const ads=src.filter(b=>b&&b.active!==false&&b.image&&(!b.from||b.from<=t)&&(!b.to||b.to>=t)).slice(0,5).map(b=>({img:b.image,title:b.title||"",text:b.text||"",label:b.label||"See details",url:safeUrl(b.url)}));
+  const fps=fpLive().slice(0,Math.max(0,5-ads.length)).map(p=>({img:p.poster||"",title:p.name,text:[p.venue,p.city].filter(Boolean).join(", ")+(p.start?" · "+rangeStr(p.start,fpEnd(p)):""),label:"View info",url:safeUrl(p.url),fan:1}));
+  return [...ads,...fps];
+}
+function carHtml(){
+  const R=REL(),ex=extraSlides();
+  const first=`<div class="hero"><div class="blurhalf"></div><div>
+    <span class="tag">${esc(R.member||"NCT DREAM")}</span><span class="tag">${esc(R.album||"")}</span>
+    <h1>${esc(String(R.title||"").toUpperCase()).replace(/ /,"<br>")}</h1>
+    <p>${esc(R.tagline||"")}</p>
+    <div class="row"><a class="btn butter" href="#/stream">Start supporting</a></div>
+  </div></div>`;
+  const ad=x=>`<div class="ad"><div class="bgimg" style="background-image:url('${esc(x.img)}');background-position:${x.fan?"center":"right 20%"}"></div><div class="blurhalf"></div><div>${x.fan?'<span class="tag">FAN PROJECT</span><br>':""}<h2>${esc(x.title)}</h2>${x.text?`<p>${esc(x.text)}</p>`:""}${x.url?`<div class="row"><a class="btn butter" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a></div>`:""}</div></div>`;
+  const slides=[first,...ex.map(ad)],n=slides.length;
+  return `<div class="car" id="car" data-n="${n}"><div class="car-track" id="cart">${slides.join("")}</div>${n>1?`<button class="car-arrow l" data-car="-1" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="car-arrow r" data-car="1" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><div class="car-dots" id="card">${slides.map((_,i)=>`<button data-cd="${i}" class="${i?"":"on"}" aria-label="Slide ${i+1}"></button>`).join("")}</div>`:""}</div>`;
+}
+let carTimer=null;
+function carInit(){
+  clearInterval(carTimer);const tr=$("#cart");if(!tr)return;const n=+$("#car").dataset.n;if(n<2)return;
+  const go=i=>{i=(i+n)%n;tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"})};
+  const cur=()=>Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));
+  const dots=()=>$$("#card button").forEach((d,i)=>d.classList.toggle("on",i===cur()));
+  tr.addEventListener("scroll",()=>{clearTimeout(tr._t);tr._t=setTimeout(dots,60)},{passive:true});
+  $$("[data-car]").forEach(b=>b.onclick=()=>{go(cur()+ +b.dataset.car);reset()});
+  $$("[data-cd]").forEach(b=>b.onclick=()=>{go(+b.dataset.cd);reset()});
+  let paused=false;const reset=()=>{clearInterval(carTimer);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;carTimer=setInterval(()=>{if(!paused&&document.visibilityState==="visible"&&$("#cart"))go(cur()+1)},6000)};
+  ["pointerdown","touchstart","mouseenter"].forEach(ev=>tr.addEventListener(ev,()=>paused=true,{passive:true}));
+  ["pointerup","touchend","mouseleave"].forEach(ev=>tr.addEventListener(ev,()=>{paused=false;reset()},{passive:true}));
+  reset();
+}
 function pHome(){
   const st=mvStats(),ev=upcoming().filter(e=>fMemH==='all'||memOf(e).includes(fMemH)).slice(0,3);
   let vt=D.votes.filter(v=>verified(v)&&vStatus(v)==="ongoing").sort((a,b)=>a.end_date.localeCompare(b.end_date));
@@ -774,12 +980,7 @@ function pHome(){
   vt=vt.slice(0,3);
   const stCard=(l,v,s)=>`<div class="card stat"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
   return `${banner()}
-  <div class="hero"><div>
-    <span class="tag">${esc(REL().member||"NCT DREAM")}</span><span class="tag">${esc(REL().album||"")}</span>
-    <h1>${esc(String(REL().title||"").toUpperCase()).replace(/ /,"<br>")}</h1>
-    <p>${esc(REL().tagline||"")}</p>
-    <div class="row"><a class="btn butter" href="#/stream">Mulai support</a></div>
-  </div></div>
+  ${carHtml()}
   <div class="ticker"><div>${[...TICK,...TICK,...TICK,...TICK].map(t=>`<span>${t}</span>`).join("")}</div></div>
   <div class="mright" id="mright"></div>
   <section class="h">Comeback snapshot <a href="#/mv">Detail</a></section>
@@ -808,6 +1009,7 @@ let fRec="all";const openRec=new Set();
 const recChips=()=>`<div class="tabs" style="margin-top:2px">${["all","NCT DREAM",...MEMBERS].map(k=>`<button class="tab ${fRec===k?"on":""}" data-rec="${esc(k)}">${k==="all"?"All":esc(k)}</button>`).join("")}</div>`;
 const recKeep=r=>fRec==="all"||(r.member||"NCT DREAM")===fRec;
 const memTag=r=>{const m=r.member||"NCT DREAM",c={"NCT DREAM":"#9be4e6",Renjun:"#e6ec98",Haechan:"#f59ab5",Jeno:"#7fd6da",Jaemin:"#ec9a5c",Chenle:"#c9b8f0",Jisung:"#f7c6a0"}[m]||"#9be4e6";return `<span class="mt" style="background:${c}">${esc(m.toUpperCase())}</span>`};
+function mvRecapInner(){return mvRecap().replace('<section class="h">','<section class="h" style="margin-top:0">')}
 function mvRecap(){
   const L=RELS().filter(recKeep),cur=REL().id,st=mvStats();
   const card=r=>{const act=r.id===cur,v=act&&st?st.last.views:(r.mv&&r.mv.final_views)||((D.vlatest||{})[(r.mv||{}).video_id])||null,t=+((r.mv||{}).target_views)||0,vid=(r.mv||{}).video_id;
@@ -846,23 +1048,14 @@ function pMv(){
     <div class="card stat"><div class="l">Rekor kenaikan</div><div class="v">${s&&s.rec.v?"+"+short(s.rec.v):"–"}</div><div class="s">${s&&s.rec.v?"per "+(s.hourly?"jam":"hari")+" · "+s.rec.l:"menunggu data"}</div></div>
   </div>
   <div class="card" style="margin-top:14px"><b>Progress target ${nf(targetV())}</b><div class="bar"><i style="width:${st.pct}%"></i></div><div class="muted">${st.pct.toFixed(2)}% · sisa ${nf(st.remain)} views${eta}</div></div>
-  <div class="grid g2" style="margin-top:14px">
-    <div class="card"><b>Pertumbuhan total views</b>${s?'<canvas class="chart" id="c1"></canvas>':'<div class="empty" style="margin-top:10px">Grafik muncul setelah ada minimal 2 snapshot.</div>'}</div>
-    <div class="card"><b>Kenaikan per ${s&&!s.hourly?"hari":"jam"}</b>${s?'<canvas class="chart" id="c2"></canvas>':'<div class="empty" style="margin-top:10px">Grafik muncul setelah ada minimal 2 snapshot.</div>'}</div>
-  </div>
-  <div class="grid g2" style="margin-top:14px">
-    <div class="card"><b>Perbandingan</b><div class="list" style="margin-top:10px">
-      <div class="rate-row"><span>Hari ini</span><b>${inc(st.daily)}</b></div>
-      <div class="rate-row"><span>Kemarin</span><b>${inc(st.yest)}</b></div>
-      <div class="rate-row"><span>7 hari terakhir</span><b>${inc(st.weekly)}</b></div></div></div>
+  <div class="grid g2" style="margin-top:14px;align-items:start">
     <div class="card"><b>Milestone</b><div class="list" style="margin-top:10px">${st.ms.map(x=>`<div class="rate-row"><span>${short(x.m)} views</span>${x.hit?`<span class="badge ok">Tercapai ${dateStr(x.hit.captured_at,TZ,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</span>`:'<span class="badge">Belum</span>'}</div>`).join("")}</div></div>
+    <div>${mvRecapInner()}</div>
   </div>
-  ${mvRecap()}
   <p class="muted" style="margin-top:12px">Data diambil otomatis dari YouTube Data API secara berkala. YouTube kadang menahan atau mengoreksi angka views, jadi selisih kecil dengan angka di YouTube bisa terjadi.</p>`;
 }
 function afterMv(){
-  bindTz();recBind();const st=mvStats();if(!st||!st.ser)return;const s=st.ser;
-  const draw=()=>{drawChart($("#c1"),s.labels,s.totals);drawChart($("#c2"),s.gl,s.g,"bar")};draw();window.onresize=draw;
+  bindTz();recBind();
 }
 
 let fApp="all",fStat="all";
@@ -910,7 +1103,27 @@ function pStream(){
 function afterStream(){bindTz();recBind();$$("[data-s]").forEach(b=>b.onclick=()=>{fStat=b.dataset.s;render()});$$("[data-a]").forEach(b=>b.onclick=()=>{fApp=b.dataset.a;render()})}
 
 const cal={y:+todayKey().slice(0,4),m:+todayKey().slice(5,7)-1,sel:todayKey(),mem:"all"};
+let schTab=store.get("schtab","cal");if(!["cal","fp"].includes(schTab))schTab="cal";
+let fpMem="all";
+const schTabs=()=>`<div class="seg2"><button class="${schTab==="cal"?"on":""}" data-st="cal">Calendar</button><button class="${schTab==="fp"?"on":""}" data-st="fp">Fan project</button></div>`;
+const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+const CAL_='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16"/></svg>';
+const fpMemColor=m=>({"NCT DREAM":"#9be4e6",Renjun:"#ffc4dc",Haechan:"#f59ab5",Jeno:"#c4d8ff",Jaemin:"#e6ec98",Chenle:"#ffd9a8",Jisung:"#d6c8ff"}[m]||"#9be4e6");
+const fpCard=p=>{const m=p.member||"NCT DREAM",c=fpMemColor(m),u=safeUrl(p.url);
+  return `<div class="fp" style="--c:${c}"><div class="ph">${p.poster?`<img src="${esc(p.poster)}" alt="" loading="lazy" onerror="this.remove()">`:"Poster"}</div><div class="bd"><span class="mem">${esc(String(m).toUpperCase())}</span><h4>${esc(p.name)}</h4>
+  ${(p.venue||p.city)?`<div class="ln">${PIN}${esc([p.venue,p.city].filter(Boolean).join(", "))}</div>`:""}
+  ${p.start?`<div class="ln">${CAL_}${esc(rangeStr(p.start,fpEnd(p)))}${p.time?" · "+esc(p.time):""}</div>`:""}
+  ${p.by?`<div class="by">by ${esc(p.by)}</div>`:""}
+  ${u?`<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">View info</a>`:""}</div></div>`};
+function pFan(){
+  const t=fpToday(),L=fpList().filter(p=>fpEnd(p)>=t&&(fpMem==="all"||(p.member||"NCT DREAM")===fpMem));
+  return `<div class="top"><div><h2>Schedule</h2><p>Promo calendar, voting schedule and official YouTube content.</p></div>${tzSel()}</div>${schTabs()}
+  <div class="mchips">${MEMLIST.map(k=>`<button class="${fpMem===k?"on":""}" data-fm="${esc(k)}">${k==="all"?"All":esc(k)}</button>`).join("")}</div>
+  ${L.length?`<div class="fp-list">${L.map(fpCard).join("")}</div>`:'<div class="empty">No fan projects yet.</div>'}
+  <p class="muted" style="text-align:center;margin-top:14px">Know a fan project that is not listed? Tell the editor in Playground, LOOP POSTBOX.</p>`;
+}
 function pSchedule(){
+  if(schTab==='fp')return pFan();
   const first=new Date(Date.UTC(cal.y,cal.m,1)),start=(first.getUTCDay()+6)%7,dim=new Date(Date.UTC(cal.y,cal.m+1,0)).getUTCDate();
   const pass=e=>cal.mem==="all"||memOf(e).includes(cal.mem);
   const evs=allEvents().filter(pass),by={};evs.forEach(e=>(by[e.day]??=[]).push(e));
@@ -920,7 +1133,7 @@ function pSchedule(){
   const running=D.votes.filter(v=>verified(v)&&v.start_date<=cal.sel&&cal.sel<=v.end_date&&(cal.mem==="all"||(v.members&&v.members.length?v.members:[((D.releases||[]).find(r=>r.id===relOf(v))||REL()).member||"NCT DREAM"]).includes(cal.mem)));
   const up=upcoming().filter(pass).slice(0,6);
   return `${banner()}<div class="top"><div><h2>Schedule</h2><p>Kalender promosi, jadwal voting, dan konten resmi di YouTube.</p></div>${tzSel()}</div>
-  ${memChips(cal.mem,"sm")}
+  ${schTabs()}${memChips(cal.mem,"sm")}
   <div class="grid" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px" id="schgrid">
    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><button class="btn sm ghost" id="pm">Sebelumnya</button><b>${new Intl.DateTimeFormat(LOC(),{timeZone:"UTC",month:"long",year:"numeric"}).format(first)}</b><button class="btn sm ghost" id="nm">Berikutnya</button></div>
     <div class="cal">${LANGS[LANG].days.map(d=>`<div class="hd">${d}</div>`).join("")}${cells.map(d=>d===null?"<div></div>":`<button class="day ${key(d)===todayKey()?"today":""} ${key(d)===cal.sel?"sel":""}" data-d="${key(d)}">${d}${by[key(d)]?`<i>${[...new Set(by[key(d)].map(e=>e.type))].slice(0,3).map(t=>`<s style="--c:${TYPE_COLOR[t]||PAL[0]}"></s>`).join("")}</i>`:""}</button>`).join("")}</div>
@@ -933,6 +1146,9 @@ function pSchedule(){
   <style>@media(max-width:860px){#schgrid{grid-template-columns:1fr!important}}</style>`;
 }
 function afterSchedule(){
+  $$("[data-st]").forEach(b=>b.onclick=()=>{schTab=b.dataset.st;store.set("schtab",schTab);render()});
+  $$("[data-fm]").forEach(b=>b.onclick=()=>{fpMem=b.dataset.fm;render()});bindTz();
+  if(schTab==="fp")return;
   $("#pm").onclick=()=>{cal.m--;if(cal.m<0){cal.m=11;cal.y--}render()};
   $("#nm").onclick=()=>{cal.m++;if(cal.m>11){cal.m=0;cal.y++}render()};
   $$("[data-d]").forEach(b=>b.onclick=()=>{cal.sel=b.dataset.d;render()});
@@ -948,27 +1164,40 @@ function pPlay(){
 function afterPlay(){$$("[data-t]").forEach(b=>b.onclick=()=>{pTab=b.dataset.t;store.set("ptab2",pTab);render()});(pTab==="wm"?tabWm:pTab==="box"?tabBox:tabPick)()}
 
 let BX={kind:"schedule"};
+const FPF=[["fn","Project name",'e.g. Renjun welcome event',1],["fm","Member",'Renjun / Jisung / NCT DREAM',1],["fv","Venue / location",'Venue',1],["fc","City",'City',1],["fs","Start date",'',1,"date"],["fe","End date (optional)",'',0,"date"],["fl","Link (info or poster)",'https://',1],["fb","Organizer account (optional)",'@fansbase',0]];
 function tabBox(){
-  const el=$("#ptab");
-  el.innerHTML=`<div class="card pbx"><div><h3 style="font-size:20px">LOOP POSTBOX</h3><p class="muted" style="margin-top:6px;font-size:13px;line-height:1.6">We do our best to keep DREAMLOOP up to date, but we might occasionally miss a few things along the way.<br><br>If you spot a missing group, unit, or solo schedule, or have an idea to improve the site, don't hesitate to tell us! Your messages will go straight to the editor and stay private.</p></div>
-  <div class="tabs" style="margin:0"><button class="tab ${BX.kind==="schedule"?"on":""}" data-bk="schedule">Missing schedule</button><button class="tab ${BX.kind==="suggestion"?"on":""}" data-bk="suggestion">Suggestion</button></div>
-  <div><label class="f" for="bxm" style="margin-top:0">Message</label><textarea id="bxm" rows="5" maxlength="1000" placeholder="Event name, member or group, date and time, source link"></textarea></div>
-  <div><label class="f" for="bxl" style="margin-top:0">Source link (optional)</label><input type="text" id="bxl" maxlength="300" placeholder="https://"></div>
+  const el=$("#ptab"),fp=BX.kind==="fan_project";
+  const fld=([id,l,ph,req,t])=>`<div><label class="f" for="bx_${id}">${l}${req?" *":""}</label><input type="${t||"text"}" id="bx_${id}" maxlength="200" placeholder="${ph}" value="${esc(BX[id]||"")}"></div>`;
+  el.innerHTML=`<div class="card pbx"><div><h3 style="font-size:20px">LOOP POSTBOX</h3><p class="muted" style="margin-top:6px;font-size:13px;line-height:1.6">We do our best to keep DREAMLOOP up to date, but we might occasionally miss a few things along the way.<br><br>If you spot a missing group, unit, or solo schedule, a fan project that has not been listed, or have an idea to improve the site, let us know. Your messages will go straight to the editor and stay private.</p></div>
+  <div class="seg2" style="margin:0;max-width:none"><button class="${BX.kind==="schedule"?"on":""}" data-bk="schedule">Missing schedule</button><button class="${BX.kind==="suggestion"?"on":""}" data-bk="suggestion">Suggestion</button><button class="${fp?"on":""}" data-bk="fan_project">Fan project</button></div>
+  ${fp?`${fld(FPF[0])}${fld(FPF[1])}<div class="two2">${fld(FPF[2])}${fld(FPF[3])}</div><div class="two2">${fld(FPF[4])}${fld(FPF[5])}</div>${fld(FPF[6])}${fld(FPF[7])}`:`<div><label class="f" for="bxm" style="margin-top:0">Message</label><textarea id="bxm" rows="5" maxlength="1000" placeholder="Event name, member or group, date and time, source link">${esc(BX.m||"")}</textarea></div>
+  <div><label class="f" for="bxl" style="margin-top:0">Source link (optional)</label><input type="text" id="bxl" maxlength="300" placeholder="https://" value="${esc(BX.l||"")}"></div>`}
   <input class="hp" type="text" id="bxh" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="btn" id="bxs" style="background:var(--rasp)">Send to editor</button>
-  <div class="muted" style="font-size:11.5px">No account needed. Please don't include personal information.</div></div>`;
-  $$("[data-bk]").forEach(b=>b.onclick=()=>{BX.kind=b.dataset.bk;BX.m=$("#bxm").value;BX.l=$("#bxl").value;tabBox();$("#bxm").value=BX.m||"";$("#bxl").value=BX.l||""});
+  <div class="muted" style="font-size:11.5px">No account needed. Please don't include personal information. One message per minute. Links must start with https://</div></div>`;
+  const keep=()=>{if(fp)FPF.forEach(f=>BX[f[0]]=($("#bx_"+f[0])||{}).value||"");else{BX.m=($("#bxm")||{}).value||"";BX.l=($("#bxl")||{}).value||""}};
+  $$("[data-bk]").forEach(b=>b.onclick=()=>{keep();BX.kind=b.dataset.bk;tabBox()});
   $("#bxs").onclick=async()=>{
-    const m=$("#bxm").value.trim(),l=$("#bxl").value.trim();
+    keep();
     if($("#bxh").value)return toast("Thank you!");
-    if(m.length<10)return toast("Please write a little more so the editor can find it.");
-    if(l&&!/^https?:\/\//i.test(l))return toast("The link should start with https://");
+    let msg,l,kind=BX.kind;
+    if(fp){
+      const g=k=>(BX[k]||"").trim();
+      if(g("fn").length<3||!g("fm")||!g("fv")||!g("fc")||!g("fs"))return toast("Please fill in the required fields so the editor can list it.");
+      if(!/^https:\/\//i.test(g("fl")))return toast("The link should start with https://");
+      if(g("fe")&&g("fe")<g("fs"))return toast("The end date can't be before the start date.");
+      msg=`[FAN PROJECT] ${g("fn")} | Member: ${g("fm")} | Location: ${g("fv")}, ${g("fc")} | Dates: ${g("fs")}${g("fe")?" to "+g("fe"):""}${g("fb")?" | By: "+g("fb"):""}`;l=g("fl");kind="schedule";
+    }else{
+      msg=(BX.m||"").trim();l=(BX.l||"").trim();
+      if(msg.length<10)return toast("Please write a little more so the editor can find it.");
+      if(l&&!/^https?:\/\//i.test(l))return toast("The link should start with https://");
+    }
     const last=+store.get("bxlast",0);if(Date.now()-last<60000)return toast("Please wait a minute before sending another message.");
     if(!CFG.SUPABASE_URL)return toast("LOOP POSTBOX isn't active yet.",3500);
     const b=$("#bxs");b.disabled=true;
-    const ok=await sbInsert("editor_messages",{kind:BX.kind,message:m.slice(0,1000),source_url:l||null,lang:LANG});
+    const ok=await sbInsert("editor_messages",{kind,message:msg.slice(0,1000),source_url:l||null,lang:LANG});
     b.disabled=false;
-    if(ok){store.set("bxlast",Date.now());$("#bxm").value="";$("#bxl").value="";toast("Sent to the editor. Thank you!",3500)}else toast("Couldn't send right now. Please try again later.",3500);
+    if(ok){store.set("bxlast",Date.now());BX={kind:BX.kind};tabBox();toast("Sent to the editor. Thank you!",3500)}else toast("Couldn't send right now. Please try again later.",3500);
   };
 }
 function dl(cv,name){cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("Gambar tersimpan")},"image/png")}
@@ -1198,9 +1427,17 @@ function renderRight(){
   const tick=()=>{const s=Math.max(0,Math.floor((target-Date.now())/1000)),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];$$("#cd").forEach(c=>c.querySelectorAll("b").forEach((e,i)=>e.textContent=String(v[i]).padStart(2,"0")))};
   tick();cdTimer=setInterval(tick,1000);
 }
+const ICO={
+home:'<path d="M4 11l8-7 8 7v9H4z"/>',
+mv:'<rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z"/>',
+stream:'<path d="M5 12l5 5 9-10"/>',
+schedule:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16"/>',
+content:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+play:'<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>'};
+const icoSvg=k=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]||""}</svg>`;
 function renderNav(cur){
-  $("#nav").innerHTML=PAGES.map(([k,n,c])=>`<a href="#/${k}" class="${k===cur?"on":""}">${n}</a>`).join("");
-  $("#mobnav").innerHTML=PAGES.map(([k])=>`<a href="#/${k}" data-k="${k}" class="${k===cur?"on":""}">${MOB[k]}</a>`).join("");
+  $("#nav").innerHTML=PAGES.map(([k,n,c])=>`<a href="#/${k}" class="${k===cur?"on":""}">${icoSvg(k)}${n}</a>`).join("");
+  $("#mobnav").innerHTML=PAGES.map(([k])=>`<a href="#/${k}" data-k="${k}" aria-label="${MOB[k]}" class="${k===cur?"on":""}">${icoSvg(k)}<span>${MOB[k]}</span></a>`).join("");
 }
 const ROUTES={home:[pHome,afterHome],mv:[pMv,afterMv],stream:[pStream,afterStream],schedule:[pSchedule,afterSchedule],content:[pContent,afterContent],play:[pPlay,afterPlay]};
 function render(){

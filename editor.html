@@ -232,7 +232,7 @@ const br=()=>$("#branch").value.trim()||"main";
 async function load(){
   const r=await fetch(api()+"?ref="+encodeURIComponent(br())+"&t="+Date.now(),{headers:hdr()});
   if(!r.ok)throw new Error(r.status===401||r.status===403?"Token ditolak. Cek izin Contents: Read and write.":r.status===404?"Repo atau file data/seed.json tidak ditemukan.":"Gagal memuat ("+r.status+")");
-  const j=await r.json();sha=j.sha;seed=JSON.parse(b64d(j.content));["votes","events","content","moments","songs","releases","announcements","voting_apps"].forEach(k=>seed[k]=seed[k]||[]);$("#setup").style.display="none";render();setTimeout(autoInbox,400);
+  const j=await r.json();sha=j.sha;seed=JSON.parse(b64d(j.content));["votes","events","content","moments","songs","releases","announcements","voting_apps","fan_projects"].forEach(k=>seed[k]=seed[k]||[]);if(!Array.isArray(seed.banners))seed.banners=[{id:"crash2",image:"assets/banners/crash2.jpg",title:"Crash 2: Fury Road",text:"Jisung joins the new drama. Watch it now.",label:"See details",url:"",from:"2026-11-28",to:"2026-12-31",active:true}];$("#setup").style.display="none";render();setTimeout(autoInbox,400);
 }
 async function save(note){
   const r=await fetch(api(),{method:"PUT",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify({message:note,content:b64e(JSON.stringify(seed,null,1)),sha,branch:br()})});
@@ -575,6 +575,55 @@ function annForm(i){
   ()=>{const t=val("a_t");if(!t)throw new Error("Isi judul dulu.");const u=val("a_u");if(u&&!/^https:\/\//.test(u))throw new Error("Link harus diawali https://");
     const o={id:i==null?"a"+Date.now():a.id,title:t,text:val("a_x"),at:val("a_d"),url:u};if(i==null)seed.announcements.unshift(o);else seed.announcements[i]=o;return (i==null?"Tambah":"Edit")+" pengumuman: "+t});
 }
+
+/* ---------- Banner slides (Home carousel, slide 2-6) + Fan projects ---------- */
+function bannerForm(i){
+  const b=i==null?{label:"See details",active:true,from:today()}:seed.banners[i];
+  ask(i==null?"Tambah slide banner":"Edit slide banner",`<label>Judul</label><input id="b_t" value="${esc(b.title||"")}" placeholder="mis. Crash 2: Fury Road">
+  <label>Teks singkat (opsional)</label><textarea id="b_x" rows="2">${esc(b.text||"")}</textarea>
+  <div class="row"><div><label>Label tombol</label><input id="b_l" value="${esc(b.label||"See details")}" placeholder="See details"></div><div><label>Link tombol (Disney+, Viki, dll)</label><input id="b_u" value="${esc(b.url||"")}" placeholder="https://..."></div></div>
+  <div class="row"><div><label>Tampil dari</label><input id="b_f" type="date" value="${esc(b.from||"")}"></div><div><label>Sampai (kosongkan = tanpa batas)</label><input id="b_e" type="date" value="${esc(b.to||"")}"></div></div>
+  <label>Gambar (otomatis dipotong lebar)</label><input id="b_i" type="file" accept="image/*"><p class="muted">Sekarang: ${esc(b.image||"belum ada")}. Poster tegak juga boleh, bagian tengah yang dipakai.</p>
+  <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink)"><input id="b_a" type="checkbox" ${b.active!==false?"checked":""}> Tampilkan di Home</label>
+  <p class="muted" style="margin-top:8px">Slide 1 selalu comeback aktif (diatur di Rilisan). Maksimal 5 slide tambahan. Kalau tombol dikosongkan linknya, tombol tidak muncul.</p>`,
+  async()=>{const t=val("b_t");if(!t)throw new Error("Isi judul dulu.");const u=val("b_u");if(u&&!/^https:\/\//.test(u))throw new Error("Link harus diawali https://");
+    let image=b.image||"";const f=$("#b_i").files[0];
+    if(f){const b64=await cropBanner(f),name=`assets/banners/ad-${slug(t)}-${Date.now()}.jpg`;
+      const rr=await fetch(`https://api.github.com/repos/${$("#repo").value.trim()}/contents/${name}`,{method:"PUT",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify({message:"Banner "+t,content:b64,branch:br()})});
+      if(!rr.ok)throw new Error("Upload gambar gagal ("+rr.status+")");image=name}
+    if(!image)throw new Error("Pilih gambar dulu.");
+    const o={...b,id:b.id||"b"+Date.now(),title:t,text:val("b_x"),label:val("b_l")||"See details",url:u,from:val("b_f"),to:val("b_e"),image,active:$("#b_a").checked};
+    if(i==null)seed.banners.push(o);else seed.banners[i]=o;return (i==null?"Tambah":"Edit")+" slide banner: "+t});
+}
+function tabBanner(){
+  const L=seed.banners,t=today();
+  return `<div class="card"><b>Slide 1</b><div class="muted" style="margin-top:4px">Comeback aktif. Judul, foto, dan tombol mengikuti rilisan aktif, ganti lewat Kelola &gt; Rilisan.</div></div>`+
+  (L.map((b,i)=>{const on=b.active!==false&&(!b.from||b.from<=t)&&(!b.to||b.to>=t);return `<div class="it" style="--c:#2a7ea6"><div class="t"><b>Slide ${i+2}: ${esc(b.title)}</b><div class="muted">${on?"Tampil":"Tidak tampil"}${b.from?" · "+esc(b.from):""}${b.to?" s/d "+esc(b.to):""}${b.url?" · tombol: "+esc(b.label||"")+" ✓":" · belum ada link tombol"}</div></div><div class="a"><button class="g sm" data-act="bup" data-i="${i}" ${i?"":"disabled"}>↑</button><button class="g sm" data-act="bdn" data-i="${i}" ${i<L.length-1?"":"disabled"}>↓</button><button class="g sm" data-act="bedit" data-i="${i}">Edit</button><button class="r sm" data-act="bdel" data-i="${i}">Hapus</button></div></div>`}).join("")||'<div class="empty">Belum ada slide tambahan.</div>')+
+  `<p class="muted" style="margin-top:10px">Fan project yang sedang berlangsung otomatis ikut jadi slide di akhir kalau masih ada tempat (maksimal 6 slide).</p>`;
+}
+const MEMS=["NCT DREAM","Renjun","Haechan","Jeno","Jaemin","Chenle","Jisung"];
+function fanForm(i){
+  const p=i==null?{member:"NCT DREAM",active:true}:seed.fan_projects[i];
+  ask(i==null?"Tambah fan project":"Edit fan project",`<label>Nama project</label><input id="j_n" value="${esc(p.name||"")}" placeholder="mis. Penyambutan Renjun">
+  <div class="row"><div><label>Member</label><select id="j_m">${MEMS.map(m=>`<option ${p.member===m?"selected":""}>${m}</option>`).join("")}</select></div><div><label>Penyelenggara (opsional)</label><input id="j_b" value="${esc(p.by||"")}" placeholder="@fansbase"></div></div>
+  <div class="row"><div><label>Lokasi / venue</label><input id="j_v" value="${esc(p.venue||"")}"></div><div><label>Kota</label><input id="j_c" value="${esc(p.city||"")}"></div></div>
+  <div class="row"><div><label>Mulai</label><input id="j_s" type="date" value="${esc(p.start||"")}"></div><div><label>Selesai (opsional)</label><input id="j_e" type="date" value="${esc(p.end||"")}"></div></div>
+  <div class="row"><div><label>Jam (opsional)</label><input id="j_t" value="${esc(p.time||"")}" placeholder="mis. 10.00–18.00"></div><div><label>Link info</label><input id="j_u" value="${esc(p.url||"")}" placeholder="https://..."></div></div>
+  <label>Poster (opsional, tegak)</label><input id="j_i" type="file" accept="image/*"><p class="muted">Sekarang: ${esc(p.poster||"belum ada")}</p>
+  <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink)"><input id="j_a" type="checkbox" ${p.active!==false?"checked":""}> Tampilkan di web</label>
+  <p class="muted" style="margin-top:8px">Muncul di Schedule > Fan project. Saat tanggalnya berlangsung, otomatis ikut jadi slide banner Home. Setelah selesai, hilang dari daftar.</p>`,
+  async()=>{const n=val("j_n");if(!n)throw new Error("Isi nama project dulu.");const st=val("j_s");if(!st)throw new Error("Isi tanggal mulai.");const en=val("j_e");if(en&&en<st)throw new Error("Tanggal selesai sebelum tanggal mulai.");const u=val("j_u");if(u&&!/^https:\/\//.test(u))throw new Error("Link harus diawali https://");
+    let poster=p.poster||"";const f=$("#j_i").files[0];
+    if(f){const b64=await cropJpeg(f),name=`assets/fanprojects/${slug(n)}-${Date.now()}.jpg`;
+      const rr=await fetch(`https://api.github.com/repos/${$("#repo").value.trim()}/contents/${name}`,{method:"PUT",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify({message:"Poster "+n,content:b64,branch:br()})});
+      if(!rr.ok)throw new Error("Upload poster gagal ("+rr.status+")");poster=name}
+    const o={...p,id:p.id||"fp"+Date.now(),name:n,member:val("j_m"),by:val("j_b"),venue:val("j_v"),city:val("j_c"),start:st,end:en,time:val("j_t"),url:u,poster,active:$("#j_a").checked};
+    if(i==null)seed.fan_projects.push(o);else seed.fan_projects[i]=o;return (i==null?"Tambah":"Edit")+" fan project: "+n});
+}
+function tabFan(){
+  const t=today(),L=seed.fan_projects.map((p,i)=>({p,i})).sort((a,b)=>String(a.p.start).localeCompare(String(b.p.start)));
+  return L.map(({p,i})=>{const end=p.end||p.start,st=end<t?"selesai":p.start>t?"akan datang":"berlangsung";return `<div class="it" style="--c:#8a3d5e"><div class="t"><b>${esc(p.name)}</b><div class="muted">${esc(p.member)} · ${esc([p.venue,p.city].filter(Boolean).join(", "))} · ${esc(p.start)}${p.end?" s/d "+esc(p.end):""} · ${st}${p.active===false?" · disembunyikan":""}</div></div><div class="a"><button class="g sm" data-act="jedit" data-i="${i}">Edit</button><button class="r sm" data-act="jdel" data-i="${i}">Hapus</button></div></div>`}).join("")||'<div class="empty">Belum ada fan project. Pesan dari LOOP POSTBOX bertanda [FAN PROJECT] bisa kamu salin ke sini.</div>';
+}
 function tabAnn(){
   const L=seed.announcements.map((a,i)=>({a,i}));
   return L.map(({a,i})=>`<div class="it" style="--c:#e8336d"><div class="t"><b>${esc(a.title)}</b><div class="muted">${esc(String(a.at||"").slice(0,10))}${a.text?" · "+esc(a.text.slice(0,70)):""}</div></div><div class="a"><button class="g sm" data-act="aedit" data-i="${i}">Edit</button><button class="r sm" data-act="adel" data-i="${i}">Hapus</button></div></div>`).join("")||'<div class="empty">Belum ada pengumuman.</div>';
@@ -622,7 +671,7 @@ function tabInbox(){
   const un=INBOX.filter(m=>!m.is_read).length,isSch=m=>/schedule/i.test(m.kind||"");
   const L=INBOX.filter(m=>inboxF==="all"||(inboxF==="un"&&!m.is_read)||(inboxF==="sch"&&isSch(m))||(inboxF==="sug"&&!isSch(m)));
   const tabs=[["all","Semua",INBOX.length],["un","Belum dibaca",un],["sch","Jadwal",INBOX.filter(isSch).length],["sug","Saran",INBOX.filter(m=>!isSch(m)).length]];
-  const card=m=>{const k=KIND[m.kind]||[m.kind||"Pesan","#6b6f85","#eceef6",P.mail];return `<div class="mc ${m.is_read?"":"unread"}" style="--k:${k[1]};--kb:${k[2]}"><div class="mi">${IC(k[3],k[1])}</div><div class="mb"><div class="mh"><span class="kb">${esc(k[0])}</span><span class="muted">${esc(ago(m.created_at))} · ${esc(fmt(m.created_at))}${m.lang?" · "+esc(String(m.lang).toUpperCase()):""}</span>${m.is_read?"":'<em>BARU</em>'}</div><p>${esc(m.message)}</p>${/^https:\/\//.test(m.source_url||"")?`<a class="ml" href="${esc(m.source_url)}" target="_blank" rel="noopener">Buka sumber ↗</a>`:""}<div class="ma">${isSch(m)?`<button class="sm" data-mk="${m.id}">Buat jadwal</button>`:""}<button class="${m.is_read?"g":"b-main"} sm" data-act="mread" data-id="${m.id}" data-r="${m.is_read?0:1}">${m.is_read?"Tandai belum dibaca":"Tandai dibaca"}</button><button class="r sm" data-act="mdel" data-id="${m.id}">Hapus</button></div></div></div>`};
+  const card=m=>{const k=/^\[FAN PROJECT\]/.test(m.message||"")?["Fan project","#8a3d5e","#f3e1ea",P.cal]:KIND[m.kind]||[m.kind||"Pesan","#6b6f85","#eceef6",P.mail];return `<div class="mc ${m.is_read?"":"unread"}" style="--k:${k[1]};--kb:${k[2]}"><div class="mi">${IC(k[3],k[1])}</div><div class="mb"><div class="mh"><span class="kb">${esc(k[0])}</span><span class="muted">${esc(ago(m.created_at))} · ${esc(fmt(m.created_at))}${m.lang?" · "+esc(String(m.lang).toUpperCase()):""}</span>${m.is_read?"":'<em>BARU</em>'}</div><p>${esc(m.message)}</p>${/^https:\/\//.test(m.source_url||"")?`<a class="ml" href="${esc(m.source_url)}" target="_blank" rel="noopener">Buka sumber ↗</a>`:""}<div class="ma">${isSch(m)?`<button class="sm" data-mk="${m.id}">Buat jadwal</button>`:""}<button class="${m.is_read?"g":"b-main"} sm" data-act="mread" data-id="${m.id}" data-r="${m.is_read?0:1}">${m.is_read?"Tandai belum dibaca":"Tandai dibaca"}</button><button class="r sm" data-act="mdel" data-id="${m.id}">Hapus</button></div></div></div>`};
   return `<div class="ibh"><div class="ibs"><b>${un}</b><span>belum dibaca</span></div><div class="ibs"><b>${INBOX.length}</b><span>total pesan</span></div></div>
   <div class="mfbar">${tabs.map(([k,l,n])=>`<button data-if="${k}" class="${inboxF===k?"on":""}">${l} ${n}</button>`).join("")}</div>
   ${L.map(card).join("")||'<div class="empty">Tidak ada pesan di filter ini.</div>'}${cfg}`;
@@ -630,9 +679,9 @@ function tabInbox(){
 async function autoInbox(){const c=sbc();if(!seed||!c.u||!c.k||!c.p)return;try{const before=INBOX?INBOX.filter(m=>!m.is_read).length:-1;INBOX=await sbrpc("read_messages",{})||[];if(INBOX.filter(m=>!m.is_read).length!==before||tab==="x")render()}catch{}}
 setInterval(autoInbox,120000);
 /* ---------- render ---------- */
-const NAVG=[["Utama",[["h","Ringkasan",P.home]]],["Kelola",[["v","Vote",P.vote],["e","Jadwal",P.cal],["c","Konten",P.play],["f","Foto",P.img],["r","Rilisan",P.rel]]],["Komunikasi",[["a","Pengumuman",P.bell],["x","Pesan pembaca",P.mail],["s","Lagu",P.mus]]],["Sistem",[["p","Pengaturan",P.gear]]]];
+const NAVG=[["Utama",[["h","Ringkasan",P.home]]],["Kelola",[["v","Vote",P.vote],["e","Jadwal",P.cal],["c","Konten",P.play],["f","Foto",P.img],["r","Rilisan",P.rel],["b","Banner Home",P.img],["j","Fan project",P.cal]]],["Komunikasi",[["a","Pengumuman",P.bell],["x","Pesan pembaca",P.mail],["s","Lagu",P.mus]]],["Sistem",[["p","Pengaturan",P.gear]]]];
 const NAVALL=NAVG.flatMap(g=>g[1]);
-const TITLES={v:"Vote",e:"Jadwal",c:"Konten",f:"Foto",r:"Rilisan",a:"Pengumuman",x:"Pesan pembaca",s:"Lagu",p:"Pengaturan"};
+const TITLES={v:"Vote",e:"Jadwal",c:"Konten",f:"Foto",r:"Rilisan",b:"Banner Home",j:"Fan project",a:"Pengumuman",x:"Pesan pembaca",s:"Lagu",p:"Pengaturan"};
 const FILT="vecf";
 function render(){
   $("#app").style.display="block";document.body.classList.add("in");
@@ -642,16 +691,16 @@ function render(){
    <div class="srel"><small>RILISAN AKTIF</small><b>${esc(r?r.title:"Boogie Woogie")}</b></div>
    ${NAVG.map(([g,items])=>`<div class="sg"><span class="gl">${g}</span><div class="gi">${items.map(navItem).join("")}</div></div>`).join("")}
    <div class="sfoot"><span class="st"><u></u>Terhubung</span><button data-tab="out" id="forget2">Keluar</button></div>`;
-  const canAdd="vecas".includes(tab);const extraBtn=tab==="v"?`<button class="g appsbtn" id="appsb">Kelola aplikasi vote</button>`:"";const LBL={v:"vote",e:"jadwal",c:"konten",s:"lagu",a:"pengumuman"};
+  const canAdd="vecasbj".includes(tab);const extraBtn=tab==="v"?`<button class="g appsbtn" id="appsb">Kelola aplikasi vote</button>`:"";const LBL={v:"vote",e:"jadwal",c:"konten",s:"lagu",a:"pengumuman",b:"slide banner",j:"fan project"};
   const head=TITLES[tab]?`<div class="back"><h2>${TITLES[tab]}</h2></div>`:"";
   const search=canAdd?`<div class="addrow"><button class="addbtn" id="addb">+ Tambah ${LBL[tab]||""} baru</button>${extraBtn}</div>${"vec".includes(tab)?mfBar():""}${"vecs".includes(tab)?`<div class="bar"><input id="q" placeholder="Cari..." value="${esc(q)}"></div>`:""}`:(tab==="f"?mfBar():"");
-  const body={h:tabHome,a:tabAnn,x:tabInbox,r:tabRel,v:tabVote,e:tabEvent,c:tabContent,s:tabSong,f:tabPhoto,p:tabSet}[tab]();
+  const body={h:tabHome,b:tabBanner,j:tabFan,a:tabAnn,x:tabInbox,r:tabRel,v:tabVote,e:tabEvent,c:tabContent,s:tabSong,f:tabPhoto,p:tabSet}[tab]();
   const keep=document.activeElement&&document.activeElement.id==="q";
   $("#pane").innerHTML=head+search+body;if(keep){const x=$("#q");x.focus();x.setSelectionRange(99,99)}
   const on=$("#tabs .gi .on");if(on&&on.scrollIntoView&&innerWidth<900)on.scrollIntoView({inline:"center",block:"nearest"});
 }
 document.addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value.toLowerCase().trim();render()}});
-const ADD={a:()=>annForm(),r:()=>relForm(),v:()=>voteForm(),e:()=>eventForm(),c:()=>contentForm(),s:()=>songForm()};
+const ADD={b:()=>{if(seed.banners.length>=5)return msg("Maksimal 5 slide tambahan. Hapus satu dulu.","bad");bannerForm()},j:()=>fanForm(),a:()=>annForm(),r:()=>relForm(),v:()=>voteForm(),e:()=>eventForm(),c:()=>contentForm(),s:()=>songForm()};
 document.addEventListener("click",async ev=>{
   const t=ev.target.closest("button");if(!t)return;
   try{
@@ -661,7 +710,7 @@ document.addEventListener("click",async ev=>{
   if(t.dataset.tab==="out"){try{localStorage.removeItem("token")}catch{}$("#token").value="";seed=null;$("#app").style.display="none";document.body.classList.remove("in");$("#setup").style.display="";msg("Token dihapus dari browser ini.","ok");return}
   if(t.dataset.tab){tab=t.dataset.tab;q="";render();scrollTo(0,0);return}
   const i=+t.dataset.i,a=t.dataset.act;
-  if(a==="redit")relForm(i);if(a==="aedit")annForm(i);if(a==="ptag")photoTag(i);if(a==="adel"&&confirm("Hapus pengumuman ini?")){seed.announcements.splice(i,1);await save("Hapus pengumuman")}if(a==="vedit")voteForm(i);if(a==="eedit")eventForm(i);if(a==="cedit")contentForm(i);if(a==="sedit")songForm(i);
+  if(a==="bedit")bannerForm(i);if(a==="jedit")fanForm(i);if(a==="bup"&&i>0){[seed.banners[i-1],seed.banners[i]]=[seed.banners[i],seed.banners[i-1]];await save("Urutkan banner")}if(a==="bdn"&&i<seed.banners.length-1){[seed.banners[i+1],seed.banners[i]]=[seed.banners[i],seed.banners[i+1]];await save("Urutkan banner")}if(a==="bdel"&&confirm("Hapus slide ini?\n"+seed.banners[i].title)){seed.banners.splice(i,1);await save("Hapus slide banner")}if(a==="jdel"&&confirm("Hapus fan project ini?\n"+seed.fan_projects[i].name)){seed.fan_projects.splice(i,1);await save("Hapus fan project")}if(a==="redit")relForm(i);if(a==="aedit")annForm(i);if(a==="ptag")photoTag(i);if(a==="adel"&&confirm("Hapus pengumuman ini?")){seed.announcements.splice(i,1);await save("Hapus pengumuman")}if(a==="vedit")voteForm(i);if(a==="eedit")eventForm(i);if(a==="cedit")contentForm(i);if(a==="sedit")songForm(i);
   if(a==="vdel"&&confirm("Hapus vote ini?\n"+seed.votes[i].show+" · "+seed.votes[i].phase)){seed.votes.splice(i,1);await save("Hapus vote")}
   if(a==="edel"){const ev=seed.events[i];
     if(ev.series&&seed.events.filter(x=>x.series===ev.series).length>1){
