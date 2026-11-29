@@ -2054,5 +2054,19 @@
    "play": "Fandora",
    "active": true
   }
+ ],
+ "fan_projects": [],
+ "banners": [
+  {
+   "id": "crash2",
+   "image": "assets/banners/ad-crash-2-fury-road-1795921949182.jpg",
+   "title": "Crash 2: Fury Road",
+   "text": "Jisung joins the new drama. Watch it now.",
+   "label": "See details",
+   "url": "",
+   "from": "2026-11-28",
+   "to": "2026-12-31",
+   "active": true
+  }
  ]
 }
