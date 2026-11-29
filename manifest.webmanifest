@@ -1,17 +1,16 @@
 {
-  "name": "BOOGIE! PLAYGROUND",
-  "short_name": "BOOGIE!",
-  "description": "Your Little Comeback Companion. Fan-made comeback dashboard NCT DREAM.",
-  "lang": "id",
+  "name": "DREAMLOOP",
+  "short_name": "DREAMLOOP",
+  "description": "NCT DREAM fan hub: streaming, voting, schedule and fan projects.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f8f9fb",
-  "theme_color": "#1c1a2e",
+  "background_color": "#86a8e2",
+  "theme_color": "#86a8e2",
   "icons": [
-    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {"src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
