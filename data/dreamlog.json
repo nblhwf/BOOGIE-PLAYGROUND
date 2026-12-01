@@ -674,6 +674,17 @@
     "open": false
    }
   ],
-  "videos": []
+  "videos": [
+   {
+    "url": "https://youtu.be/yYCUHsNo5lI?si=pWWDSwOH3wPIDaxu",
+    "category": "nct-life",
+    "members": [
+     "Renjun",
+     "Jeno",
+     "Chenle",
+     "Jisung"
+    ]
+   }
+  ]
  }
 }
