@@ -1,8 +1,8 @@
 // Service worker sederhana supaya web tetap bisa dibuka saat sinyal jelek.
 // Network-first: selalu ambil versi terbaru, cache hanya dipakai saat offline.
 // Data Supabase (beda origin) tidak pernah di-cache di sini, jadi angka selalu segar saat online.
-const VERSION = "dreamloop-v17";
-const SHELL = ["./", "index.html", "config.js", "data/seed.js", "data/photos.js", "assets/photos/group.jpg", "manifest.webmanifest", "assets/hero.jpg", "assets/icons/icon-192.png", "assets/icons/icon-512.png"];
+const VERSION = "dreamloop-v19";
+const SHELL = ["./", "index.html", "config.js", "data/seed.js", "data/photos.js", "assets/photos/group.jpg", "manifest.webmanifest", "assets/hero.jpg", "assets/icons/icon-192.png?v=7", "assets/icons/icon-512.png?v=7", "favicon.ico?v=7"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

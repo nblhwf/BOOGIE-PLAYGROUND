@@ -11,9 +11,9 @@
 <meta property="og:title" content="DREAMLOOP">
 <meta property="og:description" content="Track, stream, vote and follow every NCT DREAM and member activity.">
 <meta property="og:image" content="assets/hero.jpg">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
-<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest?v=7">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=7"><link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png?v=7"><link rel="shortcut icon" href="favicon.ico?v=7">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DREAMLOOP">
@@ -506,6 +506,77 @@ dialog{background:var(--sheet);color:var(--ink);border:1px solid var(--glb);back
 
 /* short pages: do not stretch the header row */
 .app{align-content:start}
+
+/* Coogoong icon: the PNG has the app icon floating in white padding -> crop it to fill the tile */
+.v-ic img[src*="coogoong"]{background:transparent;clip-path:inset(16% 24% 16% 8% round 18%);transform:translateX(8.5%) scale(1.5)}
+.v-ic:has(img[src*="coogoong"]){background:linear-gradient(135deg,#3d93f7,#58c8ea)}
+/* light mode: countdown boxes */
+.count .n div{background:rgba(28,26,46,.055);border:1px solid rgba(28,26,46,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+@media (prefers-color-scheme:dark){.count .n div{background:var(--tile);border:1px solid var(--glb);box-shadow:inset 0 1px 0 var(--glh)}}
+/* postbox tabs: roomier on phones */
+.seg2 button{padding:10px 8px;font-size:13px;white-space:nowrap}
+@media(max-width:480px){.seg2{padding:4px}.seg2 button{padding:10px 4px;font-size:12.5px}}
+
+/* ===== Dreamlog ===== */
+.ytb{position:absolute;left:8px;top:8px;font-size:9.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:rgba(22,20,44,.72);color:#fff;backdrop-filter:blur(6px)}.ytb.ext{background:#e8336d}
+.cgrid .yt .ytw{display:block;margin-top:5px;font-size:10.5px;font-weight:800;color:var(--acc,#e8336d)}
+.yt .th.nth{background:linear-gradient(135deg,#ffa5cd,#a0c0ff 60%,#e9ee8b)}
+.dlyc{gap:10px}.dlyc button{flex:none;width:56px;height:auto;padding:0;background:none!important;box-shadow:none!important;border:0!important;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);position:relative}
+.dlyc button .mf{margin:0}.dlyc button i{font-style:normal;font-size:11.5px;font-weight:700;color:var(--mute)}
+.dlyc .mf-all{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:var(--on);color:var(--onfg);box-shadow:0 10px 20px var(--gls)}
+.dlyc button.on i{color:var(--ink);font-weight:800}.dlyc button.on::after{content:"";width:18px;height:3px;border-radius:3px;background:var(--acc,#e8336d);position:absolute;bottom:-7px}
+.dlyc button:not(.on) .mf{opacity:.9}
+.dlsec{margin-bottom:12px}.dlall{margin-top:4px}
+
+.dltabs{display:flex;gap:2px;padding:4px;border-radius:99px}
+.dltabs .tab{flex:1;min-width:0;padding:10px 4px;font-size:13px;white-space:nowrap;text-align:center;border-radius:99px;border-color:transparent;box-shadow:none;background:transparent}
+.dltabs .tab.on{background:var(--on);color:var(--onfg);box-shadow:0 6px 14px var(--gls)}
+@media(max-width:420px){.dltabs .tab{font-size:12.5px}}
+.mf{display:block;position:relative;width:var(--s);height:var(--s);border-radius:50%;padding:3px;margin:0 auto;flex:none;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:0 12px 24px var(--gls),inset 0 1.5px 1px rgba(255,255,255,.8),inset 0 -2px 4px rgba(0,0,0,.18)}
+.mf .mi{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--c1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.92)}
+.mf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mf .mg{position:absolute;inset:0;border-radius:50%;background:linear-gradient(155deg,rgba(255,255,255,.55),rgba(255,255,255,0) 36%)}
+.mf .ms{position:absolute;left:16%;top:7%;width:30%;height:14%;border-radius:50%;background:rgba(255,255,255,.7);filter:blur(2px);transform:rotate(-28deg)}
+.dlg{position:relative;min-height:128px;border-radius:28px;overflow:hidden;margin:14px 0 6px;background:linear-gradient(135deg,#ffa5cd,#a0c0ff 60%,#e9ee8b);border:1px solid var(--glb);box-shadow:inset 0 1.5px 1px var(--glh),0 12px 30px var(--gls);display:flex;align-items:flex-end}
+.dlgp{position:absolute;inset:0}.dlgp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dlgs{position:absolute;inset:0;background:linear-gradient(0deg,rgba(22,20,44,.78),rgba(22,20,44,.05) 70%)}
+.dlgt{position:relative;padding:16px 18px;color:#fff;display:flex;flex-direction:column;gap:3px}.dlgt b{font-size:20px;letter-spacing:-.4px}.dlgt span{font-size:12.5px;font-weight:600;opacity:.92}
+.dlhint{font-size:12px;font-weight:600;margin:8px 2px 10px}
+.dlgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:861px){.dlgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.dlm{background:var(--gl);border:1px solid var(--glb);box-shadow:inset 0 1.5px 1px var(--glh),0 12px 30px var(--gls);backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);border-radius:26px;padding:16px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);font:inherit;cursor:pointer;transition:transform .15s}
+.dlm:active{transform:scale(.97)}.dlm b{font-size:14px;margin-top:8px}.dlm small{font-size:11px;font-weight:600;color:var(--mute);text-align:center;line-height:1.3}
+.hmem{display:flex;gap:16px;overflow-x:auto;padding:6px 4px 14px;margin:0 -4px;scrollbar-width:none}.hmem::-webkit-scrollbar{display:none}
+.hm{flex:none;width:86px;background:none;border:0;padding:0;color:var(--ink);font:inherit;cursor:pointer;text-align:center}.hm b{display:block;font-size:13px;margin-top:10px}
+@media(min-width:861px){.hmem{justify-content:space-around;overflow:visible}.hm{width:112px}}
+.alb summary{align-items:center;gap:12px}
+.alc{flex:none;width:64px;height:64px;border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--c),rgba(255,255,255,.6));border:1px solid var(--glb);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.8),0 8px 18px var(--gls)}
+.alc b{font-size:16px;color:#1c1a2e;opacity:.7}.alc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.altt{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.altr{list-style:none;margin:6px 0 4px;padding:0}.altr li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:600}.altr li:last-child{border:0}
+.altr i{font-style:normal;width:20px;color:var(--mute);font-size:12px;font-weight:700}.altr span{flex:1;min-width:0}.altr li.tt span{font-weight:800}.altr em{font-style:normal;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:linear-gradient(180deg,#f3f7a8,#e2e87a);color:#1c1a2e}
+.alls{display:flex;gap:8px;margin-top:6px}.alls .btn{flex:1;min-width:0;padding:11px 4px;font-size:clamp(10.5px,3.1vw,12.5px)}
+html.dlock{overflow:hidden}
+.dlov{position:fixed;inset:0;z-index:9000;background:rgba(18,16,36,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;animation:dlf .2s ease}
+@keyframes dlf{from{opacity:0}}@keyframes dls{from{transform:translateY(24px);opacity:0}}
+.dlsh{position:relative;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(var(--sheet),var(--sheet)),var(--bg);border:1px solid var(--glb);border-radius:30px 30px 0 0;padding:22px 18px 28px;box-shadow:0 -20px 60px rgba(0,0,0,.3);animation:dls .25s ease}
+@media(min-width:861px){.dlov{align-items:center}.dlsh{border-radius:30px;max-height:86vh}}
+.dlx{position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--glb);background:var(--chipbg);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.dlhd{text-align:center}.dlhd h3{margin:10px 0 2px;font-size:22px;letter-spacing:-.4px}.dlhd p{margin:0;font-size:13px;font-weight:600;color:var(--mute)}
+.dls{margin:18px 2px 8px;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mute)}
+.dlch{display:flex;flex-wrap:wrap;gap:8px}.dlch span{font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:99px;background:var(--chipbg);border:1px solid var(--chipbd)}
+.dlcard{background:var(--gl);border:1px solid var(--glb);border-radius:22px;padding:6px 16px;box-shadow:inset 0 1.5px 1px var(--glh),0 8px 22px var(--gls)}
+.dlp{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.dlp:last-child{border:0}.dlp span{color:var(--mute);font-weight:600}.dlp b{text-align:right;font-weight:700}
+.dlr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.dlr:last-child{border:0}.dlr b{font-size:13.5px;display:block}.dlr small{font-size:11.5px;font-weight:600;color:var(--mute)}.dlr>span{font-size:11.5px;font-weight:700;color:var(--mute);text-align:right;flex:none;max-width:42%}
+.dlk{padding:4px 10px;border-radius:99px;background:var(--soft)}
+.dllist .dlr.x{display:none}.dllist.open .dlr.x{display:flex}
+.dlmore{display:block;margin:6px auto 10px;padding:9px 18px;border-radius:99px;border:1px solid var(--chipbd);background:var(--chipbg);color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.dlbt{display:flex;gap:10px;margin-top:18px}.dlbt .btn{flex:1}
+.hero .row{display:flex;gap:12px;align-items:center}
+.hero .row .btn.glass{font-size:13px;padding:11px 18px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+@media(max-width:860px){.hero .row{gap:12px;margin-bottom:6px}.hero .row .btn,.hero .row .btn.butter,.hero .row .btn.glass{font-size:12px;padding:9px 15px}}
+@media(min-width:861px){.hero .row .btn.glass{font-size:14px;padding:13px 24px}}
+
 </style>
 <style>#spl{display:none}@media(max-width:860px) and (orientation:portrait){#spl{display:block;position:fixed;inset:0;z-index:99999;background:#82a6e6;transition:opacity .5s ease,visibility .5s}#spl img{position:absolute;left:0;bottom:0;width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%)}#spl.out{opacity:0;visibility:hidden}}</style></head>
 <body><div id="spl" aria-hidden="true"><img alt="" src="assets/icons/open-phone.webp?v=5"></div><script>(function(){var e=document.getElementById("spl");var ph=matchMedia("(max-width:860px) and (orientation:portrait)").matches;try{if(!ph||sessionStorage.getItem("spl")){e.remove();return}sessionStorage.setItem("spl","1")}catch(x){if(!ph){e.remove();return}}var done=0,im=e.querySelector("img");var t=function(){if(done)return;done=1;e.classList.add("out");setTimeout(function(){e.remove()},600)};im.addEventListener("load",function(){setTimeout(t,2100)});im.addEventListener("error",t);setTimeout(t,4500)})()</script>
@@ -625,8 +696,8 @@ const LANGS={
 };
 
 LANGS.id.dict={
-"Calendar":"Kalender","See more":"Lihat lainnya","Show less":"Tutup","Fan project":"Fan project","No fan projects yet.":"Belum ada fan project.","View info":"Lihat info","See details":"Lihat detail","Start supporting":"Mulai support",
-"Know a fan project that is not listed? Tell the editor in Playground, LOOP POSTBOX.":"Tahu fan project yang belum terdaftar? Kabari editor lewat Playground, LOOP POSTBOX.",
+"Calendar":"Kalender","Our Space":"Ruang Kita","Little things to enjoy and share together.":"Hal-hal kecil untuk dinikmati dan dibagikan bersama.","Add Schedule":"Tambah jadwal","Our Members":"Anggota Kami","Album Space":"Ruang Album","There's always something new to discover about DREAM.":"Selalu ada hal baru untuk ditemukan tentang DREAM.","Tap a member to open the profile.":"Ketuk member untuk membuka profil.","Group & Units":"Grup & Unit","Basic profile":"Profil dasar","Music credits":"Kredit musik","Projects":"Proyek","Full name":"Nama lengkap","Birth date":"Tanggal lahir","Birthplace":"Tempat lahir","Nationality":"Kewarganegaraan","Position":"Posisi","Nothing added yet.":"Belum ada data.","Learn more":"Selengkapnya","TRACKLIST":"DAFTAR LAGU","LISTEN":"DENGARKAN","Title track":"Lagu utama","See all credits":"Lihat semua kredit","Show fewer":"Tampilkan lebih sedikit","See more":"Lihat lainnya","Show less":"Tutup","Fan project":"Fan project","No fan projects yet.":"Belum ada fan project.","View info":"Lihat info","See details":"Lihat detail","Start supporting":"Mulai support",
+"Know a fan project that is not listed? Tell the editor in Our Space, LOOP POSTBOX.":"Tahu fan project yang belum terdaftar? Kabari editor lewat Our Space, LOOP POSTBOX.",
 "If you spot a missing group, unit, or solo schedule, a fan project that has not been listed, or have an idea to improve the site, let us know. Your messages will go straight to the editor and stay private.":"Kalau kamu menemukan jadwal grup, unit, atau solo yang belum ada, fan project yang belum terdaftar, atau punya ide untuk memperbaiki situs, kabari kami. Pesanmu langsung masuk ke editor dan tetap privat.",
 "Project name":"Nama project","e.g. Renjun welcome event":"mis. Penyambutan Renjun","Member":"Member","Venue / location":"Venue / lokasi","Venue":"Venue","City":"Kota","Start date":"Tanggal mulai","End date (optional)":"Tanggal selesai (opsional)","Link (info or poster)":"Link (info atau poster)","Organizer account (optional)":"Akun penyelenggara (opsional)",
 "Please fill in the required fields so the editor can list it.":"Isi kolom wajib dulu supaya editor bisa mencantumkannya.","The end date can't be before the start date.":"Tanggal selesai tidak boleh sebelum tanggal mulai.","One message per minute. Links must start with https://":"Satu pesan per menit. Link harus diawali https://","No account needed. Please don't include personal information. One message per minute. Links must start with https://":"Tanpa akun. Jangan sertakan data pribadi. Satu pesan per menit. Link harus diawali https://",
@@ -637,7 +708,7 @@ LANGS.id.dict={
 "Official videos and photos, grouped by comeback.":"Video dan foto resmi, dikelompokkan per comeback.",
 "We do our best to keep DREAMLOOP up to date, but we might occasionally miss a few things along the way.":"Kami berusaha menjaga DREAMLOOP tetap terbaru, tapi kadang ada yang terlewat.",
 "If you spot a missing group, unit, or solo schedule, or have an idea to improve the site, don't hesitate to tell us! Your messages will go straight to the editor and stay private.":"Kalau kamu menemukan jadwal grup, unit, atau solo yang belum ada, atau punya ide untuk memperbaiki situs, kabari kami! Pesanmu langsung ke editor dan tetap privat.",
-"Send to editor":"Kirim ke editor","Missing schedule":"Jadwal belum ada","Suggestion":"Saran","Message":"Pesan","Source link (optional)":"Link sumber (opsional)",
+"Send to editor":"Kirim ke editor","Suggestion":"Saran","Message":"Pesan","Source link (optional)":"Link sumber (opsional)",
 "No account needed. Please don't include personal information.":"Tanpa akun. Jangan sertakan data pribadi.",
 "Please write a little more so the editor can find it.":"Tulis sedikit lebih lengkap supaya editor bisa menemukannya.",
 "The link should start with https://":"Link harus diawali https://","Please wait a minute before sending another message.":"Tunggu semenit sebelum kirim pesan lagi.",
@@ -647,7 +718,7 @@ LANGS.id.rules=[[/ · exact time follows the official announcement/," · jam pas
 /* ---- Korean (keyed by the English text) ---- */
 LANGS.ko.dict={
 "Announcements":"공지","Close":"닫기","No announcements yet.":"아직 공지가 없습니다.","Open link":"링크 열기","Open DREAMLOOP from your home screen and get alerts for new announcements.":"홈 화면에서 DREAMLOOP을 열고 새 공지 알림을 받아보세요.","Add to home":"홈 화면에 추가","Turn on alerts":"알림 켜기","Alerts on":"알림 켜짐",
-"Home":"홈","MV Tracker":"MV 트래커","Stream & Vote":"스트리밍 & 투표","Schedule":"스케줄","Content":"콘텐츠","Playground":"플레이그라운드","MV":"MV","Play":"플레이",
+"Home":"홈","MV Tracker":"MV 트래커","Stream & Vote":"스트리밍 & 투표","Schedule":"스케줄","Content":"콘텐츠","Our Space":"우리의 공간","Dreamlog":"드림로그","Our Members":"멤버","Album Space":"앨범 스페이스","Learn more":"더 알아보기","Title track":"타이틀곡","TRACKLIST":"트랙리스트","LISTEN":"듣기","Little things to enjoy and share together.":"함께 즐기고 나누는 작은 것들.","MV":"MV","Play":"플레이",
 "NCT DREAM · group & solo · every era":"NCT DREAM · 그룹 & 솔로 · 모든 시대","Add to home screen":"홈 화면에 추가","Enable notifications":"알림 켜기","Notifications":"알림",
 "Fan-made, non-profit. Not affiliated with SM Entertainment or NCT DREAM.":"팬이 만든 비영리 사이트입니다. SM엔터테인먼트 및 NCT DREAM과 관련이 없습니다.",
 "Views data is being prepared and will appear here automatically.":"조회수 데이터를 준비 중이며 곧 자동으로 표시됩니다.",
@@ -679,7 +750,7 @@ LANGS.ko.dict={
 "Song list is not available yet.":"곡 목록이 아직 없습니다.","Listen on YouTube":"YouTube에서 듣기","Back":"뒤로","Restart":"다시 시작","DREAM PICK! results":"DREAM PICK! 결과","Share your result":"결과 공유","Nickname on the card (optional)":"카드에 넣을 닉네임 (선택)","Create card":"카드 만들기","Download":"다운로드","Share to X":"X에 공유","Play again":"다시 하기",
 "We do our best to keep DREAMLOOP up to date, but we might occasionally miss a few things along the way.":"DREAMLOOP을 최신 상태로 유지하려고 노력하지만, 가끔 놓치는 부분이 있을 수 있습니다.",
 "If you spot a missing group, unit, or solo schedule, or have an idea to improve the site, don't hesitate to tell us! Your messages will go straight to the editor and stay private.":"빠진 그룹·유닛·솔로 일정을 발견했거나 사이트를 개선할 아이디어가 있다면 망설이지 말고 알려주세요! 메시지는 편집자에게만 전달되며 공개되지 않습니다.",
-"Missing schedule":"누락된 일정","Suggestion":"제안","Message":"메시지","Source link (optional)":"출처 링크 (선택)","Send to editor":"편집자에게 보내기","No account needed. Please don't include personal information.":"계정은 필요 없습니다. 개인정보는 적지 말아주세요.",
+"Add Schedule":"일정 추가","Suggestion":"제안","Message":"메시지","Source link (optional)":"출처 링크 (선택)","Send to editor":"편집자에게 보내기","No account needed. Please don't include personal information.":"계정은 필요 없습니다. 개인정보는 적지 말아주세요.",
 "Event name, member or group, date and time, source link":"이벤트 이름, 멤버 또는 그룹, 날짜와 시간, 출처 링크",
 "Please write a little more so the editor can find it.":"편집자가 확인할 수 있도록 조금 더 자세히 적어주세요.","The link should start with https://":"링크는 https://로 시작해야 합니다.","Please wait a minute before sending another message.":"다른 메시지를 보내려면 1분 정도 기다려주세요.","LOOP POSTBOX isn't active yet.":"LOOP POSTBOX는 아직 활성화되지 않았습니다.","Sent to the editor. Thank you!":"편집자에게 전달되었습니다. 감사합니다!","Couldn't send right now. Please try again later.":"지금은 보낼 수 없습니다. 나중에 다시 시도해주세요.","Thank you!":"감사합니다!",
 "Singles / OST / Collabs":"싱글 / OST / 콜라보","Japan":"일본","Zoom out":"축소","Zoom in":"확대","Language":"언어","VS":"VS","WIB":"WIB","KST":"KST","UTC":"UTC"
@@ -747,7 +818,8 @@ async function loadData(){
   D.ratings=r;D.moments=seed.moments||SEEDV.moments||[];D.songs=seed.songs||SEEDV.songs||[];D.meta=(ej&&ej.meta)||{};D.settings=seed.settings||SEEDV.settings||{};
   const oid=D.settings.onesignal_app_id||CFG.ONESIGNAL_APP_ID;if(oid)initPush(oid);
   const gc=D.settings.goatcounter||CFG.GOATCOUNTER;if(gc&&!document.getElementById('gc')){const sc=document.createElement('script');sc.id='gc';sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter='https://'+String(gc).replace(/[^\w-]/g,'')+'.goatcounter.com/count';document.head.appendChild(sc)}D.content=seed.content||SEEDV.content||[];
-  D.banners=seed.banners||SEEDV.banners;D.fan_projects=seed.fan_projects||SEEDV.fan_projects||[];D.releases=seed.releases||SEEDV.releases||[];D.ann=(seed.announcements||SEEDV.announcements||[]);D.voting_apps=(seed.voting_apps||SEEDV.voting_apps||[]);D.vlatest=(vl&&vl.views)||{};applyRelease();
+  D.banners=seed.banners||SEEDV.banners;D.fan_projects=seed.fan_projects||SEEDV.fan_projects||[];D.releases=seed.releases||SEEDV.releases||[];D.ann=(seed.announcements||SEEDV.announcements||[]);D.voting_apps=(seed.voting_apps||SEEDV.voting_apps||[]);D.vlatest=(vl&&vl.views)||{};{const dl=await fj("dreamlog.json");D.dl=dl||{};const have=new Set((D.releases||[]).map(x=>x.id));D.releases=[...(D.releases||[]),...((D.dl.releases)||[]).filter(x=>x&&x.id&&!have.has(x.id)).map(x=>({...x,active:false,type:x.type||"group",member:x.member||"NCT DREAM",wins:x.wins||[]}))]}
+applyRelease();
 }
 
 
@@ -863,8 +935,8 @@ const inc=n=>n==null?"–":"+"+nf(n);
 /* ============================================================
    Pages
    ============================================================ */
-const PAGES=[["home","Home",PAL[2]],["mv","MV Tracker",PAL[0]],["stream","Stream & Vote",PAL[3]],["schedule","Schedule",PAL[1]],["content","Content",PAL[6]],["play","Playground",PAL[5]]];
-const MOB={home:"Home",mv:"MV",stream:"Stream & Vote",schedule:"Schedule",content:"Content",play:"Play"};
+const PAGES=[["home","Home",PAL[2]],["mv","MV Tracker",PAL[0]],["stream","Stream & Vote",PAL[3]],["schedule","Schedule",PAL[1]],["content","Dreamlog",PAL[6]],["play","Our Space",PAL[5]]];
+const MOB={home:"Home",mv:"MV",stream:"Stream & Vote",schedule:"Schedule",content:"Dreamlog",play:"Our Space"};
 const TICK=["NCT DREAM","STREAM · VOTE · CELEBRATE","GROUP & SOLO"];
 
 const isStandalone=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch{return false}};
@@ -885,7 +957,6 @@ function contentHtml(){
 async function afterHome(){
   carInit();
   $$('[data-hm]').forEach(b=>b.onclick=()=>{fMemH=b.dataset.hm;render()});
-  $$('[data-photos]').forEach(a=>a.onclick=()=>{fCT='ph'});
   await fillYtTitles();
 }
 async function fillYtTitles(){
@@ -904,23 +975,147 @@ async function fillYtTitles(){
 
 let fCT="yt",fCM="all";
 const relTitle=id=>{const r=RELS().find(x=>x.id===id);return r?r.title:id};
-const relOrder=()=>{const L=RELS().slice();return L.sort((a,b)=>(b.active?1:0)-(a.active?1:0)||new Date(b.release_at||0)-new Date(a.release_at||0))};
+const relKey=r=>new Date(r.release_at||((r.year||0)+"-06-30"));
+const relOrder=()=>{const L=RELS().slice();return L.sort((a,b)=>(b.active?1:0)-(a.active?1:0)||relKey(b)-relKey(a))};
 const openCG=new Set();
-function pContent(){
-  const keep=x=>fCM==="all"||memOf(x).includes(fCM);
-  const fold=(r,n,unit,inner)=>`<details class="rcp cdet" data-cg="${esc(r.id)}" ${openCG.has(r.id)?"open":""}><summary><div style="flex:1;min-width:0">${memTag(r)}<div class="rt">${esc(r.title)}</div><div class="muted">${esc(r.album||"")}${r.album?" · ":""}${n} ${unit}${n===1?"":"s"}</div></div><span class="chev">⌄</span></summary><div class="rcb">${inner}</div></details>`;
-  const groups=relOrder().map(r=>{
-    if(fCT==="yt"){const L=ytAll().filter(c=>c.release===r.id&&keep(c));return L.length?fold(r,L.length,"video",`<div class="cgrid">${L.map(ytCard).join("")}</div>`):""}
-    const L=momentsAll().filter(m=>relOf(m)===r.id&&keep(m));
-    return L.length?fold(r,L.length,"photo",`<div class="pgrid">${L.map((m,i)=>{const c=PAL[[0,3,1,5,4,2,6][i%7]];return `<div class="moment" style="--c:${c}"><img src="${esc(phSrc(m.src))}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></div>`}).join("")}</div>`):""}).join("");
-  return `${banner()}<div class="top"><div><h2>Content</h2><p>Official videos and photos, grouped by comeback.</p></div></div>
-  <div class="tabs"><button class="tab ${fCT==="yt"?"on":""}" data-ct="yt">YouTube</button><button class="tab ${fCT==="ph"?"on":""}" data-ct="ph">Photos</button></div>
-  ${memChips(fCM,"cm")}
-  ${groups||'<div class="empty">Nothing here yet for this filter.</div>'}`;
+/* ============ Dreamlog: Our Members | Album Space | YouTube ============ */
+let fDL="members";
+const MC={Renjun:["#ffe27a","#e8b400"],Haechan:["#b02a4e","#6e1230"],Jeno:["#8fd8ff","#2aa7ee"],Jaemin:["#ffa6d1","#ff5aa5"],Chenle:["#6d8fff","#2b4fd8"],Jisung:["#f6f7fa","#a9aebb"]};
+const dlMems=()=>MEMBERS.map(n=>({name:n,...(((D.dl&&D.dl.members)||[]).find(m=>m.name===n)||{})}));
+const dlMem=n=>dlMems().find(m=>m.name===n);
+const phS=p=>{if(!p||!p.src)return"";const x=p.x==null?50:p.x,y=p.y==null?30:p.y;return `<img src="${esc(phSrc(p.src))}" alt="" loading="lazy" style="object-position:${x}% ${y}%;transform:scale(${p.z||1});transform-origin:${x}% ${y}%" onerror="this.remove()">`};
+const mface=(m,sz)=>{const c=MC[m.name]||["#ddd","#999"];return `<span class="mf" style="--s:${sz}px;--c1:${c[0]};--c2:${c[1]}"><span class="mi">${phS(m.photo)}<b class="mg"></b></span><i class="ms"></i></span>`};
+const fmtD=v=>{const d=new Date(v+"T00:00:00Z");return isNaN(d)?String(v||""):d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})};
+const igUrl=v=>{v=String(v||"").trim();if(!v)return"";return /^https?:\/\//.test(v)?safeUrl(v):"https://instagram.com/"+v.replace(/^@/,"")};
+function dlGroup(){
+  const g=(D.dl&&D.dl.group)||{},deb=g.debut||"2016-08-25";
+  return `<div class="dlg">${g.photo&&g.photo.src?`<div class="dlgp">${phS(g.photo)}</div>`:""}<div class="dlgs"></div><div class="dlgt"><b>NCT DREAM</b><span>Debut ${fmtD(deb)} · 6 members · fandom ${esc(g.fandom||"NCTzen")}</span></div></div>`;
 }
+function dlMembers(){
+  return `${dlGroup()}<div class="muted dlhint">Tap a member to open the profile.</div>
+  <div class="dlgrid">${dlMems().map(m=>`<button class="g-card dlm" data-mem="${esc(m.name)}">${mface(m,92)}<b>${esc(m.name)}</b><small>${esc(m.position||"")}</small></button>`).join("")}</div>`;
+}
+const alOpen=new Set();let alInit=false;
+const slug2=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function dlAlbumList(){
+  const by=new Map();
+  (D.songs||[]).forEach(x=>{if(!by.has(x.a))by.set(x.a,{title:x.a,year:x.y||null,tracks:[]});by.get(x.a).tracks.push(x.t)});
+  const ov=(D.dl&&D.dl.albums)||[];
+  const out=[...by.values()].map(a=>({...a,...(ov.find(o=>o.title===a.title)||{})}));
+  ov.forEach(o=>{if(!by.has(o.title))out.push({tracks:[],...o})});
+  out.forEach(a=>{a.id=slug2(a.title);const r=RELS().find(x=>x.album===a.title);
+    a.special=/single|ost|jepang/i.test(a.title)||(!a.year&&!a.date&&!r);
+    if(r&&!a.date&&r.release_at)a.date=String(r.release_at).slice(0,10);
+    a.tt=a.title_track||((r&&r.type!=="solo"&&(r.active||r.tt))?r.title:"");
+    a.sortKey=a.date?new Date(a.date):new Date((a.year||0)+"-06-30")});
+  return out.sort((a,b)=>(a.special-b.special)||(b.sortKey-a.sortKey));
+}
+async function dlCovers(){
+  for(const el of $$(".alc[data-q]")){
+    const q=el.dataset.q;if(!q||el.querySelector("img"))continue;
+    const key="dlc_"+el.dataset.id;let u=null;try{u=localStorage.getItem(key)}catch{}
+    if(u===null){
+      try{
+        const r=await fetch("https://itunes.apple.com/search?entity=album&limit=8&term="+encodeURIComponent("NCT DREAM "+q));
+        const j=await r.json(),n=x=>String(x||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+        const hit=(j.results||[]).find(x=>/nct/i.test(x.artistName||"")&&n(x.collectionName).includes(n(q)))||null;
+        u=hit?String(hit.artworkUrl100).replace(/\d+x\d+bb/,"400x400bb"):"";
+        try{localStorage.setItem(key,u)}catch{}
+      }catch{continue}
+    }
+    if(u&&el.isConnected){const i=document.createElement("img");i.src=u;i.alt="";i.loading="lazy";i.onerror=()=>i.remove();el.appendChild(i)}
+  }
+}
+function dlAlbums(){
+  const L=dlAlbumList();if(!alInit){alInit=true;const f=L.find(a=>!a.special);if(f)alOpen.add(f.id)}
+  const nm=a=>/single|ost/i.test(a.title)?"Singles, OST & collabs":/jepang/i.test(a.title)?"Japan releases":a.title;
+  const cover=(a,i)=>`<span class="alc" data-q="${esc(a.cover?"":a.title)}" data-id="${esc(a.id)}" style="--c:${PAL[i%PAL.length]}">${a.cover?`<img src="${esc(phSrc(a.cover))}" alt="" loading="lazy" onerror="this.remove()">`:`<b>${esc(nm(a).slice(0,2).toUpperCase())}</b>`}</span>`;
+  const q=encodeURIComponent;
+  const card=(a,i)=>{
+    const meta=[a.type,a.date?fmtD(a.date).replace(/^\d+ /,m=>m):(a.year||"")].filter(Boolean).join(" · ")+(a.tracks.length?` · ${a.tracks.length} track${a.tracks.length===1?"":"s"}`:"");
+    const key="NCT DREAM "+a.title,sp=safeUrl(a.spotify)||"https://open.spotify.com/search/"+q(key),ap=safeUrl(a.apple)||"https://music.apple.com/search?term="+q(key),yt=safeUrl(a.ytm)||"https://music.youtube.com/search?q="+q(key);
+    const tl=a.tracks.map((t,k)=>`<li${a.tt&&t.toLowerCase()===a.tt.toLowerCase()?' class="tt"':""}><i>${k+1}</i><span>${esc(t)}</span>${a.tt&&t.toLowerCase()===a.tt.toLowerCase()?"<em>Title track</em>":""}</li>`).join("");
+    return `<details class="rcp alb" data-al="${esc(a.id)}" ${alOpen.has(a.id)?"open":""}><summary>${cover(a,i)}<div style="flex:1;min-width:0"><div class="rt">${esc(nm(a))}</div><div class="muted">${esc(meta)}</div>${a.tt?`<span class="altt">Title track · ${esc(a.tt)}</span>`:""}</div><span class="chev">⌄</span></summary>
+    <div class="rcb">${tl?`<div class="rk">TRACKLIST</div><ol class="altr">${tl}</ol>`:""}${a.special?"":`<div class="rk">LISTEN</div><div class="alls"><a class="btn butter" href="${esc(sp)}" target="_blank" rel="noopener">Spotify</a><a class="btn ghost" href="${esc(ap)}" target="_blank" rel="noopener">Apple Music</a><a class="btn ghost" href="${esc(yt)}" target="_blank" rel="noopener">YouTube Music</a></div>`}</div></details>`};
+  return `<div class="rcp-l">${L.map(card).join("")||'<div class="empty">No albums yet.</div>'}</div>`;
+}
+let cgInit=false;const cgAll=new Set();
+const ytIdOf=u=>(String(u||"").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1]||(/^[\w-]{11}$/.test(String(u||""))?u:"");
+function dlVideos(){
+  const y=(D.dl&&D.dl.yt)||{},ex=ytAll(),seen=new Set(ex.map(c=>c.id));
+  const own=(y.videos||[]).map((v,i)=>{const id=v.id||ytIdOf(v.url);return {...v,id:id||"",ext:!id,key:id||("x"+i),members:v.members&&v.members.length?v.members:["NCT DREAM"],ord:i}}).filter(v=>v.url||v.id).filter(v=>!v.id||!seen.has(v.id)||v.category);
+  return {ex,own};
+}
+function dlSections(){
+  const y=(D.dl&&D.dl.yt)||{},{ex,own}=dlVideos(),cats=(y.categories||[]).slice();
+  const secs=[];
+  relOrder().forEach(r=>{const L=ex.filter(c=>c.release===r.id&&!own.some(o=>o.id&&o.id===c.id&&o.category));if(L.length)secs.push({id:"rel-"+r.id,title:r.title,sub:"Comeback",items:L,tag:r,open:!!r.active})});
+  cats.forEach(c=>{let L=own.filter(v=>v.category===c.id);if(c.order==="old")L=L.slice().reverse();secs.push({id:"cat-"+c.id,title:c.title,sub:c.desc||"",items:L,open:c.open===true,cat:c,keepEmpty:true})});
+  const rest=own.filter(v=>!v.category||!cats.some(c=>c.id===v.category));
+  if(rest.length)secs.push({id:"cat-more",title:"More",sub:"",items:rest,open:false});
+  return secs;
+}
+const ytBadge=(c)=>c.ext?`<span class="ytb ext">Watch on ${esc(c.source||"app")}</span>`:`<span class="ytb">YouTube</span>`;
+const ytCard2=c=>{
+  const who=(c.members||[]).filter(m=>m!=="NCT DREAM");const tag=`<small class="ytw">${esc(who.length?who.join(", "):"NCT DREAM")}</small>`;
+  if(c.ext){const u=safeUrl(c.url);const th=c.thumb?`background-image:url(${esc(phSrc(c.thumb))})`:"";return `<a class="yt" href="${esc(u||"#")}" target="_blank" rel="noopener"><div class="th ${c.thumb?"":"nth"}" style="${th}">${ytBadge(c)}</div><b>${esc(c.title||"Watch")}</b>${tag}</a>`}
+  return `<a class="yt" href="https://youtu.be/${esc(c.id)}" target="_blank" rel="noopener"><div class="th" style="background-image:url(https://i.ytimg.com/vi/${esc(c.id)}/hqdefault.jpg)">${ytBadge(c)}</div><b data-yid="${esc(c.id)}" data-need="${c.title?"":"1"}">${esc(c.title||"Tonton di YouTube")}</b>${tag}</a>`;
+};
+const dlYTchips=cur=>`<div class="mchips dlyc">${["all",...MEMBERS].map(k=>{const m=k==="all"?null:dlMem(k);return `<button class="${cur===k?"on":""}" data-cm="${esc(k)}">${k==="all"?`<span class="mf-all">All</span>`:mface(m,52)}<i>${k==="all"?"All":esc(k)}</i></button>`}).join("")}</div>`;
+function dlYT(){
+  const keep=x=>fCM==="all"||(x.members||[]).includes(fCM);
+  const S=dlSections().map(s=>({...s,items:s.items.filter(keep)})).filter(s=>s.items.length);
+  if(!cgInit){cgInit=true;dlSections().forEach(s=>{if(s.open)openCG.add(s.id)})}
+  const html=S.map(s=>{
+    const n=s.items.length,open=openCG.has(s.id),exp=cgAll.has(s.id),show=exp?s.items:s.items.slice(0,4);
+    return `<details class="rcp cdet dlsec" data-cg="${esc(s.id)}" ${open?"open":""}><summary><div style="flex:1;min-width:0"><div class="rt">${esc(s.title)}</div><div class="muted">${esc([s.sub,n+" video"+(n===1?"":"s")].filter(Boolean).join(" · "))}</div></div><span class="chev">⌄</span></summary><div class="rcb"><div class="cgrid">${show.map(ytCard2).join("")}</div>${n>4?`<button class="dlmore dlall" data-all="${esc(s.id)}">${exp?"Show less":"See all ("+n+")"}</button>`:""}</div></details>`}).join("");
+  return `${dlYTchips(fCM)}${html||'<div class="empty">Nothing here yet for this filter.</div>'}`;
+}
+function pContent(){
+  const T=[["members","Our Members"],["albums","Album Space"],["yt","YouTube"]];
+  return `${banner()}<div class="top"><div><h2>Dreamlog</h2><p>There's always something new to discover about DREAM.</p></div></div>
+  <div class="tabs dltabs">${T.map(([k,l])=>`<button class="tab ${fDL===k?"on":""}" data-dl="${k}">${l}</button>`).join("")}</div>
+  ${fDL==="members"?dlMembers():fDL==="albums"?dlAlbums():dlYT()}`;
+}
+/* member profile sheet (opened from Home or Dreamlog) */
+function closeSheet(){const o=document.getElementById("dlov");if(o)o.remove();document.documentElement.classList.remove("dlock")}
+function openMember(name){
+  const m=dlMem(name);if(!m)return;closeSheet();
+  const c=MC[name]||["#ddd","#999"];
+  const row=(l,v)=>v?`<div class="dlp"><span>${l}</span><b>${esc(v)}</b></div>`:"";
+  const units=(m.units||[]).map(u=>`<span>${esc(u)}</span>`).join("");
+  const cr=m.credits||[],pj=m.projects||[];
+  const crH=cr.length?`<div class="dllist" id="dlcr">${cr.map((x,i)=>`<div class="dlr${i>2?" x":""}"><div><b>${esc(x.title)}</b><small>${esc([x.group,x.year].filter(Boolean).join(" · "))}</small></div>${x.role?`<span>${esc(x.role)}</span>`:""}</div>`).join("")}</div>${cr.length>3?`<button class="dlmore" data-tgl="dlcr" data-n="${cr.length}">See all credits (${cr.length})</button>`:""}`:'<div class="muted">Nothing added yet.</div>';
+  const pjH=pj.length?`<div class="dllist" id="dlpj">${pj.map((x,i)=>`<div class="dlr${i>2?" x":""}"><div><b>${esc(x.title)}</b><small>${esc(x.note||"")}</small></div>${x.kind?`<span class="dlk">${esc(x.kind)}</span>`:""}</div>`).join("")}</div>${pj.length>3?`<button class="dlmore" data-tgl="dlpj" data-n="${pj.length}">See all projects (${pj.length})</button>`:""}`:'<div class="muted">Nothing added yet.</div>';
+  const ig=igUrl(m.instagram);
+  const el=document.createElement("div");el.id="dlov";el.className="dlov";
+  el.innerHTML=`<div class="dlsh" role="dialog" aria-modal="true" aria-label="${esc(name)}"><button class="dlx" data-x="1" aria-label="Close">×</button>
+    <div class="dlhd">${mface(m,112)}<h3>${esc(name)}</h3><p>${esc(m.position||"")}</p></div>
+    ${units?`<div class="dls">Group & Units</div><div class="dlch">${units}</div>`:""}
+    <div class="dls">Basic profile</div><div class="dlcard">${row("Full name",m.full)}${row("Birth date",m.birth?fmtD(m.birth):"")}${row("Birthplace",m.birthplace)}${row("Nationality",m.nationality)}${row("Position",m.position)}</div>
+    <div class="dls">Music credits</div><div class="dlcard">${crH}</div>
+    <div class="dls">Projects</div><div class="dlcard">${pjH}</div>
+    ${ig?`<div class="dlbt"><a class="btn butter" href="${esc(ig)}" target="_blank" rel="noopener">Instagram</a></div>`:""}</div>`;
+  document.body.appendChild(el);document.documentElement.classList.add("dlock");
+}
+function homeMembers(){
+  return `<section class="h">Our Members <a href="#/content" data-dlt="members">See all</a></section><div class="hmem">${dlMems().map(m=>`<button class="hm" data-mem="${esc(m.name)}">${mface(m,84)}<b>${esc(m.name)}</b></button>`).join("")}</div>`;
+}
+document.addEventListener("click",e=>{
+  const x=e.target.closest("[data-mem],[data-dlt],[data-x],[data-tgl],#dlov");if(!x)return;
+  if(x.dataset.mem){openMember(x.dataset.mem);return}
+  if(x.dataset.dlt){fDL=x.dataset.dlt;if(fDL==="albums"){alInit=true;const r=RELS().find(r=>r.active);if(r&&r.album)alOpen.add(slug2(r.album))}return}
+  if(x.dataset.tgl){const l=document.getElementById(x.dataset.tgl),o=l.classList.toggle("open");x.textContent=o?(x.textContent.replace(/^See all/,"Show fewer").replace(/ \(\d+\)$/,"")):x.textContent;if(!o){x.textContent=(l.id==="dlcr"?"See all credits":"See all projects")+" ("+x.dataset.n+")"}return}
+  if(x.dataset.x||x.id==="dlov"&&e.target===x){closeSheet()}
+});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+addEventListener("hashchange",closeSheet);
 async function afterContent(){
   $$("details[data-cg]").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)openCG.add(d.dataset.cg);else openCG.delete(d.dataset.cg)}));
-  $$("[data-ct]").forEach(b=>b.onclick=()=>{fCT=b.dataset.ct;render()});
+  $$("[data-dl]").forEach(b=>b.onclick=()=>{fDL=b.dataset.dl;render()});
+  $$("[data-all]").forEach(b=>b.onclick=()=>{const k=b.dataset.all;if(cgAll.has(k))cgAll.delete(k);else cgAll.add(k);render()});
+  dlCovers();
+  $$("details[data-al]").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)alOpen.add(d.dataset.al);else alOpen.delete(d.dataset.al)}));
   $$("[data-cm]").forEach(b=>b.onclick=()=>{fCM=b.dataset.cm;render()});
   await fillYtTitles();
 }
@@ -999,7 +1194,7 @@ function carHtml(){
     <span class="tag">${esc(R.member||"NCT DREAM")}</span><span class="tag">${esc(R.album||"")}</span>
     <h1>${esc(String(R.title||"").toUpperCase()).replace(/ /,"<br>")}</h1>
     <p>${esc(R.tagline||"")}</p>
-    <div class="row"><a class="btn butter" href="#/stream">Start supporting</a></div>
+    <div class="row"><a class="btn butter" href="#/stream">Start supporting</a><a class="btn glass" href="#/content" data-dlt="albums">Learn more</a></div>
   </div></div>`;
   const ad=x=>`<div class="ad"><div class="bgimg" style="background-image:url('${esc(x.img)}');background-position:${x.fan?"center":"right 20%"}"></div><div class="blurhalf"></div><div>${x.fan?'<span class="tag">FAN PROJECT</span><br>':""}<h2>${esc(x.title)}</h2>${x.text?`<p>${esc(x.text)}</p>`:""}${x.url?`<div class="row"><a class="btn butter" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a></div>`:""}</div></div>`;
   const slides=[first,...ex.map(ad)],n=slides.length;
@@ -1049,7 +1244,7 @@ function pHome(){
     <div class="jd"><section class="h">Jadwal terdekat <a href="#/schedule">Kalender</a></section>${memChips(fMemH,"hm")}<div class="list">${ev.length?ev.map(evItem).join(""):'<div class="empty">Belum ada jadwal terverifikasi.</div>'}</div></div>
   </div>
   ${contentHtml()}
-  ${momentsAll().length?`<section class="h">Comeback moments <a href="#/content" data-photos="1">Semua</a></section><div class="moments">${momentsAll().map((m,i)=>{const c=PAL[[0,3,1,5,4,2,6][i%7]];return `<div class="moment" style="--c:${c}"><img src="${esc(phSrc(m.src))}" alt="${esc(m.cap)}" onerror="this.parentNode.style.display='none'">${m.cap?`<span style="${(c===PAL[5]||c===PAL[2])?"color:#1c1a2e":""}">${esc(m.cap)}</span>`:""}</div>`}).join("")}</div>`:""}
+  ${homeMembers()}
 
 `;
 }
@@ -1057,7 +1252,7 @@ function pHome(){
 
 /* ---- Comeback Recap ---- */
 const RELS=()=>{const L=D.releases||[];return L.length?L:[REL()]};
-const relDate=r=>r.release_at?dateStr(r.release_at,TZ,{day:"numeric",month:"short",year:"numeric"}):"";
+const relDate=r=>r.release_at?dateStr(r.release_at,TZ,{day:"numeric",month:"short",year:"numeric"}):(r.year?String(r.year):"");
 let fRec="all";const openRec=new Set();
 const recChips=()=>`<div class="tabs" style="margin-top:2px">${["all","NCT DREAM",...MEMBERS].map(k=>`<button class="tab ${fRec===k?"on":""}" data-rec="${esc(k)}">${k==="all"?"All":esc(k)}</button>`).join("")}</div>`;
 const recKeep=r=>fRec==="all"||(r.member||"NCT DREAM")===fRec;
@@ -1176,7 +1371,7 @@ function pFan(){
   return `<div class="top"><div><h2>Schedule</h2><p>Promo calendar, voting schedule and official YouTube content.</p></div>${tzSel()}</div>${schTabs()}
   <div class="mchips">${MEMLIST.map(k=>`<button class="${fpMem===k?"on":""}" data-fm="${esc(k)}">${k==="all"?"All":esc(k)}</button>`).join("")}</div>
   ${L.length?`<div class="fp-list">${L.map(fpCard).join("")}</div>`:'<div class="empty">No fan projects yet.</div>'}
-  <p class="muted" style="text-align:center;margin-top:14px">Know a fan project that is not listed? Tell the editor in Playground, LOOP POSTBOX.</p>`;
+  <p class="muted" style="text-align:center;margin-top:14px">Know a fan project that is not listed? Tell the editor in Our Space, LOOP POSTBOX.</p>`;
 }
 function pSchedule(){
   if(schTab==='fp')return pFan();
@@ -1214,7 +1409,7 @@ function afterSchedule(){
 /* ---------- Playground ---------- */
 let pTab=store.get("ptab2","wm");if(!["wm","pick","box"].includes(pTab))pTab="wm";
 function pPlay(){
-  return `<div class="top"><div><h2>Playground</h2><p>Bikin konten comeback versimu sendiri, lalu bagikan.</p></div></div>
+  return `<div class="top"><div><h2>Our Space</h2><p>Little things to enjoy and share together.</p></div></div>
   <div class="tabs"><button class="tab ${pTab==="wm"?"on":""}" data-t="wm">Watermark</button><button class="tab ${pTab==="pick"?"on":""}" data-t="pick">DREAM PICK!</button><button class="tab ${pTab==="box"?"on":""}" data-t="box">LOOP POSTBOX</button></div><div id="ptab"></div>`;
 }
 function afterPlay(){$$("[data-t]").forEach(b=>b.onclick=()=>{pTab=b.dataset.t;store.set("ptab2",pTab);render()});(pTab==="wm"?tabWm:pTab==="box"?tabBox:tabPick)()}
@@ -1225,7 +1420,7 @@ function tabBox(){
   const el=$("#ptab"),fp=BX.kind==="fan_project";
   const fld=([id,l,ph,req,t])=>`<div><label class="f" for="bx_${id}">${l}${req?" *":""}</label><input type="${t||"text"}" id="bx_${id}" maxlength="200" placeholder="${ph}" value="${esc(BX[id]||"")}"></div>`;
   el.innerHTML=`<div class="card pbx"><div><h3 style="font-size:20px">LOOP POSTBOX</h3><p class="muted" style="margin-top:6px;font-size:13px;line-height:1.6">We do our best to keep DREAMLOOP up to date, but we might occasionally miss a few things along the way.<br><br>If you spot a missing group, unit, or solo schedule, a fan project that has not been listed, or have an idea to improve the site, let us know. Your messages will go straight to the editor and stay private.</p></div>
-  <div class="seg2" style="margin:0;max-width:none"><button class="${BX.kind==="schedule"?"on":""}" data-bk="schedule">Missing schedule</button><button class="${BX.kind==="suggestion"?"on":""}" data-bk="suggestion">Suggestion</button><button class="${fp?"on":""}" data-bk="fan_project">Fan project</button></div>
+  <div class="seg2" style="margin:0;max-width:none"><button class="${BX.kind==="schedule"?"on":""}" data-bk="schedule">Add Schedule</button><button class="${BX.kind==="suggestion"?"on":""}" data-bk="suggestion">Suggestion</button><button class="${fp?"on":""}" data-bk="fan_project">Fan project</button></div>
   ${fp?`${fld(FPF[0])}${fld(FPF[1])}<div class="two2">${fld(FPF[2])}${fld(FPF[3])}</div><div class="two2">${fld(FPF[4])}${fld(FPF[5])}</div>${fld(FPF[6])}${fld(FPF[7])}`:`<div><label class="f" for="bxm" style="margin-top:0">Message</label><textarea id="bxm" rows="5" maxlength="1000" placeholder="Event name, member or group, date and time, source link">${esc(BX.m||"")}</textarea></div>
   <div><label class="f" for="bxl" style="margin-top:0">Source link (optional)</label><input type="text" id="bxl" maxlength="300" placeholder="https://" value="${esc(BX.l||"")}"></div>`}
   <input class="hp" type="text" id="bxh" tabindex="-1" autocomplete="off" aria-hidden="true">

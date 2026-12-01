@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="id"><head><link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=7"><link rel="shortcut icon" href="favicon.ico?v=7"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=7"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Editor — DREAMLOOP</title>
 <style>
 :root{--ink:#1c1a2e;--mute:#6d7183;--line:#e6e8ee;--teal:#1b8f96;--blue:#2a7ea6;--rasp:#d62f5c;--butter:#e6ec98;--bg:#f2f4f8}
@@ -679,9 +679,198 @@ function tabInbox(){
 async function autoInbox(){const c=sbc();if(!seed||!c.u||!c.k||!c.p)return;try{const before=INBOX?INBOX.filter(m=>!m.is_read).length:-1;INBOX=await sbrpc("read_messages",{})||[];if(INBOX.filter(m=>!m.is_read).length!==before||tab==="x")render()}catch{}}
 setInterval(autoInbox,120000);
 /* ---------- render ---------- */
-const NAVG=[["Utama",[["h","Ringkasan",P.home]]],["Kelola",[["v","Vote",P.vote],["e","Jadwal",P.cal],["c","Konten",P.play],["f","Foto",P.img],["r","Rilisan",P.rel],["b","Banner Home",P.img],["j","Fan project",P.cal]]],["Komunikasi",[["a","Pengumuman",P.bell],["x","Pesan pembaca",P.mail],["s","Lagu",P.mus]]],["Sistem",[["p","Pengaturan",P.gear]]]];
+const NAVG=[["Utama",[["h","Ringkasan",P.home]]],["Kelola",[["v","Vote",P.vote],["e","Jadwal",P.cal],["c","Konten",P.play],["f","Foto",P.img],["r","Rilisan",P.rel],["b","Banner Home",P.img],["j","Fan project",P.cal]]],["Komunikasi",[["a","Pengumuman",P.bell],["x","Pesan pembaca",P.mail],["s","Lagu",P.mus]]],["Dreamlog",[["dm","Our Members",P.img],["da","Album Space",P.mus],["dy","YouTube",P.play]]],["Sistem",[["p","Pengaturan",P.gear]]]];
 const NAVALL=NAVG.flatMap(g=>g[1]);
-const TITLES={v:"Vote",e:"Jadwal",c:"Konten",f:"Foto",r:"Rilisan",b:"Banner Home",j:"Fan project",a:"Pengumuman",x:"Pesan pembaca",s:"Lagu",p:"Pengaturan"};
+const TITLES={v:"Vote",e:"Jadwal",c:"Konten",f:"Foto",r:"Rilisan",b:"Banner Home",j:"Fan project",a:"Pengumuman",x:"Pesan pembaca",s:"Lagu",p:"Pengaturan",dm:"Our Members",da:"Album Space",dy:"YouTube (Dreamlog)"};
+/* ================= Dreamlog: Members / Album Space / YouTube (data/dreamlog.json) ================= */
+let dl=null,dlSha=null;
+const DLM=["Renjun","Haechan","Jeno","Jaemin","Chenle","Jisung"];
+const dlApi=()=>`https://api.github.com/repos/${$("#repo").value.trim()}/contents/data/dreamlog.json`;
+async function loadDl(){
+  const r=await fetch(dlApi()+"?ref="+encodeURIComponent(br())+"&t="+Date.now(),{headers:hdr()});
+  if(r.status===404){dl={};dlSha=null}
+  else if(!r.ok)throw new Error("Gagal memuat data Dreamlog ("+r.status+")");
+  else{const j=await r.json();dlSha=j.sha;dl=JSON.parse(b64d(j.content))}
+  dl.group=dl.group||{debut:"2016-08-25",fandom:"NCTzen",photo:{src:"",x:50,y:40,z:1}};
+  dl.members=dl.members||[];dl.releases=dl.releases||[];dl.albums=dl.albums||[];
+  dl.yt=dl.yt||{};dl.yt.categories=dl.yt.categories||[];dl.yt.videos=dl.yt.videos||[];
+  DLM.forEach(n=>{if(!dl.members.find(m=>m.name===n))dl.members.push({name:n,units:[],credits:[],projects:[]})});
+}
+const _load0=load;load=async function(){await _load0();await loadDl()};
+async function saveDl(note){
+  const body={message:note,content:b64e(JSON.stringify(dl,null,1)),branch:br()};if(dlSha)body.sha=dlSha;
+  const r=await fetch(dlApi(),{method:"PUT",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(!r.ok){await loadDl().catch(()=>{});throw new Error(r.status===409||r.status===422?"File berubah di GitHub, data sudah dimuat ulang. Ulangi perubahanmu.":"Gagal menyimpan ("+r.status+")")}
+  dlSha=(await r.json()).content.sha;msg("Tersimpan. Web ter-update sekitar 1–2 menit lagi.","ok");render();
+}
+async function putImg(file,maxSide,dir,label){
+  const b64=await new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const k=Math.min(1,maxSide/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.86).split(",")[1])};im.onerror=()=>rej(new Error("Foto tidak bisa dibaca"));im.src=u});
+  const name=`assets/${dir}/${slug(label)}-${Date.now()}.jpg`;
+  const rr=await fetch(`https://api.github.com/repos/${$("#repo").value.trim()}/contents/${name}`,{method:"PUT",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify({message:"Foto "+label,content:b64,branch:br()})});
+  if(!rr.ok)throw new Error("Upload foto gagal ("+rr.status+")");return name;
+}
+/* ---- photo editor: drag to move, wheel / pinch to zoom, no buttons ---- */
+function peHtml(p,kind){
+  const w=kind==="g"?340:260,h=kind==="g"?143:260;
+  return `<div id="pe" data-w="${w}" data-h="${h}" style="position:relative;width:${w}px;height:${h}px;max-width:100%;overflow:hidden;border-radius:${kind==="g"?"22px":"50%"};background:#2a2840;touch-action:none;cursor:grab;margin:6px auto;box-shadow:0 8px 22px rgba(30,30,70,.25);user-select:none">
+  <img id="pe_i" alt="" ${p&&p.src?`src="${esc(p.src)}"`:""} draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"></div>
+  <p class="muted" style="text-align:center;margin:2px 0 8px">Seret foto untuk menggeser. Scroll mouse atau cubit dua jari untuk zoom. ${kind==="g"?"":"Bulatan = bagian yang tampil di web."}</p>
+  <input id="pe_f" type="file" accept="image/*">`;
+}
+function peInit(p){
+  const box=$("#pe"),img=$("#pe_i"),S={x:p&&p.x!=null?+p.x:50,y:p&&p.y!=null?+p.y:30,z:p&&p.z?+p.z:1,file:null};
+  const W=()=>box.clientWidth,H=()=>box.clientHeight;
+  const apply=()=>{img.style.objectPosition=`${S.x}% ${S.y}%`;img.style.transformOrigin=`${S.x}% ${S.y}%`;img.style.transform=`scale(${S.z})`};
+  const ov=()=>{const nw=img.naturalWidth||W(),nh=img.naturalHeight||H(),k=Math.max(W()/nw,H()/nh);return [Math.max(0,nw*k-W()),Math.max(0,nh*k-H())]};
+  const pan=(dx,dy)=>{const [ox,oy]=ov(),z=S.z,sx=Math.max(24,z*ox+(z-1)*W()),sy=Math.max(24,z*oy+(z-1)*H());
+    S.x=Math.min(100,Math.max(0,S.x-dx/sx*100));S.y=Math.min(100,Math.max(0,S.y-dy/sy*100));apply()};
+  const P=new Map();let d0=0,z0=1;
+  box.addEventListener("pointerdown",e=>{box.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===2){const a=[...P.values()];d0=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);z0=S.z}box.style.cursor="grabbing"});
+  box.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId);
+    if(P.size===1){pan(e.clientX-o[0],e.clientY-o[1])}
+    P.set(e.pointerId,[e.clientX,e.clientY]);
+    if(P.size===2&&d0){const a=[...P.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);S.z=Math.min(4,Math.max(1,z0*d/d0));apply()}});
+  const up=e=>{P.delete(e.pointerId);box.style.cursor="grab";d0=0};box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up);
+  box.addEventListener("wheel",e=>{e.preventDefault();S.z=Math.min(4,Math.max(1,S.z*Math.exp(-e.deltaY*.0015)));apply()},{passive:false});
+  $("#pe_f").onchange=e=>{const f=e.target.files[0];if(!f)return;S.file=f;S.x=50;S.y=30;S.z=1;img.src=URL.createObjectURL(f);img.onload=apply};
+  apply();
+  return {get:()=>({x:Math.round(S.x*10)/10,y:Math.round(S.y*10)/10,z:Math.round(S.z*100)/100}),file:()=>S.file};
+}
+/* ---------------- Members ---------------- */
+const fmtCr=a=>(a||[]).map(x=>[x.title,x.group||"",x.year||"",x.role||""].join(" | ")).join("\n");
+const fmtPj=a=>(a||[]).map(x=>[x.title,x.note||"",x.kind||""].join(" | ")).join("\n");
+const parseLines=(t,keys)=>String(t||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split("|").map(s=>s.trim());const o={};keys.forEach((k,i)=>{if(p[i])o[k]=p[i]});return o}).filter(o=>o.title);
+function memForm(name){
+  const m=dl.members.find(x=>x.name===name);
+  ask("Profil "+name,`${peHtml(m.photo,"m")}
+  <label>Posisi di NCT DREAM</label><input id="m_pos" value="${esc(m.position||"")}" placeholder="mis. Main Vocalist · Lead Dancer">
+  <label>Nama lengkap</label><input id="m_full" value="${esc(m.full||"")}">
+  <div class="row"><div><label>Tanggal lahir</label><input id="m_b" type="date" value="${esc(m.birth||"")}"></div><div><label>Tempat lahir</label><input id="m_bp" value="${esc(m.birthplace||"")}"></div></div>
+  <div class="row"><div><label>Kewarganegaraan</label><input id="m_n" value="${esc(m.nationality||"")}"></div><div><label>Instagram (@akun atau link)</label><input id="m_ig" value="${esc(m.instagram||"")}"></div></div>
+  <label>Group & Units (pisahkan dengan koma)</label><input id="m_u" value="${esc((m.units||[]).join(", "))}">
+  <label>Music credits (satu per baris: Judul | Grup | Tahun | Peran)</label><textarea id="m_c" rows="6" placeholder="Judul lagu | NCT DREAM | 2024 | Lyrics, Composer">${esc(fmtCr(m.credits))}</textarea>
+  <label>Projects (satu per baris: Judul | Keterangan | Jenis)</label><textarea id="m_p" rows="5" placeholder="Wind Up | Drama | Drama">${esc(fmtPj(m.projects))}</textarea>
+  <p class="muted">Tampil 3 teratas, sisanya lewat tombol "See all".</p>`,
+  async()=>{const o={...m,position:val("m_pos"),full:val("m_full"),birth:val("m_b"),birthplace:val("m_bp"),nationality:val("m_n"),instagram:val("m_ig"),units:val("m_u").split(",").map(s=>s.trim()).filter(Boolean),credits:parseLines($("#m_c").value,["title","group","year","role"]),projects:parseLines($("#m_p").value,["title","note","kind"])};
+    const ph=PE.get(),f=PE.file();let src=(m.photo&&m.photo.src)||"";if(f)src=await putImg(f,1000,"members",name);
+    o.photo={src,...ph};Object.assign(m,o);await saveDl("Profil "+name);return null});
+  PE=peInit(m.photo);
+}
+let PE=null;
+function grpForm(){
+  const g=dl.group;
+  ask("Kartu NCT DREAM",`${peHtml(g.photo,"g")}
+  <div class="row"><div><label>Tanggal debut</label><input id="g_d" type="date" value="${esc(g.debut||"2016-08-25")}"></div><div><label>Nama fandom</label><input id="g_f" value="${esc(g.fandom||"NCTzen")}"></div></div>`,
+  async()=>{const ph=PE.get(),f=PE.file();let src=(g.photo&&g.photo.src)||"";if(f)src=await putImg(f,1400,"members","nct-dream-group");
+    dl.group={...g,debut:val("g_d"),fandom:val("g_f"),photo:{src,...ph}};await saveDl("Kartu NCT DREAM");return null});
+  PE=peInit(g.photo);
+}
+function tabDM(){
+  const g=dl.group;
+  return `<div class="it" style="--c:#e8336d"><div class="t"><b>Kartu NCT DREAM</b><div class="muted">Debut ${esc(g.debut||"")} · ${esc(g.fandom||"")} · foto ${g.photo&&g.photo.src?"✓":"belum ada"}</div></div><div class="a"><button class="g sm" data-dlx="grp">Edit</button></div></div>`+
+  DLM.map(n=>{const m=dl.members.find(x=>x.name===n);return `<div class="it" style="--c:#2a7ea6"><div class="t"><b>${n}</b><div class="muted">${esc(m.position||"posisi belum diisi")} · foto ${m.photo&&m.photo.src?"✓":"belum ada"} · ${(m.credits||[]).length} credits · ${(m.projects||[]).length} projects</div></div><div class="a"><button class="g sm" data-dlx="mem:${n}">Edit</button></div></div>`}).join("");
+}
+/* ---------------- Album Space ---------------- */
+const alTitles=()=>{const s=new Map();(seed.songs||[]).forEach(x=>{if(!s.has(x.a))s.set(x.a,{year:x.y,tracks:[]});s.get(x.a).tracks.push(x.t)});return s};
+async function itunesAlbum(q,id){
+  const j=await (await fetch(id?`https://itunes.apple.com/lookup?id=${id}&entity=song`:`https://itunes.apple.com/search?entity=album&limit=8&term=${encodeURIComponent("NCT DREAM "+q)}`)).json();
+  let c=id?(j.results||[]).find(x=>x.wrapperType==="collection"):(j.results||[]).find(x=>/nct/i.test(x.artistName||""));
+  if(!c)return null;
+  let tr=[];
+  if(!id){const k=await (await fetch(`https://itunes.apple.com/lookup?id=${c.collectionId}&entity=song`)).json();tr=(k.results||[]).filter(x=>x.wrapperType==="track")}
+  else tr=(j.results||[]).filter(x=>x.wrapperType==="track");
+  tr.sort((a,b)=>(a.discNumber-b.discNumber)||(a.trackNumber-b.trackNumber));
+  return {title:c.collectionName.replace(/\s*-\s*(EP|Single)$/i,""),date:String(c.releaseDate||"").slice(0,10),cover:String(c.artworkUrl100||"").replace(/\d+x\d+bb/,"600x600bb"),apple:String(c.collectionViewUrl||"").replace(/\?.*$/,""),tracks:tr.map(x=>x.trackName)};
+}
+function albForm(title){
+  const T=alTitles(),base=T.get(title)||{tracks:[]},o=dl.albums.find(a=>a.title===title)||{},a={year:base.year,...o};
+  const tracks=(o.tracks&&o.tracks.length?o.tracks:base.tracks)||[];
+  ask(title?"Edit album":"Tambah album",`<label>Link Spotify / Apple Music / YouTube Music (kosong = cari dari nama album)</label>
+  <div style="display:flex;gap:8px"><input id="al_l" placeholder="https://..." style="flex:1"><button type="button" class="g" id="al_auto">Isi otomatis</button></div>
+  <p class="muted" id="al_st">Cover, nama, tanggal rilis, dan tracklist terisi dari Apple Music. Link Spotify hanya memberi judul dan cover. Title track dipilih dari tracklist. Cek lagi hasilnya.</p>
+  <label>Nama album</label><input id="al_t" value="${esc(title||"")}" ${title&&T.has(title)?"readonly":""}>
+  <div class="row"><div><label>Tahun</label><input id="al_y" type="number" value="${esc(a.year||"")}"></div><div><label>Tanggal rilis</label><input id="al_d" type="date" value="${esc(a.date||"")}"></div></div>
+  <label>Tracklist (satu lagu per baris)</label><textarea id="al_tr" rows="6">${esc(tracks.join("\n"))}</textarea>
+  <label>Title track</label><input id="al_tt" value="${esc(a.title_track||"")}" list="al_tl"><datalist id="al_tl">${tracks.map(t=>`<option value="${esc(t)}">`).join("")}</datalist>
+  <label>Cover (link gambar, atau unggah)</label><input id="al_c" value="${esc(a.cover||"")}" placeholder="https://..."><input id="al_cf" type="file" accept="image/*">
+  <div class="row"><div><label>Spotify</label><input id="al_sp" value="${esc(a.spotify||"")}"></div><div><label>Apple Music</label><input id="al_ap" value="${esc(a.apple||"")}"></div></div>
+  <label>YouTube Music</label><input id="al_ym" value="${esc(a.ytm||"")}">`,
+  async()=>{const t=val("al_t");if(!t)throw new Error("Isi nama album dulu.");
+    let cover=val("al_c");const f=$("#al_cf").files[0];if(f)cover=await putImg(f,700,"albums",t);
+    const tr=$("#al_tr").value.split("\n").map(s=>s.trim()).filter(Boolean);
+    const n={title:t,year:+val("al_y")||null,date:val("al_d"),title_track:val("al_tt"),cover,spotify:val("al_sp"),apple:val("al_ap"),ytm:val("al_ym")};
+    if(!T.has(t)||JSON.stringify(tr)!==JSON.stringify(base.tracks))n.tracks=tr;
+    Object.keys(n).forEach(k=>{if(n[k]===""||n[k]==null)delete n[k]});
+    const i=dl.albums.findIndex(x=>x.title===t);if(i<0)dl.albums.push(n);else dl.albums[i]=n;
+    await saveDl("Album "+t);return null});
+  $("#al_auto").onclick=async()=>{const st=$("#al_st"),l=val("al_l"),t=val("al_t");
+    try{st.textContent="Mengambil data...";let res=null,q=t;
+      const am=l.match(/music\.apple\.com\/[^?]*?\/(\d{6,})/)||l.match(/[?&]i=(\d{6,})/);
+      if(/open\.spotify\.com/.test(l)){const j=await (await fetch("https://open.spotify.com/oembed?url="+encodeURIComponent(l))).json();q=j.title||q;$("#al_sp").value=l;if(j.thumbnail_url&&!val("al_c"))$("#al_c").value=j.thumbnail_url;if(!val("al_t"))$("#al_t").value=q}
+      else if(/music\.youtube\.com/.test(l)){$("#al_ym").value=l}
+      if(am&&!/spotify|youtube/.test(l))res=await itunesAlbum("",am[1]);else if(q)res=await itunesAlbum(q);
+      if(res){if(!val("al_t"))$("#al_t").value=res.title;if(res.date){$("#al_d").value=res.date;$("#al_y").value=res.date.slice(0,4)}if(res.cover)$("#al_c").value=res.cover;if(res.apple&&!val("al_ap"))$("#al_ap").value=res.apple;
+        if(res.tracks.length){$("#al_tr").value=res.tracks.join("\n");$("#al_tl").innerHTML=res.tracks.map(x=>`<option value="${esc(x)}">`).join("")}
+        st.textContent="Terisi dari Apple Music: "+res.title+". Pilih title track, lalu cek hasilnya."}
+      else st.textContent="Tidak ketemu otomatis. Isi manual saja."
+    }catch(e){st.textContent="Gagal mengambil data otomatis ("+e.message+"). Isi manual saja."}};
+}
+function tabDA(){
+  const T=alTitles(),names=[...new Set([...T.keys(),...dl.albums.map(a=>a.title)])];
+  const ys=n=>((dl.albums.find(a=>a.title===n)||{}).year)||(T.get(n)||{}).year||0;
+  names.sort((a,b)=>ys(b)-ys(a));
+  return `<div class="addrow"><button class="addbtn" data-dlx="alb:">+ Tambah album baru</button></div>`+
+  names.map(n=>{const o=dl.albums.find(a=>a.title===n)||{};return `<div class="it" style="--c:#7a8fe0"><div class="t"><b>${esc(n)}</b><div class="muted">${esc(o.year||(T.get(n)||{}).year||"–")} · cover ${o.cover?"✓":"otomatis"} · title track ${o.title_track?esc(o.title_track):"–"} · link ${[o.spotify,o.apple,o.ytm].filter(Boolean).length}/3</div></div><div class="a"><button class="g sm" data-dlx="alb:${esc(n)}">Edit</button></div></div>`}).join("");
+}
+/* ---------------- YouTube ---------------- */
+function catForm(id){
+  const c=dl.yt.categories.find(x=>x.id===id)||{order:"new",open:false};
+  ask(id?"Edit kategori":"Tambah kategori",`<label>Nama kategori</label><input id="c_t" value="${esc(c.title||"")}" placeholder="mis. Chenji">
+  <label>Keterangan singkat (opsional)</label><input id="c_d" value="${esc(c.desc||"")}" placeholder="mis. Chenle & Jisung">
+  <div class="row"><div><label>Urutan video</label><select id="c_o"><option value="new" ${c.order!=="old"?"selected":""}>Terbaru dulu</option><option value="old" ${c.order==="old"?"selected":""}>Ep. 1 dulu</option></select></div><div><label>Saat halaman dibuka</label><select id="c_op"><option value="0" ${c.open?"":"selected"}>Terlipat</option><option value="1" ${c.open?"selected":""}>Terbuka</option></select></div></div>`,
+  async()=>{const t=val("c_t");if(!t)throw new Error("Isi nama kategori dulu.");const n={id:c.id||slug(t)+"-"+(Date.now()%10000),title:t,desc:val("c_d"),order:val("c_o"),open:val("c_op")==="1"};
+    const i=dl.yt.categories.findIndex(x=>x.id===n.id);if(i<0)dl.yt.categories.push(n);else dl.yt.categories[i]=n;await saveDl("Kategori YouTube: "+t);return null});
+}
+const memBoxes=(sel)=>`<div style="display:flex;flex-wrap:wrap;gap:8px 14px;margin:4px 0">${DLM.map(n=>`<label style="display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink);margin:0"><input type="checkbox" class="v_m" value="${n}" ${(sel||[]).includes(n)?"checked":""}>${n}</label>`).join("")}</div>`;
+const catOpts=sel=>dl.yt.categories.map(c=>`<option value="${esc(c.id)}" ${sel===c.id?"selected":""}>${esc(c.title)}</option>`).join("");
+function vidAdd(cat){
+  if(!dl.yt.categories.length)return msg("Buat kategori dulu.","bad");
+  ask("Tambah video",`<label>Kategori</label><select id="v_c">${catOpts(cat)}</select>
+  <label>Member yang muncul (kosong = NCT DREAM)</label>${memBoxes([])}
+  <label>Link video (satu per baris)</label><textarea id="v_l" rows="6" placeholder="https://youtu.be/...&#10;Judul | https://link-aplikasi-lain | Nama aplikasi"></textarea>
+  <p class="muted">Link YouTube: judul dan gambar terisi otomatis. Link dari aplikasi lain: tulis "Judul | link | nama aplikasi" (gambar opsional nanti).</p>`,
+  async()=>{const c=val("v_c"),mem=[...document.querySelectorAll(".v_m:checked")].map(x=>x.value);const L=$("#v_l").value.split("\n").map(s=>s.trim()).filter(Boolean);if(!L.length)throw new Error("Tempel minimal satu link.");
+    const out=[];for(const l of L){const p=l.split("|").map(s=>s.trim());
+      if(p.length>=2){if(!/^https:\/\//.test(p[1]))throw new Error("Link harus diawali https://: "+l);out.push({title:p[0],url:p[1],source:p[2]||"",category:c,members:mem})}
+      else{if(!/^https:\/\//.test(p[0]))throw new Error("Link harus diawali https://: "+l);out.push({url:p[0],category:c,members:mem})}}
+    dl.yt.videos.push(...out);await saveDl("Tambah "+out.length+" video");return null});
+}
+function vidEdit(i){
+  const v=dl.yt.videos[i];
+  ask("Edit video",`<label>Kategori</label><select id="v_c">${catOpts(v.category)}</select>
+  <label>Member yang muncul</label>${memBoxes(v.members)}
+  <label>Judul (opsional untuk YouTube)</label><input id="v_t" value="${esc(v.title||"")}">
+  <label>Link</label><input id="v_u" value="${esc(v.url||"")}"><label>Nama aplikasi (non-YouTube)</label><input id="v_s" value="${esc(v.source||"")}">`,
+  async()=>{const u=val("v_u");if(!/^https:\/\//.test(u))throw new Error("Link harus diawali https://");dl.yt.videos[i]={...v,category:val("v_c"),members:[...document.querySelectorAll(".v_m:checked")].map(x=>x.value),title:val("v_t"),url:u,source:val("v_s")};await saveDl("Edit video");return null});
+}
+function tabDY(){
+  const C=dl.yt.categories,V=dl.yt.videos;
+  const head=`<div class="addrow"><button class="addbtn" data-dlx="cat:">+ Tambah kategori</button><button class="g appsbtn" data-dlx="vid:">+ Tambah video</button></div><p class="muted">Video comeback (Boogie Woogie dan rilisan lain) tampil otomatis dari tab Konten. Di sini untuk kategori lain.</p>`;
+  const rows=C.map((c,ci)=>{const L=V.map((v,i)=>({v,i})).filter(x=>x.v.category===c.id);
+    return `<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>${esc(c.title)}</b><div class="muted">${esc(c.desc||"")} · ${L.length} video · ${c.open?"terbuka":"terlipat"} · ${c.order==="old"?"Ep. 1 dulu":"terbaru dulu"}</div></div><div class="a"><button class="g sm" data-dlx="up:${ci}">↑</button><button class="g sm" data-dlx="dn:${ci}">↓</button><button class="g sm" data-dlx="cat:${esc(c.id)}">Edit</button><button class="g sm" data-dlx="vid:${esc(c.id)}">+ Video</button><button class="g sm" data-dlx="cdel:${esc(c.id)}">Hapus</button></div></div>
+    ${L.slice(0,40).map(({v,i})=>`<div class="muted" style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line)"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(v.title||v.url)} · ${esc((v.members||[]).join(", ")||"NCT DREAM")}</span><span class="a"><button class="g sm" data-dlx="ved:${i}">Edit</button><button class="g sm" data-dlx="vdel:${i}">Hapus</button></span></div>`).join("")}${L.length>40?`<div class="muted">+${L.length-40} video lagi</div>`:""}</div>`}).join("");
+  return head+rows;
+}
+document.addEventListener("click",async ev=>{
+  const t=ev.target.closest("[data-dlx]");if(!t)return;const [k,...r]=t.dataset.dlx.split(":"),a=r.join(":");
+  try{
+    if(k==="grp")grpForm();else if(k==="mem")memForm(a);else if(k==="alb")albForm(a);else if(k==="cat")catForm(a);else if(k==="vid")vidAdd(a);else if(k==="ved")vidEdit(+a);
+    else if(k==="vdel"){if(confirm("Hapus video ini?")){dl.yt.videos.splice(+a,1);await saveDl("Hapus video")}}
+    else if(k==="cdel"){const c=dl.yt.categories.find(x=>x.id===a),n=dl.yt.videos.filter(v=>v.category===a).length;if(confirm("Hapus kategori "+c.title+(n?" dan "+n+" videonya":"")+"?")){dl.yt.categories=dl.yt.categories.filter(x=>x.id!==a);dl.yt.videos=dl.yt.videos.filter(v=>v.category!==a);await saveDl("Hapus kategori")}}
+    else if(k==="up"||k==="dn"){const i=+a,j=k==="up"?i-1:i+1,C=dl.yt.categories;if(j>=0&&j<C.length){[C[i],C[j]]=[C[j],C[i]];await saveDl("Urutkan kategori")}}
+  }catch(e){msg(e.message,"bad")}
+});
+
 const FILT="vecf";
 function render(){
   $("#app").style.display="block";document.body.classList.add("in");
@@ -694,7 +883,7 @@ function render(){
   const canAdd="vecasbj".includes(tab);const extraBtn=tab==="v"?`<button class="g appsbtn" id="appsb">Kelola aplikasi vote</button>`:"";const LBL={v:"vote",e:"jadwal",c:"konten",s:"lagu",a:"pengumuman",b:"slide banner",j:"fan project"};
   const head=TITLES[tab]?`<div class="back"><h2>${TITLES[tab]}</h2></div>`:"";
   const search=canAdd?`<div class="addrow"><button class="addbtn" id="addb">+ Tambah ${LBL[tab]||""} baru</button>${extraBtn}</div>${"vec".includes(tab)?mfBar():""}${"vecs".includes(tab)?`<div class="bar"><input id="q" placeholder="Cari..." value="${esc(q)}"></div>`:""}`:(tab==="f"?mfBar():"");
-  const body={h:tabHome,b:tabBanner,j:tabFan,a:tabAnn,x:tabInbox,r:tabRel,v:tabVote,e:tabEvent,c:tabContent,s:tabSong,f:tabPhoto,p:tabSet}[tab]();
+  const body={h:tabHome,b:tabBanner,j:tabFan,a:tabAnn,x:tabInbox,r:tabRel,v:tabVote,e:tabEvent,c:tabContent,s:tabSong,f:tabPhoto,p:tabSet,dm:tabDM,da:tabDA,dy:tabDY}[tab]();
   const keep=document.activeElement&&document.activeElement.id==="q";
   $("#pane").innerHTML=head+search+body;if(keep){const x=$("#q");x.focus();x.setSelectionRange(99,99)}
   const on=$("#tabs .gi .on");if(on&&on.scrollIntoView&&innerWidth<900)on.scrollIntoView({inline:"center",block:"nearest"});
