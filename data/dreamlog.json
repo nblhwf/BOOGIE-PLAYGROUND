@@ -1,0 +1,411 @@
+{
+ "group": {
+  "debut": "2016-08-25",
+  "fandom": "NCTzen",
+  "photo": {
+   "src": "",
+   "x": 50,
+   "y": 40,
+   "z": 1
+  }
+ },
+ "members": [
+  {
+   "name": "Renjun",
+   "full": "Huang Renjun (黄仁俊)",
+   "birth": "2000-03-23",
+   "birthplace": "Jilin, China",
+   "nationality": "Chinese",
+   "position": "Main Vocalist · Lead Dancer",
+   "units": [
+    "NCT",
+    "NCT U",
+    "NCT DREAM"
+   ],
+   "photo": {
+    "src": "assets/members/renjun.jpg",
+    "x": 56,
+    "y": 46,
+    "z": 1.5
+   },
+   "credits": [],
+   "projects": [],
+   "instagram": ""
+  },
+  {
+   "name": "Haechan",
+   "full": "Lee Donghyuck (이동혁)",
+   "birth": "2000-06-06",
+   "birthplace": "Seoul, South Korea",
+   "nationality": "South Korean",
+   "position": "Main Vocalist",
+   "units": [
+    "NCT",
+    "NCT U",
+    "NCT 127",
+    "NCT DREAM"
+   ],
+   "photo": {
+    "src": "assets/members/haechan.jpg",
+    "x": 53,
+    "y": 27,
+    "z": 1.5
+   },
+   "credits": [],
+   "projects": [
+    {
+     "title": "Taste",
+     "note": "1st solo album · Sep 2025 · title track CRZY",
+     "kind": "Solo album"
+    }
+   ],
+   "instagram": ""
+  },
+  {
+   "name": "Jeno",
+   "full": "Lee Jeno (이제노)",
+   "birth": "2000-04-23",
+   "birthplace": "Seoul, South Korea",
+   "nationality": "South Korean",
+   "position": "Main Rapper · Lead Dancer",
+   "units": [
+    "NCT",
+    "NCT U",
+    "NCT DREAM",
+    "NCT JNJM"
+   ],
+   "photo": {
+    "src": "assets/members/jeno.jpg",
+    "x": 55,
+    "y": 42,
+    "z": 1.4
+   },
+   "credits": [],
+   "projects": [
+    {
+     "title": "Wind Up",
+     "note": "Drama",
+     "kind": "Drama"
+    },
+    {
+     "title": "BOTH SIDES",
+     "note": "NCT JNJM debut EP · 2026",
+     "kind": "Unit album"
+    }
+   ],
+   "instagram": ""
+  },
+  {
+   "name": "Jaemin",
+   "full": "Na Jaemin (나재민)",
+   "birth": "2000-08-13",
+   "birthplace": "Seoul, South Korea",
+   "nationality": "South Korean",
+   "position": "Lead Dancer · Lead Rapper",
+   "units": [
+    "NCT",
+    "NCT U",
+    "NCT DREAM",
+    "NCT JNJM"
+   ],
+   "photo": {
+    "src": "assets/members/jaemin.jpg",
+    "x": 70,
+    "y": 48,
+    "z": 1.6
+   },
+   "credits": [],
+   "projects": [
+    {
+     "title": "Wind Up",
+     "note": "Drama",
+     "kind": "Drama"
+    },
+    {
+     "title": "NARCISSISM : JAEMIN 1st PHOTO EXHIBITION",
+     "note": "Photo exhibition",
+     "kind": "Exhibition"
+    },
+    {
+     "title": "BOTH SIDES",
+     "note": "NCT JNJM debut EP · 2026",
+     "kind": "Unit album"
+    }
+   ],
+   "instagram": ""
+  },
+  {
+   "name": "Chenle",
+   "full": "Zhong Chenle (钟辰乐)",
+   "birth": "2001-11-22",
+   "birthplace": "Shanghai, China",
+   "nationality": "Chinese",
+   "position": "Main Vocalist",
+   "units": [
+    "NCT",
+    "NCT U",
+    "NCT DREAM"
+   ],
+   "photo": {
+    "src": "assets/members/chenle.jpg",
+    "x": 42,
+    "y": 22,
+    "z": 1.7
+   },
+   "credits": [],
+   "projects": [
+    {
+     "title": "Studio",
+     "note": "Own music studio",
+     "kind": "Studio"
+    }
+   ],
+   "instagram": ""
+  },
+  {
+   "name": "Jisung",
+   "full": "Park Jisung (박지성)",
+   "birth": "2002-02-05",
+   "birthplace": "Seoul, South Korea",
+   "nationality": "South Korean",
+   "position": "Main Dancer · Maknae",
+   "units": [
+    "NCT",
+    "NCT U",
+    "NCT DREAM"
+   ],
+   "photo": {
+    "src": "assets/members/jisung.jpg",
+    "x": 45,
+    "y": 32,
+    "z": 1.7
+   },
+   "credits": [],
+   "projects": [
+    {
+     "title": "Crash 2",
+     "note": "Drama",
+     "kind": "Drama"
+    }
+   ],
+   "instagram": ""
+  }
+ ],
+ "releases": [
+  {
+   "id": "ridin",
+   "type": "group",
+   "member": "NCT DREAM",
+   "title": "Ridin'",
+   "album": "Reload",
+   "year": 2020,
+   "tt": true
+  },
+  {
+   "id": "boom",
+   "type": "group",
+   "member": "NCT DREAM",
+   "title": "Boom",
+   "album": "We Boom",
+   "year": 2019,
+   "tt": true
+  },
+  {
+   "id": "we-go-up",
+   "type": "group",
+   "member": "NCT DREAM",
+   "title": "We Go Up",
+   "album": "We Go Up",
+   "year": 2018,
+   "tt": true
+  },
+  {
+   "id": "we-young",
+   "type": "group",
+   "member": "NCT DREAM",
+   "title": "We Young",
+   "album": "We Young",
+   "year": 2017,
+   "tt": true
+  },
+  {
+   "id": "chewing-gum",
+   "type": "group",
+   "member": "NCT DREAM",
+   "title": "Chewing Gum",
+   "album": "The First",
+   "year": 2016,
+   "tt": true
+  },
+  {
+   "id": "hello-future",
+   "type": "group",
+   "member": "NCT DREAM",
+   "title": "Hello Future",
+   "album": "Hello Future",
+   "year": 2021,
+   "tt": true
+  },
+  {
+   "id": "hot-sauce",
+   "type": "group",
+   "member": "NCT DREAM",
+   "title": "Hot Sauce",
+   "album": "Hot Sauce",
+   "year": 2021,
+   "tt": true
+  },
+  {
+   "id": "glitch-mode",
+   "type": "group",
+   "member": "NCT DREAM",
+   "title": "Glitch Mode",
+   "album": "Glitch Mode",
+   "year": 2022,
+   "tt": true
+  },
+  {
+   "id": "beatbox",
+   "type": "group",
+   "member": "NCT DREAM",
+   "title": "Beatbox",
+   "album": "Beatbox",
+   "year": 2022,
+   "tt": true
+  },
+  {
+   "id": "candy",
+   "type": "group",
+   "member": "NCT DREAM",
+   "title": "Candy",
+   "album": "Candy",
+   "year": 2022,
+   "tt": true
+  },
+  {
+   "id": "istj",
+   "type": "group",
+   "member": "NCT DREAM",
+   "title": "ISTJ",
+   "album": "ISTJ",
+   "year": 2023,
+   "tt": true
+  },
+  {
+   "id": "smoothie",
+   "type": "group",
+   "member": "NCT DREAM",
+   "title": "Smoothie",
+   "album": "DREAM( )SCAPE",
+   "year": 2024,
+   "tt": true
+  },
+  {
+   "id": "beat-it-up",
+   "type": "group",
+   "member": "NCT DREAM",
+   "title": "Beat It Up",
+   "album": "Beat It Up",
+   "year": 2025,
+   "tt": true
+  },
+  {
+   "id": "go-back-to-the-future",
+   "type": "group",
+   "member": "NCT DREAM",
+   "title": "Go Back to the Future",
+   "album": "Go Back to the Future",
+   "year": 2025,
+   "tt": true
+  },
+  {
+   "id": "haechan-taste",
+   "type": "solo",
+   "member": "Haechan",
+   "title": "CRZY",
+   "album": "Taste",
+   "release_at": "2025-09-08T18:00:00+09:00",
+   "tt": true
+  },
+  {
+   "id": "nct-jnjm-both-sides",
+   "type": "group",
+   "member": "JNJM",
+   "title": "BOTH SIDES",
+   "album": "BOTH SIDES",
+   "release_at": "2026-02-24T18:00:00+09:00",
+   "tt": true
+  }
+ ],
+ "albums": [
+  {
+   "title": "Taste",
+   "year": 2025,
+   "date": "2025-09-08",
+   "title_track": "CRZY",
+   "tracks": []
+  },
+  {
+   "title": "BOTH SIDES",
+   "year": 2026,
+   "date": "2026-02-24",
+   "title_track": "BOTH SIDES",
+   "apple": "https://music.apple.com/album/1875871527",
+   "tracks": [
+    "BOTH SIDES",
+    "I.D.O.L.",
+    "What It Is",
+    "HASHTAG",
+    "WIND UP",
+    "sexier"
+   ]
+  }
+ ],
+ "yt": {
+  "categories": [
+   {
+    "id": "chenji",
+    "title": "Chenji",
+    "desc": "Chenle & Jisung",
+    "order": "new",
+    "open": false
+   },
+   {
+    "id": "just-do-it",
+    "title": "Just Do It",
+    "desc": "Jeno & Jaemin",
+    "order": "new",
+    "open": false
+   },
+   {
+    "id": "dream-x-dream",
+    "title": "DREAM x DREAM",
+    "desc": "",
+    "order": "new",
+    "open": false
+   },
+   {
+    "id": "nct-life",
+    "title": "NCT Life",
+    "desc": "Classic show",
+    "order": "new",
+    "open": false
+   },
+   {
+    "id": "variety",
+    "title": "Variety appearances",
+    "desc": "",
+    "order": "new",
+    "open": false
+   },
+   {
+    "id": "documentary",
+    "title": "Documentary",
+    "desc": "Other apps",
+    "order": "new",
+    "open": false
+   }
+  ],
+  "videos": []
+ }
+}
