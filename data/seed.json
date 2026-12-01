@@ -1078,11 +1078,14 @@
    "all_day": false,
    "note": "",
    "url": null,
-   "verified_at": "2026-12-01T02:16:56.835Z",
+   "verified_at": "2026-12-01T02:17:12.999Z",
    "slug": "s1796091416835-2026-12-03",
    "source": "",
    "series": "s1796091416835",
-   "start": "2026-12-03T20:00:00+07:00"
+   "start": "2026-12-03T20:00:00+07:00",
+   "members": [
+    "Jaemin"
+   ]
   },
   {
    "type": "Radio Show",
@@ -1090,11 +1093,14 @@
    "all_day": false,
    "note": "",
    "url": null,
-   "verified_at": "2026-12-01T02:16:56.835Z",
+   "verified_at": "2026-12-01T02:17:12.999Z",
    "slug": "s1796091416835-2026-12-10",
    "source": "",
    "series": "s1796091416835",
-   "start": "2026-12-10T20:00:00+07:00"
+   "start": "2026-12-10T20:00:00+07:00",
+   "members": [
+    "Jaemin"
+   ]
   },
   {
    "type": "Radio Show",
@@ -1102,11 +1108,14 @@
    "all_day": false,
    "note": "",
    "url": null,
-   "verified_at": "2026-12-01T02:16:56.835Z",
+   "verified_at": "2026-12-01T02:17:12.999Z",
    "slug": "s1796091416835-2026-12-17",
    "source": "",
    "series": "s1796091416835",
-   "start": "2026-12-17T20:00:00+07:00"
+   "start": "2026-12-17T20:00:00+07:00",
+   "members": [
+    "Jaemin"
+   ]
   },
   {
    "type": "Radio Show",
@@ -1114,11 +1123,14 @@
    "all_day": false,
    "note": "",
    "url": null,
-   "verified_at": "2026-12-01T02:16:56.835Z",
+   "verified_at": "2026-12-01T02:17:12.999Z",
    "slug": "s1796091416835-2026-12-24",
    "source": "",
    "series": "s1796091416835",
-   "start": "2026-12-24T20:00:00+07:00"
+   "start": "2026-12-24T20:00:00+07:00",
+   "members": [
+    "Jaemin"
+   ]
   },
   {
    "type": "Radio Show",
@@ -1126,11 +1138,14 @@
    "all_day": false,
    "note": "",
    "url": null,
-   "verified_at": "2026-12-01T02:16:56.835Z",
+   "verified_at": "2026-12-01T02:17:12.999Z",
    "slug": "s1796091416835-2026-12-31",
    "source": "",
    "series": "s1796091416835",
-   "start": "2026-12-31T20:00:00+07:00"
+   "start": "2026-12-31T20:00:00+07:00",
+   "members": [
+    "Jaemin"
+   ]
   }
  ],
  "content": [
