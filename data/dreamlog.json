@@ -716,14 +716,16 @@
     ]
    },
    {
-    "url": "https://youtube.com/playlist?list=PL2K9fMSN3lunz5Z08IM2d8zwxnd2omaEB&si=KGm4Ox0bzmUE1ASi",
+    "url": "https://youtube.com/playlist?list=PLzLUjboc0ybJcm1K3jv6pvNb8JSVud70A&si=eCawIVSlu3C-ui_d",
     "category": "nct-life",
     "members": [
      "Renjun",
      "Jeno",
      "Chenle",
      "Jisung"
-    ]
+    ],
+    "title": "",
+    "source": ""
    }
   ]
  }
