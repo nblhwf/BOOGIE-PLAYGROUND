@@ -672,6 +672,13 @@
     "desc": "Other apps",
     "order": "new",
     "open": false
+   },
+   {
+    "id": "nct-daily-555",
+    "title": "NCT DAILY",
+    "desc": "",
+    "order": "new",
+    "open": false
    }
   ],
   "videos": [
