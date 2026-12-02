@@ -1374,6 +1374,12 @@
     "open": false
    },
    {
+    "id": "jsmr-4640",
+    "title": "JSMR",
+    "desc": "An ASMR series where JENO creates soothing sounds through different objects, activities, and experiences.",
+    "open": false
+   },
+   {
     "id": "documentary",
     "title": "Documentary",
     "desc": "Other apps",
@@ -1384,12 +1390,6 @@
     "id": "idol-s-table-9279",
     "title": "Idol's Table",
     "desc": "",
-    "open": false
-   },
-   {
-    "id": "jsmr-4640",
-    "title": "JSMR",
-    "desc": "An ASMR series where JENO creates soothing sounds through different objects, activities, and experiences.",
     "open": false
    }
   ],
