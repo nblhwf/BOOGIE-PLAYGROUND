@@ -62,18 +62,6 @@
    },
    "credits": [
     {
-     "title": "Best of Me",
-     "group": "NCT DREAM · Dreamscape",
-     "year": 2024,
-     "role": "Lyrics"
-    },
-    {
-     "title": "Flying Kiss",
-     "group": "NCT DREAM · Dreamscape",
-     "year": 2024,
-     "role": "Lyrics"
-    },
-    {
      "title": "Like We Just Met",
      "group": "NCT DREAM · ISTJ",
      "year": 2023,
@@ -86,9 +74,27 @@
      "role": "Lyrics, Composition"
     },
     {
+     "title": "Flying Kiss",
+     "group": "NCT DREAM · Dreamscape",
+     "year": 2024,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Best Of Me",
+     "group": "NCT DREAM · Dreamscape",
+     "year": 2024,
+     "role": "Lyrics"
+    },
+    {
      "title": "Should Be",
      "group": "Haechan · Taste",
      "year": 2025,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Smile For U",
+     "group": "NCT DREAM · Boogie Woogie",
+     "year": 2026,
      "role": "Lyrics"
     }
    ],
