@@ -1397,6 +1397,12 @@
     "title": "Idol's Table",
     "desc": "",
     "open": false
+   },
+   {
+    "id": "37-5mhz-haechan-radio-4217",
+    "title": "37.5MHz HAECHAN Radio",
+    "desc": "A radio show hosted by HAECHAN, featuring music, conversations, and special moments with various guests.",
+    "open": false
    }
   ],
   "videos": [
