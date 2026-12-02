@@ -1362,15 +1362,15 @@
     "open": false
    },
    {
-    "id": "variety",
-    "title": "Variety Shows",
-    "desc": "A variety show appearance featuring NCT DREAM as guests, taking part in interviews, games, and fun challenges.",
-    "open": false
-   },
-   {
     "id": "save-me-save-nct-dream-7268",
     "title": "Save Me: SAVE NCT DREAM",
     "desc": "interactive live escape game series where members complete missions and solve hidden clues, with viewers helping them through real-time votes and comments.",
+    "open": false
+   },
+   {
+    "id": "variety",
+    "title": "Variety Shows",
+    "desc": "A variety show appearance featuring NCT DREAM as guests, taking part in interviews, games, and fun challenges.",
     "open": false
    },
    {
