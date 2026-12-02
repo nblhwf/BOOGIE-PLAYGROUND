@@ -630,6 +630,29 @@
    ],
    "type": "ost",
    "tracks": []
+  },
+  {
+   "title": "DREAM AFTER DREAM",
+   "type": "album",
+   "who": [
+    "NCT DREAM"
+   ],
+   "year": 2026,
+   "date": "2026-11-09",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9a/12/b9/9a12b999-8abc-b0c2-ba6e-7729562eaab6/888735957383.png/600x600bb.jpg",
+   "apple": "https://music.apple.com/us/album/dream-after-dream/6827483714",
+   "tracks": [
+    "The Sun",
+    "Boogie Woogie",
+    "Dream After Dream",
+    "Skydive",
+    "Pressure",
+    "Watch U Watch Me",
+    "Cool for Me",
+    "Tumbler",
+    "Smile for U",
+    "This Is Your World"
+   ]
   }
  ],
  "yt": {
