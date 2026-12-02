@@ -405,10 +405,65 @@
     "y": 32,
     "z": 1.7
    },
-   "credits": [],
+   "credits": [
+    {
+     "title": "Dear Dream",
+     "group": "We Go Up",
+     "year": 2018,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Bye My First",
+     "group": "We Boom",
+     "year": 2019,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Best Friend",
+     "group": "We Boom",
+     "year": 2019,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Rainbow",
+     "group": "Hot Sauce",
+     "year": 2021,
+     "role": "Lyrics"
+    },
+    {
+     "title": "It's Yours",
+     "group": "Glitch Mode",
+     "year": 2022,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Replay",
+     "group": "Glitch Mode",
+     "year": 2022,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Saturday Drip",
+     "group": "Glitch Mode",
+     "year": 2022,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Never Goodbye",
+     "group": "Glitch Mode",
+     "year": 2022,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Like We Just Meet",
+     "group": "ISTJ",
+     "year": 2023,
+     "role": "Lyrics"
+    }
+   ],
    "projects": [
     {
-     "title": "Crash 2",
+     "title": "Crash S2: Fury Road",
      "note": "Drama",
      "kind": "Drama"
     }
