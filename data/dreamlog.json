@@ -1361,15 +1361,15 @@
     "open": false
    },
    {
-    "id": "nct-life",
-    "title": "NCT LIFE",
-    "desc": "A reality variety series where NCT members travel to different destinations and enjoy fun activities, games, and challenges in each episode.",
-    "open": false
-   },
-   {
     "id": "nana-s-7193",
     "title": "NANA'S",
     "desc": "A series of JAEMIN's daily vlogs, creative projects, and personal moments.",
+    "open": false
+   },
+   {
+    "id": "nct-life",
+    "title": "NCT LIFE",
+    "desc": "A reality variety series where NCT members travel to different destinations and enjoy fun activities, games, and challenges in each episode.",
     "open": false
    },
    {
