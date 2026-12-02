@@ -1350,15 +1350,15 @@
     "open": false
    },
    {
-    "id": "nct-life",
-    "title": "NCT LIFE",
-    "desc": "A reality variety series where NCT members travel to different destinations and enjoy fun activities, games, and challenges in each episode.",
-    "open": false
-   },
-   {
     "id": "37-5mhz-haechan-radio-4217",
     "title": "37.5MHz HAECHAN Radio",
     "desc": "A radio show hosted by HAECHAN, featuring music, conversations, and special moments with various guests.",
+    "open": false
+   },
+   {
+    "id": "nct-life",
+    "title": "NCT LIFE",
+    "desc": "A reality variety series where NCT members travel to different destinations and enjoy fun activities, games, and challenges in each episode.",
     "open": false
    },
    {
