@@ -1014,8 +1014,8 @@ function dlAlbumList(){
   const by=new Map();
   (D.songs||[]).forEach(x=>{if(!by.has(x.a))by.set(x.a,{title:x.a,year:x.y||null,tracks:[]});by.get(x.a).tracks.push(x.t)});
   const ov=(D.dl&&D.dl.albums)||[];
-  const out=[...by.values()].map(a=>({...a,...(ov.find(o=>o.title===a.title)||{})}));
-  ov.forEach(o=>{if(!by.has(o.title))out.push({tracks:[],...o})});
+  const out=[...by.values()].filter(a=>!/^single\s*\/\s*ost/i.test(a.title)).map(a=>({...a,...(ov.find(o=>o.title===a.title||o.from===a.title)||{})}));
+  ov.forEach(o=>{if(!by.has(o.title)&&!(o.from&&by.has(o.from)))out.push({tracks:[],...o})});
   out.forEach(a=>{a.id=slug2(a.title);const r=RELS().find(x=>x.album===a.title);
     a.special=/single|ost|jepang/i.test(a.title)||(!a.year&&!a.date&&!r);
     if(!a.who||!a.who.length)a.who=["NCT DREAM"];
