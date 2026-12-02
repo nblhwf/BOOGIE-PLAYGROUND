@@ -1356,6 +1356,12 @@
     "open": false
    },
    {
+    "id": "37-5mhz-haechan-radio-4217",
+    "title": "37.5MHz HAECHAN Radio",
+    "desc": "A radio show hosted by HAECHAN, featuring music, conversations, and special moments with various guests.",
+    "open": false
+   },
+   {
     "id": "variety",
     "title": "Variety Shows",
     "desc": "A variety show appearance featuring NCT DREAM as guests, taking part in interviews, games, and fun challenges.",
@@ -1396,12 +1402,6 @@
     "id": "idol-s-table-9279",
     "title": "Idol's Table",
     "desc": "",
-    "open": false
-   },
-   {
-    "id": "37-5mhz-haechan-radio-4217",
-    "title": "37.5MHz HAECHAN Radio",
-    "desc": "A radio show hosted by HAECHAN, featuring music, conversations, and special moments with various guests.",
     "open": false
    }
   ],
