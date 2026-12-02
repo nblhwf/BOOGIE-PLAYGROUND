@@ -565,7 +565,7 @@ html.dlock{overflow:hidden}
 @keyframes dlf{from{opacity:0}}@keyframes dls{from{transform:translateY(24px);opacity:0}}
 .dlsh{position:relative;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(var(--sheet),var(--sheet)),var(--bg);border:1px solid var(--glb);border-radius:30px 30px 0 0;padding:22px 18px 28px;box-shadow:0 -20px 60px rgba(0,0,0,.3);animation:dls .25s ease}
 @media(min-width:861px){.dlov{align-items:center}.dlsh{border-radius:30px;max-height:86vh}}
-.dlx{position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--glb);background:var(--chipbg);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.dlx{position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--glb);background:var(--chipbg);color:var(--ink);font-size:0;padding:0;cursor:pointer}.dlx::before,.dlx::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;border-radius:2px;background:currentColor}.dlx::before{transform:translate(-50%,-50%) rotate(45deg)}.dlx::after{transform:translate(-50%,-50%) rotate(-45deg)}
 .dlhd{text-align:center}.dlhd h3{margin:10px 0 2px;font-size:22px;letter-spacing:-.4px}.dlhd p{margin:0;font-size:13px;font-weight:600;color:var(--mute)}
 .dls{margin:18px 2px 8px;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mute)}
 .dlch{display:flex;flex-wrap:wrap;gap:8px}.dlch span{font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:99px;background:var(--chipbg);border:1px solid var(--chipbd)}
@@ -1023,7 +1023,7 @@ function dlAlbumList(){
     if(r&&!a.date&&r.release_at)a.date=String(r.release_at).slice(0,10);
     a.tt=a.title_track||((r&&r.type!=="solo"&&(r.active||r.tt))?r.title:"");
     a.sortKey=a.date?new Date(a.date):new Date((a.year||0)+"-06-30")});
-  const to={album:0,single:1,ost:2};return out.sort((a,b)=>((to[a.type]||0)-(to[b.type]||0))||(a.special-b.special)||(b.sortKey-a.sortKey));
+  const to={album:0,single:1,ost:2};return out.filter(a=>!a.hidden).sort((a,b)=>((to[a.type]||0)-(to[b.type]||0))||(a.special-b.special)||(b.sortKey-a.sortKey));
 }
 async function dlCovers(){
   for(const el of $$(".alc[data-q]")){
