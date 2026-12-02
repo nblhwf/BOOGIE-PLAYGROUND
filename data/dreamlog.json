@@ -1385,6 +1385,12 @@
     "open": false
    },
    {
+    "id": "nana-s-7193",
+    "title": "NANA'S",
+    "desc": "A series of JAEMIN's daily vlogs, creative projects, and personal moments.",
+    "open": false
+   },
+   {
     "id": "variety",
     "title": "Variety Shows",
     "desc": "A variety show appearance featuring NCT DREAM as guests, taking part in interviews, games, and fun challenges.",
@@ -1401,12 +1407,6 @@
     "id": "idol-s-table-9279",
     "title": "Idol's Table",
     "desc": "",
-    "open": false
-   },
-   {
-    "id": "nana-s-7193",
-    "title": "NANA'S",
-    "desc": "A series of JAEMIN's daily vlogs, creative projects, and personal moments.",
     "open": false
    }
   ],
