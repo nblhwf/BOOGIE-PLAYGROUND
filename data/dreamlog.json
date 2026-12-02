@@ -1387,15 +1387,15 @@
     "open": false
    },
    {
-    "id": "idol-s-table-9279",
-    "title": "Idol's Table",
-    "desc": "",
-    "open": false
-   },
-   {
     "id": "dream-asmr-3271",
     "title": "DREAM ASMR",
     "desc": "A relaxing ASMR series featuring NCT DREAM members as they explore soothing sounds and satisfying experiences.",
+    "open": false
+   },
+   {
+    "id": "idol-s-table-9279",
+    "title": "Idol's Table",
+    "desc": "",
     "open": false
    }
   ],
