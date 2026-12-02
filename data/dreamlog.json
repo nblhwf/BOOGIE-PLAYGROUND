@@ -3,11 +3,13 @@
   "debut": "2016-08-25",
   "fandom": "NCTzen",
   "photo": {
-   "src": "assets/members/nct-dream-group-1796161133326.jpg",
+   "src": "",
    "x": 50,
-   "y": 30,
+   "y": 40,
    "z": 1
-  }
+  },
+  "about": "NCT DREAM is the teen unit of NCT, formed under SM Entertainment. They debuted on 25 August 2016 with \"Chewing Gum\" and are now a six-member group: Renjun, Haechan, Jeno, Jaemin, Chenle and Jisung. Their fandom is called NCTzen.",
+  "aspect": "21/9"
  },
  "members": [
   {
@@ -24,8 +26,8 @@
    ],
    "photo": {
     "src": "assets/members/renjun.jpg",
-    "x": 57,
-    "y": 28.4,
+    "x": 56,
+    "y": 46,
     "z": 1.5
    },
    "credits": [],
@@ -47,18 +49,43 @@
    ],
    "photo": {
     "src": "assets/members/haechan.jpg",
-    "x": 58.8,
-    "y": 1.3,
+    "x": 53,
+    "y": 27,
     "z": 1.5
    },
-   "credits": [],
-   "projects": [
+   "credits": [
     {
-     "title": "Taste",
-     "note": "1st solo album · Sep 2025 · title track CRZY",
-     "kind": "Solo album"
+     "title": "Best of Me",
+     "group": "NCT DREAM · Dreamscape",
+     "year": 2024,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Flying Kiss",
+     "group": "NCT DREAM · Dreamscape",
+     "year": 2024,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Like We Just Met",
+     "group": "NCT DREAM · ISTJ",
+     "year": 2023,
+     "role": "Lyrics"
+    },
+    {
+     "title": "N.Y.C.T",
+     "group": "NCT U",
+     "year": 2023,
+     "role": "Lyrics, Composition"
+    },
+    {
+     "title": "Should Be",
+     "group": "Haechan · Taste",
+     "year": 2025,
+     "role": "Lyrics"
     }
    ],
+   "projects": [],
    "instagram": ""
   },
   {
@@ -76,15 +103,111 @@
    ],
    "photo": {
     "src": "assets/members/jeno.jpg",
-    "x": 26.3,
-    "y": 17.7,
+    "x": 55,
+    "y": 42,
     "z": 1.4
    },
-   "credits": [],
+   "credits": [
+    {
+     "title": "Dear Dream",
+     "group": "NCT DREAM · We Go Up",
+     "year": 2018,
+     "role": "Lyrics"
+    },
+    {
+     "title": "119",
+     "group": "NCT DREAM · We Boom",
+     "year": 2019,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Puzzle Piece",
+     "group": "NCT DREAM · Reload",
+     "year": 2020,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Rainbow",
+     "group": "NCT DREAM · Hot Sauce",
+     "year": 2021,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Beautiful",
+     "group": "NCT 2021 · Universe",
+     "year": 2021,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Zoo",
+     "group": "SMCU Express",
+     "year": 2021,
+     "role": "Lyrics"
+    },
+    {
+     "title": "It's Yours",
+     "group": "NCT DREAM · Glitch Mode",
+     "year": 2022,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Replay",
+     "group": "NCT DREAM · Glitch Mode",
+     "year": 2022,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Never Goodbye",
+     "group": "NCT DREAM · Glitch Mode",
+     "year": 2022,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Like We Just Met",
+     "group": "NCT DREAM · ISTJ",
+     "year": 2023,
+     "role": "Lyrics, Composition"
+    },
+    {
+     "title": "Unknown",
+     "group": "NCT DREAM · Dream()Scape",
+     "year": 2024,
+     "role": "Lyrics, Composition"
+    },
+    {
+     "title": "Breathing",
+     "group": "NCT DREAM · Dream()Scape",
+     "year": 2024,
+     "role": "Lyrics, Composition"
+    },
+    {
+     "title": "Bye My First…",
+     "group": "NCT DREAM",
+     "year": "",
+     "role": "Lyrics"
+    },
+    {
+     "title": "Best Friend",
+     "group": "NCT DREAM",
+     "year": "",
+     "role": "Lyrics"
+    },
+    {
+     "title": "Dream Run",
+     "group": "NCT DREAM",
+     "year": "",
+     "role": "Lyrics"
+    }
+   ],
    "projects": [
     {
+     "title": "The Show",
+     "note": "MC / host · 2018–2019",
+     "kind": "Hosting"
+    },
+    {
      "title": "Wind Up",
-     "note": "Drama",
+     "note": "Lead role · 2026",
      "kind": "Drama"
     },
     {
@@ -110,20 +233,102 @@
    ],
    "photo": {
     "src": "assets/members/jaemin.jpg",
-    "x": 70.1,
-    "y": 33,
+    "x": 70,
+    "y": 48,
     "z": 1.6
    },
-   "credits": [],
+   "credits": [
+    {
+     "title": "Dear Dream",
+     "group": "NCT DREAM · We Go Up",
+     "year": 2018,
+     "role": "Lyrics"
+    },
+    {
+     "title": "119",
+     "group": "NCT DREAM · We Boom",
+     "year": 2019,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Puzzle Piece",
+     "group": "NCT DREAM · Reload",
+     "year": 2020,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Rainbow",
+     "group": "NCT DREAM · Hot Sauce",
+     "year": 2021,
+     "role": "Lyrics"
+    },
+    {
+     "title": "It's Yours",
+     "group": "NCT DREAM · Glitch Mode",
+     "year": 2022,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Never Goodbye",
+     "group": "NCT DREAM · Glitch Mode",
+     "year": 2022,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Like We Just Met",
+     "group": "NCT DREAM · ISTJ",
+     "year": 2023,
+     "role": "Lyrics, Composition"
+    },
+    {
+     "title": "Breathing",
+     "group": "NCT DREAM · Dream()Scape",
+     "year": 2024,
+     "role": "Lyrics, Composition"
+    },
+    {
+     "title": "What It Is",
+     "group": "NCT JNJM · BOTH SIDES",
+     "year": 2026,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Bye My First…",
+     "group": "NCT DREAM",
+     "year": "",
+     "role": "Lyrics"
+    },
+    {
+     "title": "Best Friend",
+     "group": "NCT DREAM",
+     "year": "",
+     "role": "Lyrics"
+    }
+   ],
    "projects": [
     {
-     "title": "Wind Up",
-     "note": "Drama",
+     "title": "Method to Hate You",
+     "note": "Lead role",
      "kind": "Drama"
     },
     {
+     "title": "Wind Up",
+     "note": "Lead role · 2026",
+     "kind": "Drama"
+    },
+    {
+     "title": "Jaemin's Rabbit and Cat Radio",
+     "note": "DJ on InterFM · from Mar 2025",
+     "kind": "Radio"
+    },
+    {
+     "title": "SBS Gayo Daejeon 2025",
+     "note": "MC",
+     "kind": "Hosting"
+    },
+    {
      "title": "NARCISSISM : JAEMIN 1st PHOTO EXHIBITION",
-     "note": "Photo exhibition",
+     "note": "Photo exhibition · 2024",
      "kind": "Exhibition"
     },
     {
@@ -148,19 +353,39 @@
    ],
    "photo": {
     "src": "assets/members/chenle.jpg",
-    "x": 53.6,
-    "y": 6.6,
+    "x": 42,
+    "y": 22,
     "z": 1.7
    },
-   "credits": [],
-   "projects": [
+   "credits": [
     {
-     "title": "Studio",
-     "note": "Own music studio",
-     "kind": "Studio"
+     "title": "A New Beginning (新的开始)",
+     "group": "Chenle & Renjun",
+     "year": 2020,
+     "role": "Lyrics, Composition"
+    },
+    {
+     "title": "Like We Just Met",
+     "group": "NCT DREAM · ISTJ",
+     "year": 2023,
+     "role": "Lyrics"
+    },
+    {
+     "title": "Marine Turtle (蓝洋海龟)",
+     "group": "NCT U · NCT Lab",
+     "year": 2023,
+     "role": "Composition"
     }
    ],
-   "instagram": ""
+   "projects": [],
+   "instagram": "",
+   "studio": {
+    "name": "Shanghai Zhong Chenle Culture Communication Studio",
+    "name_cn": "上海钟辰乐文化传播工作室",
+    "since": "2026-07-28",
+    "owner": "Zhong Chenle (sole proprietorship)",
+    "desc": "Handles Chenle's individual activities, promotion, and commercial and domestic schedules in China. Group activities with NCT DREAM and overseas schedules remain managed by SM Entertainment."
+   }
   },
   {
    "name": "Jisung",
@@ -176,8 +401,8 @@
    ],
    "photo": {
     "src": "assets/members/jisung.jpg",
-    "x": 37.5,
-    "y": 21.2,
+    "x": 45,
+    "y": 32,
     "z": 1.7
    },
    "credits": [],
@@ -343,30 +568,17 @@
    "year": 2025,
    "date": "2025-09-08",
    "title_track": "CRZY",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/02/cd/71/02cd711c-e124-c33c-5893-842c2e02c6de/888735953354.png/600x600bb.jpg",
-   "spotify": "https://open.spotify.com/album/6hMu9KtkE3ZXcS10QaC82U?si=Vr-fOI3JS326OHsrWO3LCw",
-   "apple": "https://music.apple.com/us/album/taste-the-1st-album/1835578137",
-   "tracks": [
-    "Camera Lights",
-    "CRZY",
-    "ADRENALINE",
-    "Love Beyond",
-    "Roll With Me",
-    "Intermission",
-    "Talented",
-    "WYN? (feat. HAON)",
-    "Should Be",
-    "Grey Rain",
-    "Outro (Back In The Studio)"
-   ]
+   "tracks": [],
+   "who": [
+    "Haechan"
+   ],
+   "type": "album"
   },
   {
    "title": "BOTH SIDES",
    "year": 2026,
-   "date": "2026-02-23",
+   "date": "2026-02-24",
    "title_track": "BOTH SIDES",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/22/b5/e1/22b5e172-9c3f-1f6d-e1c3-9b4045e2fae5/888735954726.png/600x600bb.jpg",
-   "spotify": "https://open.spotify.com/album/6bRPrpiUj5AFPkJLcIfMQh?si=tbVooZn_SxeBGlJ4HpoSWA",
    "apple": "https://music.apple.com/album/1875871527",
    "tracks": [
     "BOTH SIDES",
@@ -375,258 +587,49 @@
     "HASHTAG",
     "WIND UP",
     "sexier"
-   ]
+   ],
+   "who": [
+    "Jeno",
+    "Jaemin"
+   ],
+   "type": "album"
   },
   {
-   "title": "Go Back to the Future",
+   "title": "Lucid",
    "year": 2025,
-   "date": "2025-07-14",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b3/8e/b2/b38eb20c-572e-b01a-7638-2720c88e95c1/888735952654.png/600x600bb.jpg",
-   "spotify": "https://open.spotify.com/album/2sOb21DLBATC7czm21LQoM?si=En0b-E5cQwWhOhdlGiulZQ",
-   "apple": "https://music.apple.com/us/album/go-back-to-the-future/1822449919",
-   "tracks": [
-    "BTTF",
-    "CHILLER",
-    "I LIKE IT",
-    "DREAM TEAM",
-    "Interlude : Back to Our Paradise",
-    "’Bout You",
-    "That Summer",
-    "Miss Me",
-    "Beautiful Sailing"
-   ]
+   "date": "2025-05-05",
+   "who": [
+    "Chenle"
+   ],
+   "type": "album",
+   "tracks": []
   },
   {
-   "title": "Beatbox",
-   "year": 2022,
-   "date": "2022-06-06",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/7b/d3/93/7bd3935b-1468-47ad-6039-b9d0b7965bfd/888735941351.png/600x600bb.jpg",
-   "spotify": "https://open.spotify.com/album/4sM1qNxjzxOvoH6jeFHx3W?si=ToUWZHtQSm-L6aQyShvxeg",
-   "apple": "https://music.apple.com/us/album/beatbox-the-2nd-album-repackage-extended-version/1626816480",
-   "tracks": [
-    "Beatbox",
-    "Fire Alarm",
-    "Glitch Mode",
-    "Arcade",
-    "To My First",
-    "It’s Yours",
-    "Teddy Bear",
-    "Sorry, Heart",
-    "Replay",
-    "Saturday Drip",
-    "Better Than Gold",
-    "Drive",
-    "Never Goodbye",
-    "Rewind",
-    "On the Way",
-    "Beatbox (Choreography Video)"
-   ]
-  },
-  {
-   "title": "Hello Future",
-   "year": 2021,
-   "date": "2021-06-28",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/df/96/8e/df968ee9-ab22-1f14-a2ee-4943204b2324/cover.jpg/600x600bb.jpg",
-   "spotify": "https://open.spotify.com/album/1fRqXYwoLDxG3EwP70qnjM?si=mJ5SxxmNTY-HLWMs8wUwFg",
-   "apple": "https://music.apple.com/us/album/hello-future-the-1st-album-repackage-ep/1573200613",
-   "tracks": [
-    "Hello Future",
-    "Bungee",
-    "Hot Sauce",
-    "Life Is Still Going On",
-    "Dive Into You"
-   ]
-  },
-  {
-   "title": "We Go Up",
-   "year": 2018,
-   "date": "2018-09-03",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/01/2f/b3/012fb317-e3eb-f85e-bc19-2abbaa34110b/nct_dream_cover.jpg/600x600bb.jpg",
-   "spotify": "https://open.spotify.com/album/0pIWpPef8UFx8iQ5KSZsYj?si=T1_URdqKQEe4ddSSlN9SiQ",
-   "apple": "https://music.apple.com/us/album/we-go-up-the-2nd-mini-album-ep/1434798289",
-   "tracks": [
-    "We Go Up",
-    "1, 2, 3",
-    "Beautiful Time",
-    "Drippin'",
-    "Dear DREAM",
-    "We Go Up (Chinese Version)"
-   ]
-  },
-  {
-   "title": "We Young",
-   "year": 2017,
-   "date": "2017-08-17",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/f7/ed/69/f7ed69c1-df62-8c88-2af9-e3dd900427c5/NCT_DREAM_M01.jpg/600x600bb.jpg",
-   "spotify": "https://open.spotify.com/album/2cEYyauffphZuDONGi6z9b?si=g7PaMpFZS7iqL3EEqhz1UA",
-   "apple": "https://music.apple.com/us/album/we-young-the-1st-mini-album/1271389303",
-   "tracks": [
-    "We Young",
-    "La La Love",
-    "Walk You Home",
-    "My Page",
-    "We Young (Chinese Version)",
-    "Trigger the Fever (Bonus Track)",
-    "We Young (Instrumental) [Bonus Track]",
-    "Trigger the Fever (Instrumental) [Bonus Track]"
-   ]
-  },
-  {
-   "title": "The First",
-   "year": 2017,
-   "date": "2017-02-09",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f2/9d/b1/f29db1a8-d12e-8bd2-0774-2782da322560/NCT_DREAM_4000px.jpg/600x600bb.jpg",
-   "spotify": "https://open.spotify.com/album/4wmCJoHoVwHdSBnLq5d4Sm?si=Y-ydikBeT7uQdQTAiJ8cKw",
-   "apple": "https://music.apple.com/us/album/the-first-the-1st-single-album-ep/1203116647",
-   "tracks": [
-    "My First and Last",
-    "My First and Last (Chinese Version)",
-    "Dunk Shot",
-    "Chewing Gum",
-    "Chewing Gum (Chinese Version)"
-   ]
-  },
-  {
-   "title": "DREAM AFTER DREAM",
+   "title": "Echoes Between Us",
    "year": 2026,
-   "date": "2026-11-09",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9a/12/b9/9a12b999-8abc-b0c2-ba6e-7729562eaab6/888735957383.png/600x600bb.jpg",
-   "spotify": "https://open.spotify.com/album/4ZOny2sfAeGeHixBa8UXcw?si=ZAqtDi00SoO_0TccGsRTiQ",
-   "apple": "https://music.apple.com/us/album/dream-after-dream/6827483714",
-   "tracks": [
-    "The Sun",
-    "Boogie Woogie",
-    "Dream After Dream",
-    "Skydive",
-    "Pressure",
-    "Watch U Watch Me",
-    "Cool for Me",
-    "Tumbler",
-    "Smile for U",
-    "This Is Your World"
-   ]
+   "who": [
+    "Renjun"
+   ],
+   "type": "album",
+   "tracks": []
   },
   {
-   "title": "Beat It Up",
+   "title": "Good Person",
    "year": 2025,
-   "date": "2025-11-17",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1c/69/e8/1c69e81b-34e8-b32d-8cac-9348f48c7a83/888735954009.png/600x600bb.jpg",
-   "spotify": "https://open.spotify.com/album/7jd5hUsxFPUsM0dqfpRjmp?si=K0alMFWEQN-Wjbrq565BIg",
-   "apple": "https://music.apple.com/us/album/beat-it-up-ep/1849135853"
+   "who": [
+    "Haechan"
+   ],
+   "type": "single",
+   "tracks": []
   },
   {
-   "title": "DREAM( )SCAPE",
-   "year": 2024,
-   "date": "2024-11-11",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/82/e6/13/82e613db-c2ba-6100-6fc9-f5bdf2361b23/888735949296_Cover.jpg/600x600bb.jpg",
-   "spotify": "https://open.spotify.com/album/4iF9sRunhefmp2zO5ys0AB?si=wWbtLpOBTFCvFmqSoPjxlw",
-   "apple": "https://music.apple.com/us/album/dreamscape/1767771688",
-   "tracks": [
-    "INTRO : DREAMSCAPE",
-    "When I'm With You",
-    "Flying Kiss",
-    "i hate fruits",
-    "No Escape",
-    "Best of Me",
-    "YOU",
-    "Heavenly",
-    "Night Poem",
-    "Off The Wall",
-    "Rains in Heaven"
-   ]
-  },
-  {
-   "title": "ISTJ",
-   "year": 2023,
-   "date": "2023-07-17",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/07/e2/74/07e27430-a849-9e28-ce33-35c9049cc033/00888735944307_Cover.jpg/600x600bb.jpg",
-   "spotify": "https://open.spotify.com/album/2uk29gcBkCLJZPTIQK9azh?si=NMagnj99TuqbO0aaPXuY5Q",
-   "apple": "https://music.apple.com/us/album/istj-the-3rd-album/1766609799",
-   "tracks": [
-    "ISTJ",
-    "Broken Melodies",
-    "Yogurt Shake",
-    "Skateboard",
-    "Blue Wave",
-    "Poison",
-    "SOS",
-    "Pretzel (♡)",
-    "Starry Night",
-    "Like We Just Met"
-   ]
-  },
-  {
-   "title": "Glitch Mode",
-   "year": 2022,
-   "date": "2022-03-28",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/17/3a/82/173a823c-0fc9-48dd-ab7a-d847e39dfd81/NCTDREAM_02_Glitch_Mode_digital_cover.jpg/600x600bb.jpg",
-   "spotify": "https://open.spotify.com/album/4cAcTMGFjTBufC7Eu0FizU?si=w0dWjMX9RVaE5ZOnRW6dng",
-   "apple": "https://music.apple.com/us/album/glitch-mode-the-2nd-album/1615360921",
-   "tracks": [
-    "Fire Alarm",
-    "Glitch Mode",
-    "Arcade",
-    "It’s Yours",
-    "Teddy Bear",
-    "Replay",
-    "Saturday Drip",
-    "Better Than Gold",
-    "Drive",
-    "Never Goodbye",
-    "Rewind"
-   ]
-  },
-  {
-   "title": "Hot Sauce",
-   "year": 2021,
-   "date": "2021-05-10",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/14/97/ec/1497ec04-8807-2477-7be4-2b98797f6875/NCTD_01_Hot_Sauce_DC-F_0429.jpg/600x600bb.jpg",
-   "spotify": "https://open.spotify.com/album/1miTgxRTUje9Jqml1aOSUi?si=mAOitsXtRqePPUREVJ9EgQ",
-   "apple": "https://music.apple.com/us/album/hot-sauce-the-1st-album/1565510601",
-   "tracks": [
-    "Hot Sauce",
-    "Diggity",
-    "Dive Into You",
-    "My Youth",
-    "Rocket",
-    "Countdown (3, 2, 1)",
-    "ANL",
-    "Irreplaceable",
-    "Be There For You",
-    "Rainbow"
-   ]
-  },
-  {
-   "title": "Candy",
-   "year": 2022,
-   "date": "2022-12-16",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/41/0f/bd/410fbda4-aff9-9807-6014-f51bdd19fe3c/Digital_Cover_NCT_DREAM_Candy.jpg/600x600bb.jpg",
-   "spotify": "https://open.spotify.com/album/6lqazNXadymQLwUh41qW2K?si=Mu_DVGVDTkq216tha8T0HQ",
-   "apple": "https://music.apple.com/us/album/candy-winter-special-mini-album-ep/1658222131",
-   "tracks": [
-    "Candy",
-    "Graduation",
-    "Tangerine Love (Favorite)",
-    "Take My Breath",
-    "Moon",
-    "Walk With You"
-   ]
-  },
-  {
-   "title": "We Boom",
-   "year": 2019,
-   "date": "2019-07-26",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/31/d5/57/31d557b3-a1a2-4ca9-2e29-cb7a1b9d593a/NCTDREAM_WeBoom_4000_4000.jpg/600x600bb.jpg",
-   "spotify": "https://open.spotify.com/album/31ln9LpD1WyhFlOvDp9YJc?si=xK4_cDywQe6E-I8pkoPGKg",
-   "apple": "https://music.apple.com/us/album/we-boom-the-3rd-mini-album-ep/1473938506",
-   "tracks": [
-    "BOOM",
-    "STRONGER",
-    "119",
-    "Bye My First…",
-    "Best Friend",
-    "Dream Run"
-   ]
+   "title": "A Thousand Reasons",
+   "year": 2025,
+   "who": [
+    "Haechan"
+   ],
+   "type": "ost",
+   "tracks": []
   }
  ],
  "yt": {
@@ -672,120 +675,8 @@
     "desc": "Other apps",
     "order": "new",
     "open": false
-   },
-   {
-    "id": "nct-daily-555",
-    "title": "NCT DAILY",
-    "desc": "",
-    "order": "new",
-    "open": false
    }
   ],
-  "videos": [
-   {
-    "url": "https://youtu.be/lXLtC-voK5g?si=S177JLYLj5n98Ze4",
-    "category": "nct-life",
-    "members": [
-     "Renjun",
-     "Jeno",
-     "Chenle",
-     "Jisung"
-    ],
-    "title": "",
-    "source": ""
-   },
-   {
-    "url": "https://youtu.be/3iW70lEnBGU?si=Uhs9p5MoEsP-f4c9",
-    "category": "nct-life",
-    "members": [
-     "Renjun",
-     "Jeno",
-     "Chenle",
-     "Jisung"
-    ],
-    "title": "",
-    "source": ""
-   },
-   {
-    "url": "https://youtu.be/-BcsV33U1so?si=XVNDnCUBGoMA6EzQ",
-    "category": "nct-life",
-    "members": [
-     "Renjun",
-     "Jeno",
-     "Chenle",
-     "Jisung"
-    ],
-    "title": "",
-    "source": ""
-   },
-   {
-    "url": "https://youtu.be/cl7v0xthAVM?si=JFl5BGf5qYZx-FKY",
-    "category": "nct-life",
-    "members": [
-     "Renjun",
-     "Jeno",
-     "Chenle",
-     "Jisung"
-    ]
-   },
-   {
-    "url": "https://youtu.be/LYev1dpsJXQ?si=cI3CaARxJQeYQIz8",
-    "category": "nct-life",
-    "members": [
-     "Renjun",
-     "Jeno",
-     "Chenle",
-     "Jisung"
-    ]
-   },
-   {
-    "url": "https://youtu.be/jfChKE7zmmg?si=VXBERkVMM5tMqg53",
-    "category": "nct-life",
-    "members": [
-     "Renjun",
-     "Jeno",
-     "Chenle",
-     "Jisung"
-    ]
-   },
-   {
-    "url": "https://youtu.be/B7u9nPhkVLI?si=mBOnwLjJOAKxu6BD",
-    "category": "nct-daily-555",
-    "members": []
-   },
-   {
-    "url": "https://youtu.be/S6DD6b0i1Nk?si=gzMbFKgxlJzvmhcx",
-    "category": "nct-daily-555",
-    "members": []
-   },
-   {
-    "url": "https://youtu.be/9qJ5MFDMiqA?si=gU3H5yZMf-mfVSFc",
-    "category": "nct-daily-555",
-    "members": []
-   },
-   {
-    "url": "https://youtu.be/LewiQhVHmL8?si=TOG_ky9riT8H69Ht",
-    "category": "nct-daily-555",
-    "members": [
-     "Renjun",
-     "Jeno",
-     "Jaemin"
-    ]
-   },
-   {
-    "url": "https://youtu.be/XVB-50icU8Q?si=yjkpHyWa3Q_hzgkl",
-    "category": "nct-daily-555",
-    "members": [
-     "Jeno",
-     "Jaemin",
-     "Jisung"
-    ]
-   },
-   {
-    "url": "https://youtu.be/MfXcDBfNQbk?si=NcFFgiXaUcus6esx",
-    "category": "nct-daily-555",
-    "members": []
-   }
-  ]
+  "videos": []
  }
 }
