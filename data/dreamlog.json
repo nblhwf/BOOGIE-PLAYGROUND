@@ -655,12 +655,19 @@
   },
   {
    "title": "A Thousand Reasons",
-   "year": 2025,
+   "type": "ost",
    "who": [
     "Haechan"
    ],
-   "type": "ost",
-   "tracks": []
+   "year": 2025,
+   "date": "2025-05-26",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/82/05/9282056f-8cb6-ba81-caca-3c005e868fb8/888272154191_Cover.jpg/600x600bb.jpg",
+   "spotify": "https://open.spotify.com/album/4Qogl8QWCZhN3E4BYtvosl?si=wWgeqpJ6SPmTbAeKyDZ4OQ",
+   "apple": "https://music.apple.com/us/album/second-shot-at-love-pt-3-original-soundtrack-single/1815936649",
+   "tracks": [
+    "A Thousand Reasons",
+    "A Thousand Reasons (Instrumental)"
+   ]
   },
   {
    "title": "DREAM AFTER DREAM",
