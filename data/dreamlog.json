@@ -1373,6 +1373,12 @@
     "open": false
    },
    {
+    "id": "nana-s-7193",
+    "title": "NANA'S",
+    "desc": "A series of JAEMIN's daily vlogs, creative projects, and personal moments.",
+    "open": false
+   },
+   {
     "id": "jsmr-4640",
     "title": "JSMR",
     "desc": "An ASMR series where JENO creates soothing sounds through different objects, activities, and experiences.",
@@ -1382,12 +1388,6 @@
     "id": "dream-asmr-3271",
     "title": "DREAM ASMR",
     "desc": "A relaxing ASMR series featuring NCT DREAM members as they explore soothing sounds and satisfying experiences.",
-    "open": false
-   },
-   {
-    "id": "nana-s-7193",
-    "title": "NANA'S",
-    "desc": "A series of JAEMIN's daily vlogs, creative projects, and personal moments.",
     "open": false
    },
    {
