@@ -424,13 +424,15 @@ function tabEvent(){
 function contentForm(i){
   const c=i==null?{}:seed.content[i];
   ask(i==null?"Tambah konten YouTube":"Edit konten",`
-  <label>Link YouTube (channel mana pun)</label><input id="f_l" value="${c.id?"https://youtu.be/"+esc(c.id):""}" placeholder="https://youtu.be/...">
+  <label>Link YouTube (channel mana pun)</label><div style="display:flex;gap:8px"><input id="f_l" value="${c.id?"https://youtu.be/"+esc(c.id):""}" placeholder="https://youtu.be/..." style="flex:1"><button type="button" class="g" id="f_auto">Isi otomatis</button></div><p class="muted" id="f_ast">Judul dan label terisi dari YouTube. Cek lagi hasilnya.</p>
   <label>Judul (kosongkan agar otomatis dari YouTube)</label><input id="f_t" value="${esc(c.title||"")}">
   <label>Label singkat (mis. Teaser, Na PD)</label><input id="f_g" value="${esc(c.tag||"")}">
   ${relSel(c)}${memChk(c.members||[])}<p class="muted" style="margin-top:8px">Urutan di web mengikuti tanggal tayang di YouTube, terbaru paling depan.</p>`,
   async()=>{const id=ytId(val("f_l"));if(!id)throw new Error("Link YouTube tidak dikenali.");let title=val("f_t"),tag=val("f_g");
     if(!title||!tag){const info=await ytInfo(id);if(info){title=title||info.title;tag=tag||String(info.author_name||"").slice(0,18)}}
     const o=applyRM({...(i==null?{}:seed.content[i]),id,title:title||"",tag:tag||""});if(i==null)seed.content.unshift(o);else seed.content[i]=o;return (i==null?"Tambah":"Edit")+" konten YouTube"});
+  $("#f_auto").onclick=async()=>{const st=$("#f_ast"),id=ytId(val("f_l"));if(!id){st.textContent="Link YouTube tidak dikenali.";return}
+    try{st.textContent="Mengambil data...";const r=await ytInfo(id);if(r){if(!val("f_t"))$("#f_t").value=r.title;if(!val("f_g"))$("#f_g").value=String(r.author_name||"").slice(0,18);st.textContent="Terisi dari YouTube. Cek lagi hasilnya."}else st.textContent="Tidak ketemu otomatis. Isi manual saja."}catch(x){st.textContent="Gagal ("+x.message+"). Isi manual saja."}};
 }
 function tabContent(){
   return seed.content.map((c,i)=>({c,i})).filter(({c})=>mfOK(c)&&(!q||(c.title+c.tag+c.id).toLowerCase().includes(q))).map(({c,i})=>`<div class="it" style="--c:#1b8f96"><img class="th" loading="lazy" src="https://i.ytimg.com/vi/${esc(c.id)}/mqdefault.jpg" alt="" onerror="this.style.visibility='hidden'"><div class="t"><b>${esc(c.title||"(judul diisi otomatis di web)")}</b><div style="margin:3px 0">${memPills(c)}</div><div class="muted">${esc(c.tag||"tanpa label")} · youtu.be/${esc(c.id)}</div></div><div class="a"><button class="g sm" data-act="cedit" data-i="${i}">Edit</button><button class="r sm" data-act="cdel" data-i="${i}">Hapus</button></div></div>`).join("")||'<div class="empty">Belum ada konten.</div>';
@@ -711,10 +713,10 @@ async function putImg(file,maxSide,dir,label){
 }
 /* ---- photo editor: drag to move, wheel / pinch to zoom, no buttons ---- */
 function peHtml(p,kind){
-  const w=kind==="g"?340:260,h=kind==="g"?143:260;
-  return `<div id="pe" data-w="${w}" data-h="${h}" style="position:relative;width:${w}px;height:${h}px;max-width:100%;overflow:hidden;border-radius:${kind==="g"?"22px":"50%"};background:#2a2840;touch-action:none;cursor:grab;margin:6px auto;box-shadow:0 8px 22px rgba(30,30,70,.25);user-select:none">
+  const w=kind==="g"?340:260;
+  return `<div id="pe" style="position:relative;width:${w}px;${kind==="g"?"aspect-ratio:21/9":"height:260px"};max-width:100%;overflow:hidden;border-radius:${kind==="g"?"22px":"50%"};background:#2a2840;touch-action:none;cursor:grab;margin:6px auto;box-shadow:0 8px 22px rgba(30,30,70,.25);user-select:none">
   <img id="pe_i" alt="" ${p&&p.src?`src="${esc(p.src)}"`:""} draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"></div>
-  <p class="muted" style="text-align:center;margin:2px 0 8px">Seret foto untuk menggeser. Scroll mouse atau cubit dua jari untuk zoom. ${kind==="g"?"":"Bulatan = bagian yang tampil di web."}</p>
+  <p class="muted" style="text-align:center;margin:2px 0 8px">Seret foto untuk menggeser. Scroll mouse atau cubit dua jari untuk zoom. ${kind==="g"?"Bingkai ini rasio 21:9, sama persis dengan kartu di web (HP dan desktop).":"Bulatan = bagian yang tampil di web."}</p>
   <input id="pe_f" type="file" accept="image/*">`;
 }
 function peInit(p){
@@ -737,32 +739,66 @@ function peInit(p){
   return {get:()=>({x:Math.round(S.x*10)/10,y:Math.round(S.y*10)/10,z:Math.round(S.z*100)/100}),file:()=>S.file};
 }
 /* ---------------- Members ---------------- */
-const fmtCr=a=>(a||[]).map(x=>[x.title,x.group||"",x.year||"",x.role||""].join(" | ")).join("\n");
-const fmtPj=a=>(a||[]).map(x=>[x.title,x.note||"",x.kind||""].join(" | ")).join("\n");
-const parseLines=(t,keys)=>String(t||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split("|").map(s=>s.trim());const o={};keys.forEach((k,i)=>{if(p[i])o[k]=p[i]});return o}).filter(o=>o.title);
+const ROLES=["Lyrics","Composition","Lyrics, Composition","Arrangement","Producer"],KINDS=["Drama","Film","Variety","Hosting","Radio","Musical","Exhibition","Unit album","Solo album","Fan meeting","Brand","Other"];
+const entHtml=(k,o)=>{o=o||{};const c=k==="c";
+  return `<div class="ent" data-k="${k}" style="border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0;background:rgba(255,255,255,.5)">
+  <div class="row"><div><label>${c?"Judul lagu":"Judul project"}</label><input class="e_t" value="${esc(o.title||"")}"></div><div><label>${c?"Grup / album":"Keterangan"}</label><input class="e_g" value="${esc((c?o.group:o.note)||"")}" placeholder="${c?"mis. NCT DREAM · ISTJ":"mis. Lead role · 2026"}"></div></div>
+  <div class="row"><div><label>${c?"Tahun":"Jenis"}</label><input class="e_y" value="${esc((c?o.year:o.kind)||"")}" ${c?'inputmode="numeric"':'list="kinds"'}></div>${c?`<div><label>Peran</label><input class="e_r" list="roles" value="${esc(o.role||"")}" placeholder="mis. Lyrics"></div>`:"<div></div>"}</div>
+  <label>Link (opsional)</label><div style="display:flex;gap:6px"><input class="e_l" placeholder="Apple Music / Spotify / YouTube" style="flex:1"><button type="button" class="g sm" data-ea="auto">Isi otomatis</button><button type="button" class="r sm" data-ea="del">Hapus</button></div><p class="muted e_s" style="margin:4px 0 0"></p></div>`};
+const entBox=(k,arr)=>`<div id="ent_${k}">${(arr||[]).map(o=>entHtml(k,o)).join("")}</div><button type="button" class="g sm" data-ea="add:${k}" style="margin-bottom:6px">+ Tambah ${k==="c"?"credit":"project"}</button>`;
+const entRead=k=>[...document.querySelectorAll(`#ent_${k} .ent`)].map(e=>{const g=c=>e.querySelector(c).value.trim(),t=g(".e_t");if(!t)return null;
+  return k==="c"?{title:t,group:g(".e_g"),year:g(".e_y")?(+g(".e_y")||g(".e_y")):"",role:g(".e_r")}:{title:t,note:g(".e_g"),kind:g(".e_y")}}).filter(Boolean);
+async function songLookup(l,t){
+  const out={};let am=(l.match(/[?&]i=(\d{6,})/)||l.match(/music\.apple\.com\/[^?]*\/(\d{6,})/)||[])[1];
+  if(am){const j=await (await fetch("https://itunes.apple.com/lookup?id="+am)).json(),x=(j.results||[])[0];if(x){out.title=x.trackName||x.collectionName;out.group=x.collectionName?`${x.artistName} · ${String(x.collectionName).replace(/\s*-\s*(EP|Single)$/i,"")}`:x.artistName;out.year=String(x.releaseDate||"").slice(0,4)}}
+  else if(/open\.spotify\.com/.test(l)){const j=await (await fetch("https://open.spotify.com/oembed?url="+encodeURIComponent(l))).json();out.title=j.title}
+  else if(ytId(l)){const i=await ytInfo(ytId(l));if(i)out.title=i.title}
+  else if(t){const j=await (await fetch("https://itunes.apple.com/search?entity=song&limit=5&term="+encodeURIComponent("NCT DREAM "+t))).json(),x=(j.results||[]).find(x=>/nct|chenle|renjun|haechan|jeno|jaemin|jisung/i.test(x.artistName||""));if(x){out.title=x.trackName;out.group=`${x.artistName} · ${String(x.collectionName||"").replace(/\s*-\s*(EP|Single)$/i,"")}`;out.year=String(x.releaseDate||"").slice(0,4)}}
+  return out;
+}
+document.addEventListener("click",async ev=>{
+  const b=ev.target.closest("[data-ea]");if(!b)return;const [a,k]=b.dataset.ea.split(":");
+  if(a==="add"){const h=document.createElement("div");h.innerHTML=entHtml(k);$("#ent_"+k).appendChild(h.firstElementChild);return}
+  const e=b.closest(".ent");if(a==="del"){e.remove();return}
+  if(a==="auto"){const st=e.querySelector(".e_s"),l=e.querySelector(".e_l").value.trim(),t=e.querySelector(".e_t").value.trim(),c=e.dataset.k==="c";
+    if(!l&&!t){st.textContent="Isi judul atau tempel link dulu.";return}
+    try{st.textContent="Mengambil data...";
+      const set=(cls,v)=>{const i=e.querySelector(cls);if(i&&v&&!i.value.trim())i.value=v};
+      if(c){const r=await songLookup(l,t);set(".e_t",r.title);set(".e_g",r.group);set(".e_y",r.year);st.textContent=r.title?"Terisi. Peran isi sendiri, lalu cek hasilnya.":"Tidak ketemu otomatis. Isi manual saja."}
+      else{let ti="";const id=ytId(l);if(id){const i=await ytInfo(id);ti=i&&i.title}else if(l){try{const j=await (await fetch("https://noembed.com/embed?url="+encodeURIComponent(l))).json();ti=j.title}catch{}}
+        set(".e_t",ti);st.textContent=ti?"Judul terisi. Isi keterangan dan jenis sendiri.":"Tidak ketemu otomatis. Isi manual saja."}
+    }catch(x){st.textContent="Gagal ("+x.message+"). Isi manual saja."}}
+});
 function memForm(name){
-  const m=dl.members.find(x=>x.name===name);
+  const m=dl.members.find(x=>x.name===name),st=m.studio||{};
   ask("Profil "+name,`${peHtml(m.photo,"m")}
   <label>Posisi di NCT DREAM</label><input id="m_pos" value="${esc(m.position||"")}" placeholder="mis. Main Vocalist · Lead Dancer">
   <label>Nama lengkap</label><input id="m_full" value="${esc(m.full||"")}">
   <div class="row"><div><label>Tanggal lahir</label><input id="m_b" type="date" value="${esc(m.birth||"")}"></div><div><label>Tempat lahir</label><input id="m_bp" value="${esc(m.birthplace||"")}"></div></div>
   <div class="row"><div><label>Kewarganegaraan</label><input id="m_n" value="${esc(m.nationality||"")}"></div><div><label>Instagram (@akun atau link)</label><input id="m_ig" value="${esc(m.instagram||"")}"></div></div>
   <label>Group & Units (pisahkan dengan koma)</label><input id="m_u" value="${esc((m.units||[]).join(", "))}">
-  <label>Music credits (satu per baris: Judul | Grup | Tahun | Peran)</label><textarea id="m_c" rows="6" placeholder="Judul lagu | NCT DREAM | 2024 | Lyrics, Composer">${esc(fmtCr(m.credits))}</textarea>
-  <label>Projects (satu per baris: Judul | Keterangan | Jenis)</label><textarea id="m_p" rows="5" placeholder="Wind Up | Drama | Drama">${esc(fmtPj(m.projects))}</textarea>
-  <p class="muted">Tampil 3 teratas, sisanya lewat tombol "See all".</p>`,
-  async()=>{const o={...m,position:val("m_pos"),full:val("m_full"),birth:val("m_b"),birthplace:val("m_bp"),nationality:val("m_n"),instagram:val("m_ig"),units:val("m_u").split(",").map(s=>s.trim()).filter(Boolean),credits:parseLines($("#m_c").value,["title","group","year","role"]),projects:parseLines($("#m_p").value,["title","note","kind"])};
+  <div class="sec" style="margin:14px 0 4px">Music credits</div>${entBox("c",m.credits)}
+  <div class="sec" style="margin:14px 0 4px">Projects</div>${entBox("p",m.projects)}
+  <datalist id="roles">${ROLES.map(r=>`<option value="${r}">`).join("")}</datalist><datalist id="kinds">${KINDS.map(r=>`<option value="${r}">`).join("")}</datalist>
+  <div class="sec" style="margin:14px 0 4px">Studio / agensi pribadi (opsional)</div><p class="muted">Kosongkan nama kalau tidak ada. Tampil sebagai blok "Studio" di profil, bukan di Projects.</p>
+  <label>Nama studio</label><input id="s_n" value="${esc(st.name||"")}">
+  <div class="row"><div><label>Nama dalam huruf asli</label><input id="s_cn" value="${esc(st.name_cn||"")}"></div><div><label>Terdaftar sejak</label><input id="s_d" type="date" value="${esc(st.since||"")}"></div></div>
+  <label>Pemilik</label><input id="s_o" value="${esc(st.owner||"")}"><label>Keterangan</label><textarea id="s_x" rows="4">${esc(st.desc||"")}</textarea>
+  <p class="muted">Credits dan projects: tampil 3 teratas, sisanya lewat tombol "See all".</p>`,
+  async()=>{const o={...m,position:val("m_pos"),full:val("m_full"),birth:val("m_b"),birthplace:val("m_bp"),nationality:val("m_n"),instagram:val("m_ig"),units:val("m_u").split(",").map(s=>s.trim()).filter(Boolean),credits:entRead("c"),projects:entRead("p")};
+    if(val("s_n"))o.studio={name:val("s_n"),name_cn:val("s_cn"),since:val("s_d"),owner:val("s_o"),desc:$("#s_x").value.trim()};else delete o.studio;
     const ph=PE.get(),f=PE.file();let src=(m.photo&&m.photo.src)||"";if(f)src=await putImg(f,1000,"members",name);
-    o.photo={src,...ph};Object.assign(m,o);await saveDl("Profil "+name);return null});
+    o.photo={src,...ph};delete m.studio;Object.assign(m,o);await saveDl("Profil "+name);return null});
   PE=peInit(m.photo);
 }
 let PE=null;
 function grpForm(){
   const g=dl.group;
   ask("Kartu NCT DREAM",`${peHtml(g.photo,"g")}
-  <div class="row"><div><label>Tanggal debut</label><input id="g_d" type="date" value="${esc(g.debut||"2016-08-25")}"></div><div><label>Nama fandom</label><input id="g_f" value="${esc(g.fandom||"NCTzen")}"></div></div>`,
+  <div class="row"><div><label>Tanggal debut</label><input id="g_d" type="date" value="${esc(g.debut||"2016-08-25")}"></div><div><label>Nama fandom</label><input id="g_f" value="${esc(g.fandom||"NCTzen")}"></div></div>
+  <label>Penjelasan tentang NCT DREAM (muncul saat kartu diklik)</label><textarea id="g_a" rows="7">${esc(g.about||"")}</textarea>`,
   async()=>{const ph=PE.get(),f=PE.file();let src=(g.photo&&g.photo.src)||"";if(f)src=await putImg(f,1400,"members","nct-dream-group");
-    dl.group={...g,debut:val("g_d"),fandom:val("g_f"),photo:{src,...ph}};await saveDl("Kartu NCT DREAM");return null});
+    dl.group={...g,debut:val("g_d"),fandom:val("g_f"),about:$("#g_a").value.trim(),aspect:"21/9",photo:{src,...ph}};await saveDl("Kartu NCT DREAM");return null});
   PE=peInit(g.photo);
 }
 function tabDM(){
@@ -772,9 +808,9 @@ function tabDM(){
 }
 /* ---------------- Album Space ---------------- */
 const alTitles=()=>{const s=new Map();(seed.songs||[]).forEach(x=>{if(!s.has(x.a))s.set(x.a,{year:x.y,tracks:[]});s.get(x.a).tracks.push(x.t)});return s};
-async function itunesAlbum(q,id){
-  const j=await (await fetch(id?`https://itunes.apple.com/lookup?id=${id}&entity=song`:`https://itunes.apple.com/search?entity=album&limit=8&term=${encodeURIComponent("NCT DREAM "+q)}`)).json();
-  let c=id?(j.results||[]).find(x=>x.wrapperType==="collection"):(j.results||[]).find(x=>/nct/i.test(x.artistName||""));
+async function itunesAlbum(q,id,who){
+  const j=await (await fetch(id?`https://itunes.apple.com/lookup?id=${id}&entity=song`:`https://itunes.apple.com/search?entity=album&limit=8&term=${encodeURIComponent((who&&who!=="NCT DREAM"?who+" ":"NCT DREAM ")+q)}`)).json();
+  let c=id?(j.results||[]).find(x=>x.wrapperType==="collection"):(j.results||[]).find(x=>/nct|chenle|renjun|haechan|jeno|jaemin|jisung|zhong/i.test(x.artistName||""));
   if(!c)return null;
   let tr=[];
   if(!id){const k=await (await fetch(`https://itunes.apple.com/lookup?id=${c.collectionId}&entity=song`)).json();tr=(k.results||[]).filter(x=>x.wrapperType==="track")}
@@ -789,6 +825,8 @@ function albForm(title){
   <div style="display:flex;gap:8px"><input id="al_l" placeholder="https://..." style="flex:1"><button type="button" class="g" id="al_auto">Isi otomatis</button></div>
   <p class="muted" id="al_st">Cover, nama, tanggal rilis, dan tracklist terisi dari Apple Music. Link Spotify hanya memberi judul dan cover. Title track dipilih dari tracklist. Cek lagi hasilnya.</p>
   <label>Nama album</label><input id="al_t" value="${esc(title||"")}" ${title&&T.has(title)?"readonly":""}>
+  <div class="row"><div><label>Jenis</label><select id="al_ty"><option value="album" ${(a.type||"album")==="album"?"selected":""}>Album / EP</option><option value="single" ${a.type==="single"?"selected":""}>Single</option><option value="ost" ${a.type==="ost"?"selected":""}>OST / Kolaborasi</option></select></div></div>
+  <label>Milik siapa (bisa lebih dari satu)</label><div style="display:flex;flex-wrap:wrap;gap:8px 14px;margin:4px 0">${["NCT DREAM",...DLM].map(n=>`<label style="display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink);margin:0"><input type="checkbox" class="al_w" value="${n}" ${((a.who&&a.who.length)?a.who:["NCT DREAM"]).includes(n)?"checked":""}>${n==="NCT DREAM"?"NCT DREAM (grup)":n}</label>`).join("")}</div>
   <div class="row"><div><label>Tahun</label><input id="al_y" type="number" value="${esc(a.year||"")}"></div><div><label>Tanggal rilis</label><input id="al_d" type="date" value="${esc(a.date||"")}"></div></div>
   <label>Tracklist (satu lagu per baris)</label><textarea id="al_tr" rows="6">${esc(tracks.join("\n"))}</textarea>
   <label>Title track</label><input id="al_tt" value="${esc(a.title_track||"")}" list="al_tl"><datalist id="al_tl">${tracks.map(t=>`<option value="${esc(t)}">`).join("")}</datalist>
@@ -798,7 +836,7 @@ function albForm(title){
   async()=>{const t=val("al_t");if(!t)throw new Error("Isi nama album dulu.");
     let cover=val("al_c");const f=$("#al_cf").files[0];if(f)cover=await putImg(f,700,"albums",t);
     const tr=$("#al_tr").value.split("\n").map(s=>s.trim()).filter(Boolean);
-    const n={title:t,year:+val("al_y")||null,date:val("al_d"),title_track:val("al_tt"),cover,spotify:val("al_sp"),apple:val("al_ap"),ytm:val("al_ym")};
+    const n={title:t,type:val("al_ty"),who:[...document.querySelectorAll(".al_w:checked")].map(x=>x.value),year:+val("al_y")||null,date:val("al_d"),title_track:val("al_tt"),cover,spotify:val("al_sp"),apple:val("al_ap"),ytm:val("al_ym")};
     if(!T.has(t)||JSON.stringify(tr)!==JSON.stringify(base.tracks))n.tracks=tr;
     Object.keys(n).forEach(k=>{if(n[k]===""||n[k]==null)delete n[k]});
     const i=dl.albums.findIndex(x=>x.title===t);if(i<0)dl.albums.push(n);else dl.albums[i]=n;
@@ -808,7 +846,7 @@ function albForm(title){
       const am=l.match(/music\.apple\.com\/[^?]*?\/(\d{6,})/)||l.match(/[?&]i=(\d{6,})/);
       if(/open\.spotify\.com/.test(l)){const j=await (await fetch("https://open.spotify.com/oembed?url="+encodeURIComponent(l))).json();q=j.title||q;$("#al_sp").value=l;if(j.thumbnail_url&&!val("al_c"))$("#al_c").value=j.thumbnail_url;if(!val("al_t"))$("#al_t").value=q}
       else if(/music\.youtube\.com/.test(l)){$("#al_ym").value=l}
-      if(am&&!/spotify|youtube/.test(l))res=await itunesAlbum("",am[1]);else if(q)res=await itunesAlbum(q);
+      if(am&&!/spotify|youtube/.test(l))res=await itunesAlbum("",am[1]);else if(q)res=await itunesAlbum(q,null,(document.querySelector(".al_w:checked:not([value=\"NCT DREAM\"])")||{}).value);
       if(res){if(!val("al_t"))$("#al_t").value=res.title;if(res.date){$("#al_d").value=res.date;$("#al_y").value=res.date.slice(0,4)}if(res.cover)$("#al_c").value=res.cover;if(res.apple&&!val("al_ap"))$("#al_ap").value=res.apple;
         if(res.tracks.length){$("#al_tr").value=res.tracks.join("\n");$("#al_tl").innerHTML=res.tracks.map(x=>`<option value="${esc(x)}">`).join("")}
         st.textContent="Terisi dari Apple Music: "+res.title+". Pilih title track, lalu cek hasilnya."}
@@ -820,44 +858,58 @@ function tabDA(){
   const ys=n=>((dl.albums.find(a=>a.title===n)||{}).year)||(T.get(n)||{}).year||0;
   names.sort((a,b)=>ys(b)-ys(a));
   return `<div class="addrow"><button class="addbtn" data-dlx="alb:">+ Tambah album baru</button></div>`+
-  names.map(n=>{const o=dl.albums.find(a=>a.title===n)||{};return `<div class="it" style="--c:#7a8fe0"><div class="t"><b>${esc(n)}</b><div class="muted">${esc(o.year||(T.get(n)||{}).year||"–")} · cover ${o.cover?"✓":"otomatis"} · title track ${o.title_track?esc(o.title_track):"–"} · link ${[o.spotify,o.apple,o.ytm].filter(Boolean).length}/3</div></div><div class="a"><button class="g sm" data-dlx="alb:${esc(n)}">Edit</button></div></div>`}).join("");
+  names.map(n=>{const o=dl.albums.find(a=>a.title===n)||{};return `<div class="it" style="--c:#7a8fe0"><div class="t"><b>${esc(n)}</b><div class="muted">${esc(({album:"Album",single:"Single",ost:"OST"})[o.type||"album"])} · ${esc((o.who&&o.who.length?o.who:["NCT DREAM"]).join(", "))} · ${esc(o.year||(T.get(n)||{}).year||"–")} · cover ${o.cover?"✓":"otomatis"} · title track ${o.title_track?esc(o.title_track):"–"} · link ${[o.spotify,o.apple,o.ytm].filter(Boolean).length}/3</div></div><div class="a"><button class="g sm" data-dlx="alb:${esc(n)}">Edit</button></div></div>`}).join("");
 }
 /* ---------------- YouTube ---------------- */
 function catForm(id){
   const c=dl.yt.categories.find(x=>x.id===id)||{order:"new",open:false};
   ask(id?"Edit kategori":"Tambah kategori",`<label>Nama kategori</label><input id="c_t" value="${esc(c.title||"")}" placeholder="mis. Chenji">
   <label>Keterangan singkat (opsional)</label><input id="c_d" value="${esc(c.desc||"")}" placeholder="mis. Chenle & Jisung">
-  <div class="row"><div><label>Urutan video</label><select id="c_o"><option value="new" ${c.order!=="old"?"selected":""}>Terbaru dulu</option><option value="old" ${c.order==="old"?"selected":""}>Ep. 1 dulu</option></select></div><div><label>Saat halaman dibuka</label><select id="c_op"><option value="0" ${c.open?"":"selected"}>Terlipat</option><option value="1" ${c.open?"selected":""}>Terbuka</option></select></div></div>`,
-  async()=>{const t=val("c_t");if(!t)throw new Error("Isi nama kategori dulu.");const n={id:c.id||slug(t)+"-"+(Date.now()%10000),title:t,desc:val("c_d"),order:val("c_o"),open:val("c_op")==="1"};
+  <div class="row"><div><label>Saat halaman dibuka</label><select id="c_op"><option value="0" ${c.open?"":"selected"}>Terlipat</option><option value="1" ${c.open?"selected":""}>Terbuka</option></select></div></div>`,
+  async()=>{const t=val("c_t");if(!t)throw new Error("Isi nama kategori dulu.");const n={id:c.id||slug(t)+"-"+(Date.now()%10000),title:t,desc:val("c_d"),open:val("c_op")==="1"};
     const i=dl.yt.categories.findIndex(x=>x.id===n.id);if(i<0)dl.yt.categories.push(n);else dl.yt.categories[i]=n;await saveDl("Kategori YouTube: "+t);return null});
 }
 const memBoxes=(sel)=>`<div style="display:flex;flex-wrap:wrap;gap:8px 14px;margin:4px 0">${DLM.map(n=>`<label style="display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink);margin:0"><input type="checkbox" class="v_m" value="${n}" ${(sel||[]).includes(n)?"checked":""}>${n}</label>`).join("")}</div>`;
 const catOpts=sel=>dl.yt.categories.map(c=>`<option value="${esc(c.id)}" ${sel===c.id?"selected":""}>${esc(c.title)}</option>`).join("");
-function vidAdd(cat){
+const APPS=[[/tiktok\.com/,"TikTok"],[/instagram\.com/,"Instagram"],[/weverse\.io/,"Weverse"],[/bilibili\.com|b23\.tv/,"Bilibili"],[/x\.com|twitter\.com/,"X"],[/facebook\.com|fb\.watch/,"Facebook"],[/netflix\.com/,"Netflix"],[/disneyplus\.com/,"Disney+"],[/viki\.com/,"Viki"],[/weibo\.com/,"Weibo"],[/douyin\.com/,"Douyin"],[/vlive|naver\.com/,"Naver"],[/spotify\.com/,"Spotify"],[/music\.apple\.com/,"Apple Music"]];
+async function vidInfo(l){
+  const id=ytId(l),o={};
+  if(id){const i=await ytInfo(id);if(i){o.title=i.title;o.channel=i.author_name}o.yt=true;
+    try{const r=await fetch("https://yt.lemnoslife.com/noKey/videos?part=snippet&id="+id),j=await r.json(),p=j.items&&j.items[0]&&j.items[0].snippet&&j.items[0].snippet.publishedAt;if(p)o.date=p.slice(0,10)}catch{}
+    return o}
+  const a=APPS.find(x=>x[0].test(l));o.source=a?a[1]:"";
+  try{const j=await (await fetch("https://noembed.com/embed?url="+encodeURIComponent(l))).json();if(j.title)o.title=j.title;if(j.thumbnail_url)o.thumb=j.thumbnail_url;if(!o.source&&j.provider_name)o.source=j.provider_name}catch{}
+  return o;
+}
+function vidForm(i,cat){
   if(!dl.yt.categories.length)return msg("Buat kategori dulu.","bad");
-  ask("Tambah video",`<label>Kategori</label><select id="v_c">${catOpts(cat)}</select>
-  <label>Member yang muncul (kosong = NCT DREAM)</label>${memBoxes([])}
-  <label>Link video (satu per baris)</label><textarea id="v_l" rows="6" placeholder="https://youtu.be/...&#10;Judul | https://link-aplikasi-lain | Nama aplikasi"></textarea>
-  <p class="muted">Link YouTube: judul dan gambar terisi otomatis. Link dari aplikasi lain: tulis "Judul | link | nama aplikasi" (gambar opsional nanti).</p>`,
-  async()=>{const c=val("v_c"),mem=[...document.querySelectorAll(".v_m:checked")].map(x=>x.value);const L=$("#v_l").value.split("\n").map(s=>s.trim()).filter(Boolean);if(!L.length)throw new Error("Tempel minimal satu link.");
-    const out=[];for(const l of L){const p=l.split("|").map(s=>s.trim());
-      if(p.length>=2){if(!/^https:\/\//.test(p[1]))throw new Error("Link harus diawali https://: "+l);out.push({title:p[0],url:p[1],source:p[2]||"",category:c,members:mem})}
-      else{if(!/^https:\/\//.test(p[0]))throw new Error("Link harus diawali https://: "+l);out.push({url:p[0],category:c,members:mem})}}
-    dl.yt.videos.push(...out);await saveDl("Tambah "+out.length+" video");return null});
+  const v=i==null?{category:cat||dl.yt.categories[0].id,members:[]}:dl.yt.videos[i],link=v.url||(v.id?"https://youtu.be/"+v.id:"");
+  ask(i==null?"Tambah video":"Edit video",`<label>Link video (YouTube atau aplikasi lain)</label>
+  <div style="display:flex;gap:8px"><input id="v_u" value="${esc(link)}" placeholder="https://..." style="flex:1"><button type="button" class="g" id="v_auto">Isi otomatis</button></div>
+  <p class="muted" id="v_st">Link YouTube: judul dan tanggal tayang terisi otomatis, gambar ikut dari YouTube. Link aplikasi lain: judul, nama aplikasi, dan gambar diisi kalau bisa. Cek lagi hasilnya.</p>
+  <label>Judul (kosong = diambil dari YouTube saat web dibuka)</label><input id="v_t" value="${esc(v.title||"")}">
+  <div class="row"><div><label>Nama aplikasi (khusus non-YouTube, jadi label "Watch on ...")</label><input id="v_s" value="${esc(v.source||"")}" placeholder="mis. TikTok, Weverse"></div><div><label>Tanggal tayang (untuk urutan, terbaru dulu)</label><input id="v_d" type="date" value="${esc(v.date||"")}"></div></div>
+  <label>Gambar (link, atau unggah; kosong = otomatis untuk YouTube)</label><input id="v_i" value="${esc(v.thumb||"")}" placeholder="https://..."><input id="v_if" type="file" accept="image/*">
+  <label>Kategori</label><select id="v_c">${catOpts(v.category)}</select>
+  <label>Member yang muncul (kosong = NCT DREAM)</label>${memBoxes(v.members)}`,
+  async()=>{const u=val("v_u");if(!/^https:\/\//.test(u))throw new Error("Link harus diawali https://");
+    const id=ytId(u);let thumb=val("v_i");const f=$("#v_if").files[0];if(f)thumb=await putImg(f,800,"videos",val("v_t")||"video");
+    const n={category:val("v_c"),members:[...document.querySelectorAll(".v_m:checked")].map(x=>x.value),title:val("v_t"),date:val("v_d")};
+    if(id){n.id=id;if(thumb&&f)n.thumb=thumb}else{n.url=u;n.source=val("v_s");n.thumb=thumb}
+    Object.keys(n).forEach(k=>{if(n[k]===""||n[k]==null)delete n[k]});
+    if(i==null)dl.yt.videos.push(n);else dl.yt.videos[i]=n;await saveDl((i==null?"Tambah":"Edit")+" video");return null});
+  $("#v_auto").onclick=async()=>{const st=$("#v_st"),l=val("v_u");if(!/^https?:\/\//.test(l)){st.textContent="Tempel link dulu.";return}
+    try{st.textContent="Mengambil data...";const r=await vidInfo(l);
+      if(r.title&&!val("v_t"))$("#v_t").value=r.title;if(r.source&&!val("v_s"))$("#v_s").value=r.source;if(r.thumb&&!val("v_i"))$("#v_i").value=r.thumb;if(r.date&&!val("v_d"))$("#v_d").value=r.date;
+      st.textContent=r.title?("Terisi"+(r.yt&&!r.date?". Tanggal tayang tidak bisa diambil otomatis, isi manual kalau mau urutannya pas":"")+". Cek lagi hasilnya."):"Tidak ketemu otomatis. Isi manual saja."
+    }catch(e){st.textContent="Gagal ("+e.message+"). Isi manual saja."}};
 }
-function vidEdit(i){
-  const v=dl.yt.videos[i];
-  ask("Edit video",`<label>Kategori</label><select id="v_c">${catOpts(v.category)}</select>
-  <label>Member yang muncul</label>${memBoxes(v.members)}
-  <label>Judul (opsional untuk YouTube)</label><input id="v_t" value="${esc(v.title||"")}">
-  <label>Link</label><input id="v_u" value="${esc(v.url||"")}"><label>Nama aplikasi (non-YouTube)</label><input id="v_s" value="${esc(v.source||"")}">`,
-  async()=>{const u=val("v_u");if(!/^https:\/\//.test(u))throw new Error("Link harus diawali https://");dl.yt.videos[i]={...v,category:val("v_c"),members:[...document.querySelectorAll(".v_m:checked")].map(x=>x.value),title:val("v_t"),url:u,source:val("v_s")};await saveDl("Edit video");return null});
-}
+const vidAdd=cat=>vidForm(null,cat),vidEdit=i=>vidForm(i);
 function tabDY(){
   const C=dl.yt.categories,V=dl.yt.videos;
-  const head=`<div class="addrow"><button class="addbtn" data-dlx="cat:">+ Tambah kategori</button><button class="g appsbtn" data-dlx="vid:">+ Tambah video</button></div><p class="muted">Video comeback (Boogie Woogie dan rilisan lain) tampil otomatis dari tab Konten. Di sini untuk kategori lain.</p>`;
+  const head=`<div class="addrow"><button class="addbtn" data-dlx="cat:">+ Tambah kategori</button><button class="g appsbtn" data-dlx="vid:">+ Tambah video</button></div><p class="muted">Isi form-nya sama dengan tab Konten. Bedanya: tab Konten untuk video yang masuk bagian comeback per rilisan, sedangkan di sini untuk kategori lain (Chenji, NCT Life, dll) dan video dari aplikasi lain. Di web, video diurutkan dari tanggal tayang terbaru.</p>`;
   const rows=C.map((c,ci)=>{const L=V.map((v,i)=>({v,i})).filter(x=>x.v.category===c.id);
-    return `<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>${esc(c.title)}</b><div class="muted">${esc(c.desc||"")} · ${L.length} video · ${c.open?"terbuka":"terlipat"} · ${c.order==="old"?"Ep. 1 dulu":"terbaru dulu"}</div></div><div class="a"><button class="g sm" data-dlx="up:${ci}">↑</button><button class="g sm" data-dlx="dn:${ci}">↓</button><button class="g sm" data-dlx="cat:${esc(c.id)}">Edit</button><button class="g sm" data-dlx="vid:${esc(c.id)}">+ Video</button><button class="g sm" data-dlx="cdel:${esc(c.id)}">Hapus</button></div></div>
+    return `<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>${esc(c.title)}</b><div class="muted">${esc(c.desc||"")} · ${L.length} video · ${c.open?"terbuka":"terlipat"} · terbaru dulu</div></div><div class="a"><button class="g sm" data-dlx="up:${ci}">↑</button><button class="g sm" data-dlx="dn:${ci}">↓</button><button class="g sm" data-dlx="cat:${esc(c.id)}">Edit</button><button class="g sm" data-dlx="vid:${esc(c.id)}">+ Video</button><button class="g sm" data-dlx="cdel:${esc(c.id)}">Hapus</button></div></div>
     ${L.slice(0,40).map(({v,i})=>`<div class="muted" style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line)"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(v.title||v.url)} · ${esc((v.members||[]).join(", ")||"NCT DREAM")}</span><span class="a"><button class="g sm" data-dlx="ved:${i}">Edit</button><button class="g sm" data-dlx="vdel:${i}">Hapus</button></span></div>`).join("")}${L.length>40?`<div class="muted">+${L.length-40} video lagi</div>`:""}</div>`}).join("");
   return head+rows;
 }
