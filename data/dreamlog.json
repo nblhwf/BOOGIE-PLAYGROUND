@@ -942,6 +942,30 @@
     "Never Goodbye",
     "Rewind"
    ]
+  },
+  {
+   "title": "Hot Sauce",
+   "type": "album",
+   "who": [
+    "NCT DREAM"
+   ],
+   "year": 2021,
+   "date": "2021-05-10",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/14/97/ec/1497ec04-8807-2477-7be4-2b98797f6875/NCTD_01_Hot_Sauce_DC-F_0429.jpg/600x600bb.jpg",
+   "spotify": "https://open.spotify.com/album/1miTgxRTUje9Jqml1aOSUi?si=O3rJLu1tQCmD96tqqcyPEQ",
+   "apple": "https://music.apple.com/us/album/hot-sauce-the-1st-album/1565510601",
+   "tracks": [
+    "Hot Sauce",
+    "Diggity",
+    "Dive Into You",
+    "My Youth",
+    "Rocket",
+    "Countdown (3, 2, 1)",
+    "ANL",
+    "Irreplaceable",
+    "Be There For You",
+    "Rainbow"
+   ]
   }
  ],
  "yt": {
