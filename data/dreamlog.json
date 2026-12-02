@@ -1298,11 +1298,7 @@
   {
    "title": "Single / OST / Kolaborasi",
    "type": "single",
-   "who": [
-    "Renjun",
-    "Jeno",
-    "Jaemin"
-   ],
+   "who": [],
    "year": 2016,
    "date": "2016-12-04",
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/49/59/fc/4959fcbb-c206-3b3b-2782-0a8c8f0379ce/AlbumCover_Trolls.jpg/600x600bb.jpg",
@@ -1311,8 +1307,7 @@
    "tracks": [
     "Hair in the Air (Trolls: The Beat Goes On Theme)",
     "Best Day Ever"
-   ],
-   "hidden": true
+   ]
   },
   {
    "title": "DreamWorks Trolls X SM STATION",
