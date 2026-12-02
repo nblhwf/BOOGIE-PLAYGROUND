@@ -1355,15 +1355,15 @@
     "open": false
    },
    {
-    "id": "dream-x-dream",
-    "title": "DREAM x DREAM",
-    "desc": "NCT DREAM content series featuring interactions, games, and fun activities among the members.",
-    "open": false
-   },
-   {
     "id": "renjun-s-playlist-4460",
     "title": "RENJUN's Playlist",
     "desc": "A personal series where RENJUN shares little moments, new experiences, and different sides of himself.",
+    "open": false
+   },
+   {
+    "id": "dream-x-dream",
+    "title": "DREAM x DREAM",
+    "desc": "NCT DREAM content series featuring interactions, games, and fun activities among the members.",
     "open": false
    },
    {
