@@ -613,13 +613,19 @@
   },
   {
    "title": "Lucid",
-   "year": 2025,
-   "date": "2025-05-05",
+   "type": "album",
    "who": [
     "Chenle"
    ],
-   "type": "album",
-   "tracks": []
+   "year": 2025,
+   "date": "2025-05-05",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dd/d1/cf/ddd1cfd8-b0d5-709c-cb26-5c7582766570/4896004041424.jpg/600x600bb.jpg",
+   "spotify": "https://open.spotify.com/album/0862zBrovmCln6dGWvAU2S?si=jCN-GYiKTC6g28PsvfdmiA",
+   "apple": "https://music.apple.com/us/album/%E7%81%BF-single/1817496461",
+   "tracks": [
+    "灿",
+    "宇宙的笑话 (feat. 周笔畅)"
+   ]
   },
   {
    "title": "Echoes Between Us",
