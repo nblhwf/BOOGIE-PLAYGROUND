@@ -1331,16 +1331,16 @@
  "yt": {
   "categories": [
    {
-    "id": "chenji",
-    "title": "천지의 이것저것",
-    "desc": "ChenJi's This & That is a variety series featuring CHENLE and JISUNG as they explore fun activities, games, challenges, and new experiences together.",
-    "open": false
-   },
-   {
     "id": "just-do-it",
     "title": "Just Do It",
     "desc": "Jeno & Jaemin",
     "order": "new",
+    "open": false
+   },
+   {
+    "id": "chenji",
+    "title": "천지의 이것저것",
+    "desc": "ChenJi's This & That is a variety series featuring CHENLE and JISUNG as they explore fun activities, games, challenges, and new experiences together.",
     "open": false
    },
    {
