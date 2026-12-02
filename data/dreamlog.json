@@ -1367,15 +1367,15 @@
     "open": false
    },
    {
-    "id": "save-me-save-nct-dream-7268",
-    "title": "Save Me: SAVE NCT DREAM",
-    "desc": "interactive live escape game series where members complete missions and solve hidden clues, with viewers helping them through real-time votes and comments.",
-    "open": false
-   },
-   {
     "id": "nana-s-7193",
     "title": "NANA'S",
     "desc": "A series of JAEMIN's daily vlogs, creative projects, and personal moments.",
+    "open": false
+   },
+   {
+    "id": "save-me-save-nct-dream-7268",
+    "title": "Save Me: SAVE NCT DREAM",
+    "desc": "interactive live escape game series where members complete missions and solve hidden clues, with viewers helping them through real-time votes and comments.",
     "open": false
    },
    {
