@@ -1397,6 +1397,12 @@
     "open": false
    },
    {
+    "id": "dream-challenge-3985",
+    "title": "DREAM Challenge",
+    "desc": "A creative challenge series where NCT DREAM members try new projects and bring their unique ideas to life.",
+    "open": false
+   },
+   {
     "id": "variety",
     "title": "Variety Shows",
     "desc": "A variety show appearance featuring NCT DREAM as guests, taking part in interviews, games, and fun challenges.",
@@ -1413,12 +1419,6 @@
     "id": "idol-s-table-9279",
     "title": "Idol's Table",
     "desc": "",
-    "open": false
-   },
-   {
-    "id": "dream-challenge-3985",
-    "title": "DREAM Challenge",
-    "desc": "A creative challenge series where NCT DREAM members try new projects and bring their unique ideas to life.",
     "open": false
    }
   ],
