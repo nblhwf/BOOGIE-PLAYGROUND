@@ -1374,12 +1374,6 @@
     "open": false
    },
    {
-    "id": "variety",
-    "title": "Variety Shows",
-    "desc": "A variety show appearance featuring NCT DREAM as guests, taking part in interviews, games, and fun challenges.",
-    "open": false
-   },
-   {
     "id": "jsmr-4640",
     "title": "JSMR",
     "desc": "An ASMR series where JENO creates soothing sounds through different objects, activities, and experiences.",
@@ -1389,6 +1383,12 @@
     "id": "dream-asmr-3271",
     "title": "DREAM ASMR",
     "desc": "A relaxing ASMR series featuring NCT DREAM members as they explore soothing sounds and satisfying experiences.",
+    "open": false
+   },
+   {
+    "id": "variety",
+    "title": "Variety Shows",
+    "desc": "A variety show appearance featuring NCT DREAM as guests, taking part in interviews, games, and fun challenges.",
     "open": false
    },
    {
