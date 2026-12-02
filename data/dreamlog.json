@@ -1343,12 +1343,6 @@
     "open": false
    },
    {
-    "id": "dream-x-dream",
-    "title": "DREAM x DREAM",
-    "desc": "NCT DREAM content series featuring interactions, games, and fun activities among the members.",
-    "open": false
-   },
-   {
     "id": "37-5mhz-haechan-radio-4217",
     "title": "37.5MHz HAECHAN Radio",
     "desc": "A radio show hosted by HAECHAN, featuring music, conversations, and special moments with various guests.",
@@ -1358,6 +1352,12 @@
     "id": "nana-s-7193",
     "title": "NANA'S",
     "desc": "A series of JAEMIN's daily vlogs, creative projects, and personal moments.",
+    "open": false
+   },
+   {
+    "id": "dream-x-dream",
+    "title": "DREAM x DREAM",
+    "desc": "NCT DREAM content series featuring interactions, games, and fun activities among the members.",
     "open": false
    },
    {
