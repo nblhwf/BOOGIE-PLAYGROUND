@@ -1355,6 +1355,12 @@
     "open": false
    },
    {
+    "id": "jsmr-4640",
+    "title": "JSMR",
+    "desc": "An ASMR series where JENO creates soothing sounds through different objects, activities, and experiences.",
+    "open": false
+   },
+   {
     "id": "renjun-s-playlist-4460",
     "title": "RENJUN's Playlist",
     "desc": "A personal series where RENJUN shares little moments, new experiences, and different sides of himself.",
@@ -1382,12 +1388,6 @@
     "id": "save-me-save-nct-dream-7268",
     "title": "Save Me: SAVE NCT DREAM",
     "desc": "interactive live escape game series where members complete missions and solve hidden clues, with viewers helping them through real-time votes and comments.",
-    "open": false
-   },
-   {
-    "id": "jsmr-4640",
-    "title": "JSMR",
-    "desc": "An ASMR series where JENO creates soothing sounds through different objects, activities, and experiences.",
     "open": false
    },
    {
