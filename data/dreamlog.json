@@ -1361,6 +1361,12 @@
     "open": false
    },
    {
+    "id": "renjun-s-playlist-4460",
+    "title": "RENJUN's Playlist",
+    "desc": "A personal series where RENJUN shares little moments, new experiences, and different sides of himself.",
+    "open": false
+   },
+   {
     "id": "rel-1796185173254-3254",
     "title": "드림 미니게임 🎮",
     "desc": "A fun mini-game series featuring NCT DREAM members taking on various games and playful challenges.",
@@ -1407,12 +1413,6 @@
     "id": "idol-s-table-9279",
     "title": "Idol's Table",
     "desc": "",
-    "open": false
-   },
-   {
-    "id": "renjun-s-playlist-4460",
-    "title": "RENJUN's Playlist",
-    "desc": "A personal series where RENJUN shares little moments, new experiences, and different sides of himself.",
     "open": false
    }
   ],
