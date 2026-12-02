@@ -1362,6 +1362,12 @@
     "open": false
    },
    {
+    "id": "save-me-save-nct-dream-7268",
+    "title": "Save Me: SAVE NCT DREAM",
+    "desc": "interactive live escape game series where members complete missions and solve hidden clues, with viewers helping them through real-time votes and comments.",
+    "open": false
+   },
+   {
     "id": "documentary",
     "title": "Documentary",
     "desc": "Other apps",
@@ -1378,12 +1384,6 @@
     "id": "idol-s-table-9279",
     "title": "Idol's Table",
     "desc": "",
-    "open": false
-   },
-   {
-    "id": "save-me-save-nct-dream-7268",
-    "title": "Save Me: SAVE NCT DREAM",
-    "desc": "interactive live escape game series where members complete missions and solve hidden clues, with viewers helping them through real-time votes and comments.",
     "open": false
    }
   ],
