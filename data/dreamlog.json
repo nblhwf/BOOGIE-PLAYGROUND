@@ -1355,15 +1355,15 @@
     "open": false
    },
    {
-    "id": "jsmr-4640",
-    "title": "JSMR",
-    "desc": "An ASMR series where JENO creates soothing sounds through different objects, activities, and experiences.",
-    "open": false
-   },
-   {
     "id": "renjun-s-playlist-4460",
     "title": "RENJUN's Playlist",
     "desc": "A personal series where RENJUN shares little moments, new experiences, and different sides of himself.",
+    "open": false
+   },
+   {
+    "id": "jsmr-4640",
+    "title": "JSMR",
+    "desc": "An ASMR series where JENO creates soothing sounds through different objects, activities, and experiences.",
     "open": false
    },
    {
