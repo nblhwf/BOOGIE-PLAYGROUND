@@ -639,12 +639,19 @@
   },
   {
    "title": "Good Person",
-   "year": 2025,
+   "type": "single",
    "who": [
     "Haechan"
    ],
-   "type": "single",
-   "tracks": []
+   "year": 2022,
+   "date": "2022-03-05",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/aa/37/27/aa372799-3bea-451d-a2da-9ead7a338dd7/888272095722_Cover.jpg/600x600bb.jpg",
+   "spotify": "https://open.spotify.com/album/5RZrivX6GuIijYW0A2ippm?si=ka0m7iO0SqGMWh_Mz0g95Q",
+   "apple": "https://music.apple.com/us/album/good-person-2022-original-soundtrack-single/1612781449",
+   "tracks": [
+    "Good Person",
+    "Good Person (Instrumental)"
+   ]
   },
   {
    "title": "A Thousand Reasons",
