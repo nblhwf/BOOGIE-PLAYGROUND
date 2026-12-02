@@ -591,9 +591,16 @@
   },
   {
    "title": "BOTH SIDES",
+   "type": "album",
+   "who": [
+    "Jeno",
+    "Jaemin"
+   ],
    "year": 2026,
    "date": "2026-02-24",
    "title_track": "BOTH SIDES",
+   "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029b659dbf40eb1fe9be4594dc",
+   "spotify": "https://open.spotify.com/album/6bRPrpiUj5AFPkJLcIfMQh?si=bSWjLTQ6Skuj5pFkk_gDLw",
    "apple": "https://music.apple.com/album/1875871527",
    "tracks": [
     "BOTH SIDES",
@@ -602,12 +609,7 @@
     "HASHTAG",
     "WIND UP",
     "sexier"
-   ],
-   "who": [
-    "Jeno",
-    "Jaemin"
-   ],
-   "type": "album"
+   ]
   },
   {
    "title": "Lucid",
