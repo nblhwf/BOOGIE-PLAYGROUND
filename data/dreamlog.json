@@ -1426,6 +1426,12 @@
     "title": "Idol's Table",
     "desc": "",
     "open": false
+   },
+   {
+    "id": "idol-troops-camp-3502",
+    "title": "Idol Troops Camp",
+    "desc": "A variety show where NCT DREAM take part in fun games, skill tests, and teamwork challenges to become variety show experts.",
+    "open": false
    }
   ],
   "videos": [
