@@ -1379,6 +1379,12 @@
     "open": false
    },
    {
+    "id": "idol-troops-camp-3502",
+    "title": "Idol Troops Camp",
+    "desc": "A variety show where NCT DREAM take part in fun games, skill tests, and teamwork challenges to become variety show experts.",
+    "open": false
+   },
+   {
     "id": "boys-mental-training-camp-1034",
     "title": "Boys Mental Training Camp",
     "desc": "A reality variety series where NCT DREAM take part in mental training, personality tests, fun games, and heartfelt conversations.",
@@ -1425,12 +1431,6 @@
     "id": "idol-s-table-9279",
     "title": "Idol's Table",
     "desc": "",
-    "open": false
-   },
-   {
-    "id": "idol-troops-camp-3502",
-    "title": "Idol Troops Camp",
-    "desc": "A variety show where NCT DREAM take part in fun games, skill tests, and teamwork challenges to become variety show experts.",
     "open": false
    }
   ],
