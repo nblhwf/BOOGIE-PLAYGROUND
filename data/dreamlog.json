@@ -1379,6 +1379,12 @@
     "open": false
    },
    {
+    "id": "boys-mental-training-camp-1034",
+    "title": "Boys Mental Training Camp",
+    "desc": "A reality variety series where NCT DREAM take part in mental training, personality tests, fun games, and heartfelt conversations.",
+    "open": false
+   },
+   {
     "id": "nct-life",
     "title": "NCT LIFE",
     "desc": "A reality variety series where NCT members travel to different destinations and enjoy fun activities, games, and challenges in each episode.",
@@ -1419,12 +1425,6 @@
     "id": "idol-s-table-9279",
     "title": "Idol's Table",
     "desc": "",
-    "open": false
-   },
-   {
-    "id": "boys-mental-training-camp-1034",
-    "title": "Boys Mental Training Camp",
-    "desc": "A reality variety series where NCT DREAM take part in mental training, personality tests, fun games, and heartfelt conversations.",
     "open": false
    }
   ],
