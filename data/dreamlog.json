@@ -648,7 +648,10 @@
    "title": "BOTH SIDES",
    "album": "BOTH SIDES",
    "release_at": "2026-02-24T18:00:00+09:00",
-   "tt": true
+   "tt": true,
+   "mv": {
+    "video_id": "QWFIz75ad6I"
+   }
   }
  ],
  "albums": [
