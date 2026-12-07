@@ -636,7 +636,10 @@
    "title": "CRZY",
    "album": "Taste",
    "release_at": "2025-09-08T18:00:00+09:00",
-   "tt": true
+   "tt": true,
+   "mv": {
+    "video_id": "pqMCgfnBx74"
+   }
   },
   {
    "id": "nct-jnjm-both-sides",
