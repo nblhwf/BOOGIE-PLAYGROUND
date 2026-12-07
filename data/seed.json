@@ -2284,6 +2284,22 @@
     "y": 34.5,
     "z": 1
    }
+  },
+  {
+   "label": "See details",
+   "active": false,
+   "from": "2026-12-07",
+   "id": "b1796659096204",
+   "title": "NCT JNJM Japan 1st Single",
+   "text": "NCT JNJM makes their official Japanese debut with their first Japanese single, **“Toxic Heart,”** featuring two original tracks: “Toxic Heart” and “The Recipe.”",
+   "url": "https://nct-jp.net/en/news/detail.php?id=1137553",
+   "to": "",
+   "image": "assets/banners/ad-nct-jnjm-japan-1st-single-1796659093441.jpg",
+   "pos": {
+    "x": 45.2,
+    "y": 12.2,
+    "z": 1.82
+   }
   }
  ]
 }
