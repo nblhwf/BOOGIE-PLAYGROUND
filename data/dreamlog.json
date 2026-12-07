@@ -618,7 +618,10 @@
    "title": "Beat It Up",
    "album": "Beat It Up",
    "year": 2025,
-   "tt": true
+   "tt": true,
+   "mv": {
+    "video_id": "wvtNmMmcAYw"
+   }
   },
   {
    "id": "go-back-to-the-future",
