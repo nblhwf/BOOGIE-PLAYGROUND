@@ -615,7 +615,10 @@
    "title": "Candy",
    "album": "Candy",
    "year": 2022,
-   "tt": true
+   "tt": true,
+   "mv": {
+    "video_id": "zuoSn3ObMz4"
+   }
   },
   {
    "id": "istj",
