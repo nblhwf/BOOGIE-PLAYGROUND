@@ -537,7 +537,10 @@
    "title": "We Young",
    "album": "We Young",
    "year": 2017,
-   "tt": true
+   "tt": true,
+   "mv": {
+    "video_id": "h3aP1cxwCyk"
+   }
   },
   {
    "id": "chewing-gum",
