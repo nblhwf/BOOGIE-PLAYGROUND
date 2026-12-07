@@ -519,7 +519,10 @@
    "title": "Boom",
    "album": "We Boom",
    "year": 2019,
-   "tt": true
+   "tt": true,
+   "mv": {
+    "video_id": "X-iJZ0gfKPo"
+   }
   },
   {
    "id": "we-go-up",
