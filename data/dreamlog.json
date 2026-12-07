@@ -603,7 +603,10 @@
    "title": "Beatbox",
    "album": "Beatbox",
    "year": 2022,
-   "tt": true
+   "tt": true,
+   "mv": {
+    "video_id": "bagFQCTHXy8"
+   }
   },
   {
    "id": "candy",
