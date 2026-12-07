@@ -528,7 +528,10 @@
    "title": "We Go Up",
    "album": "We Go Up",
    "year": 2018,
-   "tt": true
+   "tt": true,
+   "mv": {
+    "video_id": "LV1Es22E0RI"
+   }
   },
   {
    "id": "we-young",
