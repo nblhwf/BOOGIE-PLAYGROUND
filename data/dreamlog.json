@@ -630,10 +630,13 @@
    "id": "go-back-to-the-future",
    "type": "group",
    "member": "NCT DREAM",
-   "title": "Go Back to the Future",
+   "title": "Back to the Future",
    "album": "Go Back to the Future",
    "year": 2025,
-   "tt": true
+   "tt": true,
+   "mv": {
+    "video_id": "3rsBWr3JOUI"
+   }
   },
   {
    "id": "haechan-taste",
