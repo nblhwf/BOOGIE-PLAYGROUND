@@ -627,7 +627,10 @@
    "title": "ISTJ",
    "album": "ISTJ",
    "year": 2023,
-   "tt": true
+   "tt": true,
+   "mv": {
+    "video_id": "XDnGdcgd3Pc"
+   }
   },
   {
    "id": "smoothie",
