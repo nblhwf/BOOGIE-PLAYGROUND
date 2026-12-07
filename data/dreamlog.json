@@ -579,7 +579,10 @@
    "title": "Hot Sauce",
    "album": "Hot Sauce",
    "year": 2021,
-   "tt": true
+   "tt": true,
+   "mv": {
+    "video_id": "PkKnp4SdE-w"
+   }
   },
   {
    "id": "glitch-mode",
