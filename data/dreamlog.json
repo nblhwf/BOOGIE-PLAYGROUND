@@ -639,7 +639,10 @@
    "title": "Smoothie",
    "album": "DREAM( )SCAPE",
    "year": 2024,
-   "tt": true
+   "tt": true,
+   "mv": {
+    "video_id": "qQOj-oKhItw"
+   }
   },
   {
    "id": "beat-it-up",
