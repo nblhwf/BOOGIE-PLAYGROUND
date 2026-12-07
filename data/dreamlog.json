@@ -507,10 +507,13 @@
    "id": "ridin",
    "type": "group",
    "member": "NCT DREAM",
-   "title": "Ridin'",
+   "title": "'Ridin",
    "album": "Reload",
    "year": 2020,
-   "tt": true
+   "tt": true,
+   "mv": {
+    "video_id": "vofjeJvRT9c"
+   }
   },
   {
    "id": "boom",
