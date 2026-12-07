@@ -594,7 +594,10 @@
    "title": "Glitch Mode",
    "album": "Glitch Mode",
    "year": 2022,
-   "tt": true
+   "tt": true,
+   "mv": {
+    "video_id": "oZP2h3WIzqk"
+   }
   },
   {
    "id": "beatbox",
