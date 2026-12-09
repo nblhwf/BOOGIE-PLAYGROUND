@@ -995,10 +995,15 @@
    "type": "Guest Appearance",
    "title": "FNS Music Festival 2026 in Japan",
    "all_day": true,
-   "note": "",
+   "note": "JNJM takes the stage with “KAWAII FESTIVAL” at 5:00 PM WIB, followed by NCT DREAM performing “Boogie Woogie” at 6:00 PM WIB at FNS Kayousai 2026.",
    "url": null,
-   "verified_at": "2026-11-24T14:40:52.347Z",
-   "start": "2026-12-09T00:00:00+07:00"
+   "verified_at": "2026-12-09T02:42:26.343Z",
+   "start": "2026-12-09T00:00:00+07:00",
+   "members": [
+    "NCT DREAM",
+    "Jeno",
+    "Jaemin"
+   ]
   },
   {
    "slug": "manual-1795531488741",
