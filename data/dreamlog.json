@@ -685,8 +685,8 @@
   },
   {
    "id": "nct-jnjm-both-sides",
-   "type": "group",
-   "member": "JNJM",
+   "type": "unit",
+   "member": "NCT JNJM",
    "title": "BOTH SIDES",
    "album": "BOTH SIDES",
    "release_at": "2026-02-24T18:00:00+09:00",
