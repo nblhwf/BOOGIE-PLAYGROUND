@@ -1222,8 +1222,8 @@ function bannerVideos(tr){
   const vs=[...tr.querySelectorAll("video.bgvid")];if(!vs.length)return;
   const sd=navigator.connection&&navigator.connection.saveData,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(sd||rm||!("IntersectionObserver" in window)){vs.forEach(v=>v.removeAttribute("src"));return}
-  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&e.intersectionRatio>=.6&&document.visibilityState==="visible"){v.preload="auto";const p=v.play();if(p&&p.catch)p.catch(()=>{})}else{v.pause()}}),{threshold:[0,.6,1]});
-  vs.forEach(v=>{v.muted=true;io.observe(v)});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector("video.bgvid");if(!v)return;if(e.isIntersecting&&e.intersectionRatio>=.5&&document.visibilityState==="visible"){v.preload="auto";const p=v.play();if(p&&p.catch)p.catch(()=>{})}else{v.pause()}}),{threshold:[0,.5,1]});
+  vs.forEach(v=>{v.muted=true;v._ad=v.closest(".ad")||v;io.observe(v._ad)});
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")vs.forEach(v=>v.pause())});
 }
 function carHtml(){
