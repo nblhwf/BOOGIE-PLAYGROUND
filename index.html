@@ -587,6 +587,8 @@ html.dlock{overflow:hidden}
 @media(max-width:860px){.hero .row .btn,.car .ad .row .btn{width:138px;min-height:38px;padding:0 8px!important;font-size:12px!important}}
 .car .ad .bgimg{background-position:var(--p,right 20%);transform:scale(var(--pz,1));transform-origin:var(--p,right 20%)}
 @media(max-width:860px){.car .ad .bgimg{background-position:var(--pm,var(--p,right 20%));transform:scale(var(--pmz,var(--pz,1)));transform-origin:var(--pm,var(--p,right 20%))}.hero::before{background-position:var(--hposm,var(--hpos,center 28%));transform:scale(var(--hzm,var(--hz,1)));transform-origin:var(--hposm,var(--hpos,center 28%))}}
+.car .ad .bgimg .bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,right 20%);pointer-events:none}
+@media(max-width:860px){.car .ad .bgimg .bgvid{object-position:var(--pm,var(--p,right 20%))}}
 </style></head>
 <body><div id="spl" aria-hidden="true"><img alt="" src="assets/icons/open-phone.webp?v=5"></div><script>(function(){var e=document.getElementById("spl");var ph=matchMedia("(max-width:860px) and (orientation:portrait)").matches;try{if(!ph||sessionStorage.getItem("spl")){e.remove();return}sessionStorage.setItem("spl","1")}catch(x){if(!ph){e.remove();return}}var done=0,im=e.querySelector("img");var t=function(){if(done)return;done=1;e.classList.add("out");setTimeout(function(){e.remove()},600)};im.addEventListener("load",function(){setTimeout(t,2100)});im.addEventListener("error",t);setTimeout(t,4500)})()</script>
 <div class="app">
@@ -1212,9 +1214,17 @@ const fpList=()=>(D.fan_projects||[]).filter(p=>p&&p.active!==false&&p.name).sli
 const fpLive=()=>fpList().filter(p=>(p.start||"")<=fpToday()&&fpEnd(p)>=fpToday());
 function extraSlides(){
   const t=todayKey(),src=Array.isArray(D.banners)?D.banners:DEFAULT_BANNERS;
-  const ads=src.filter(b=>b&&b.active!==false&&b.image&&(!b.from||b.from<=t)&&(!b.to||b.to>=t)).slice(0,5).map(b=>({img:b.image,title:b.title||"",text:b.text||"",label:b.label||"See details",url:safeUrl(b.url),pos:b.pos,posm:b.posm}));
+  const ads=src.filter(b=>b&&b.active!==false&&b.image&&(!b.from||b.from<=t)&&(!b.to||b.to>=t)).slice(0,5).map(b=>({img:b.image,title:b.title||"",text:b.text||"",label:b.label||"See details",url:safeUrl(b.url),pos:b.pos,posm:b.posm,video:/^(https:\/\/|assets\/)[^\s"'<>]+\.(mp4|webm)(\?[^\s"'<>]*)?$/i.test(b.video||"")?b.video:""}));
   const fps=fpLive().slice(0,Math.max(0,5-ads.length)).map(p=>({img:p.poster||"",title:p.name,text:[p.venue,p.city].filter(Boolean).join(", ")+(p.start?" · "+rangeStr(p.start,fpEnd(p)):""),label:"View info",url:safeUrl(p.url),fan:1}));
   return [...ads,...fps];
+}
+function bannerVideos(tr){
+  const vs=[...tr.querySelectorAll("video.bgvid")];if(!vs.length)return;
+  const sd=navigator.connection&&navigator.connection.saveData,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(sd||rm||!("IntersectionObserver" in window)){vs.forEach(v=>v.removeAttribute("src"));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&e.intersectionRatio>=.6&&document.visibilityState==="visible"){v.preload="auto";const p=v.play();if(p&&p.catch)p.catch(()=>{})}else{v.pause()}}),{threshold:[0,.6,1]});
+  vs.forEach(v=>{v.muted=true;io.observe(v)});
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")vs.forEach(v=>v.pause())});
 }
 function carHtml(){
   const R=REL(),ex=extraSlides();
@@ -1224,7 +1234,7 @@ function carHtml(){
     <p>${esc(R.tagline||"")}</p>
     <div class="row"><a class="btn butter" href="#/stream">Start supporting</a><a class="btn glass" href="#/content" data-dlt="albums">Learn more</a></div>
   </div></div>`;
-  const ad=x=>`<div class="ad"><div class="bgimg" style="background-image:url('${esc(x.img)}');--p:${x.pos?x.pos.x+"% "+x.pos.y+"%":(x.fan?"center":"right 20%")};--pz:${x.pos&&x.pos.z>1?x.pos.z:1};--pm:${(x.posm||x.pos)?(x.posm||x.pos).x+"% "+(x.posm||x.pos).y+"%":(x.fan?"center":"right 20%")};--pmz:${(x.posm||x.pos)&&(x.posm||x.pos).z>1?(x.posm||x.pos).z:1}"% "+x.pos.y+"%":(x.fan?"center":"right 20%")};${x.pos&&x.pos.z>1?`transform:scale(${x.pos.z});transform-origin:${x.pos.x}% ${x.pos.y}%`:""}"></div><div class="blurhalf"></div><div>${x.fan?'<span class="tag">FAN PROJECT</span><br>':""}<h2>${esc(x.title)}</h2>${x.text?`<p>${esc(x.text)}</p>`:""}${x.url?`<div class="row"><a class="btn butter" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a></div>`:""}</div></div>`;
+  const ad=x=>`<div class="ad"><div class="bgimg" style="background-image:url('${esc(x.img)}');--p:${x.pos?x.pos.x+"% "+x.pos.y+"%":(x.fan?"center":"right 20%")};--pz:${x.pos&&x.pos.z>1?x.pos.z:1};--pm:${(x.posm||x.pos)?(x.posm||x.pos).x+"% "+(x.posm||x.pos).y+"%":(x.fan?"center":"right 20%")};--pmz:${(x.posm||x.pos)&&(x.posm||x.pos).z>1?(x.posm||x.pos).z:1}">${x.video?`<video class="bgvid" muted loop playsinline preload="metadata" disablepictureinpicture poster="${esc(x.img)}" src="${esc(x.video)}"></video>`:""}</div><div class="blurhalf"></div><div>${x.fan?'<span class="tag">FAN PROJECT</span><br>':""}<h2>${esc(x.title)}</h2>${x.text?`<p>${esc(x.text)}</p>`:""}${x.url?`<div class="row"><a class="btn butter" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a></div>`:""}</div></div>`;
   const slides=[first,...ex.map(ad)],n=slides.length;
   return `<div class="car" id="car" data-n="${n}"><div class="car-track" id="cart">${(n>1?[...slides,slides[0]]:slides).join("")}</div>${n>1?`<div class="car-dots" id="card">${slides.map((_,i)=>`<button data-cd="${i}" class="${i?"":"on"}" aria-label="Slide ${i+1}"></button>`).join("")}</div>`:""}</div>`;
 }
@@ -1233,12 +1243,13 @@ function carInit(){
   clearInterval(carTimer);const tr=$("#cart");if(!tr)return;const n=+$("#car").dataset.n;if(n<2)return;
   const W=()=>Math.max(1,tr.clientWidth),cur=()=>Math.round(tr.scrollLeft/W());
   const go=i=>tr.scrollTo({left:i*W(),behavior:"smooth"});
+  bannerVideos(tr);
   const dots=()=>{const c=cur()%n;$$("#card button").forEach((d,i)=>d.classList.toggle("on",i===c))};
   const wrap=()=>{if(cur()>=n){tr.style.scrollSnapType="none";tr.style.scrollBehavior="auto";tr.scrollLeft=0;requestAnimationFrame(()=>{tr.style.scrollSnapType="";tr.style.scrollBehavior=""})}};
   tr.addEventListener("scroll",()=>{dots();clearTimeout(tr._t);tr._t=setTimeout(wrap,120)},{passive:true});
   $$("[data-cd]").forEach(b=>b.onclick=()=>{go(+b.dataset.cd);reset()});
   let paused=false,drag=null;
-  const reset=()=>{clearInterval(carTimer);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;carTimer=setInterval(()=>{if(!paused&&document.visibilityState==="visible"&&$("#cart")){if(cur()>=n)wrap();go(cur()+1)}},6000)};
+  const reset=()=>{clearInterval(carTimer);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;carTimer=setInterval(()=>{if(!paused&&document.visibilityState==="visible"&&$("#cart")){const s=tr.children[cur()%n];if(s&&s.querySelector("video")&&!s._held){s._held=1;return}if(s)s._held=0;if(cur()>=n)wrap();go(cur()+1)}},6000)};
   /* mouse drag for desktop (touch already swipes natively); autoplay always moves to the right */
   tr.addEventListener("pointerdown",e=>{paused=true;if(e.pointerType!=="mouse"||e.button)return;drag={x:e.clientX,l:tr.scrollLeft,m:false};});
   addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;if(!drag.m&&Math.abs(dx)>5){drag.m=true;tr.style.scrollSnapType="none";tr.style.scrollBehavior="auto";tr.classList.add("drag")}if(drag.m)tr.scrollLeft=Math.max(0,drag.l-dx)});

@@ -585,12 +585,22 @@ function bannerForm(i){
   <div class="row"><div><label>Label tombol</label><input id="b_l" value="${esc(b.label||"See details")}" placeholder="See details"></div><div><label>Link tombol (Disney+, Viki, dll)</label><input id="b_u" value="${esc(b.url||"")}" placeholder="https://..."></div></div>
   <div class="row"><div><label>Tampil dari</label><input id="b_f" type="date" value="${esc(b.from||"")}"></div><div><label>Sampai (kosongkan = tanpa batas)</label><input id="b_e" type="date" value="${esc(b.to||"")}"></div></div>
   <label>Gambar (geser dan zoom, tanpa tombol)</label>${peHtml({src:b.image||""},"b")}
+  <div class="sec" style="margin:14px 0 2px">Video (opsional, tanpa suara)</div>
+  <p class="muted">Video diputar otomatis, berulang, tanpa suara, dan gambar di atas jadi cover sebelum video siap. Posisi geser/zoom di atas ikut dipakai ke video. Pakai MP4 maksimal 20 MB (disarankan 720p, 8–15 detik, tanpa audio).</p>
+  <div style="display:flex;gap:8px;align-items:center"><label class="g sm" style="margin:0;cursor:pointer;white-space:nowrap;padding:9px 12px">${b.video?"Ganti video":"Unggah video"}<input id="b_vf" type="file" accept="video/mp4,video/webm" style="display:none"></label><input id="b_vu" value="${esc(/^https:/.test(b.video||"")?b.video:"")}" placeholder="atau link video https://...mp4" style="flex:1;min-width:0"></div>
+  <p class="muted" id="b_vs" style="margin:4px 0">${b.video?"Video sekarang: "+esc(b.video):"Belum ada video."}</p>
+  ${b.video?'<label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink)"><input id="b_vd" type="checkbox"> Hapus video (kembali jadi foto saja)</label>':""}
   <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink)"><input id="b_a" type="checkbox" ${b.active!==false?"checked":""}> Tampilkan di Home</label>
   <p class="muted" style="margin-top:8px">Slide 1 selalu comeback aktif (diatur di Rilisan). Maksimal 5 slide tambahan. Kalau tombol dikosongkan linknya, tombol tidak muncul.</p>`,
   async()=>{const t=val("b_t");if(!t)throw new Error("Isi judul dulu.");const u=val("b_u");if(u&&!/^https:\/\//.test(u))throw new Error("Link harus diawali https://");
     let image=b.image||"";const f=PE.file();if(f)image=await putImg(f,1800,"banners","ad-"+t);
     if(!image)throw new Error("Pilih gambar dulu.");
-    const o={...b,id:b.id||"b"+Date.now(),title:t,text:val("b_x"),label:val("b_l")||"See details",url:u,from:val("b_f"),to:val("b_e"),image,pos:PE.get(),posm:PE.getM(),active:$("#b_a").checked};
+    let video=b.video||"";const vf=$("#b_vf").files[0],vu=val("b_vu");
+    if($("#b_vd")&&$("#b_vd").checked)video="";
+    else if(vf){if(vf.size>20*1024*1024)throw new Error("Video terlalu besar ("+(vf.size/1048576).toFixed(1)+" MB). Kompres dulu sampai maksimal 20 MB.");video=await putFile(vf,"banners","ad-"+t)}
+    else if(vu){if(!/^https:\/\/[^\s]+\.(mp4|webm)(\?[^\s]*)?$/i.test(vu))throw new Error("Link video harus https dan berakhiran .mp4 atau .webm");video=vu}
+    const o={...b,video,id:b.id||"b"+Date.now(),title:t,text:val("b_x"),label:val("b_l")||"See details",url:u,from:val("b_f"),to:val("b_e"),image,pos:PE.get(),posm:PE.getM(),active:$("#b_a").checked};
+    if(!o.video)delete o.video;
     if(i==null)seed.banners.push(o);else seed.banners[i]=o;return (i==null?"Tambah":"Edit")+" slide banner: "+t});
   PE=peInit(b.pos,b.posm);
 }
@@ -701,6 +711,12 @@ async function saveDl(note){
   const r=await fetch(dlApi(),{method:"PUT",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify(body)});
   if(!r.ok){await loadDl().catch(()=>{});throw new Error(r.status===409||r.status===422?"File berubah di GitHub, data sudah dimuat ulang. Ulangi perubahanmu.":"Gagal menyimpan ("+r.status+")")}
   dlSha=(await r.json()).content.sha;msg("Tersimpan. Web ter-update sekitar 1–2 menit lagi.","ok");render();
+}
+async function putFile(file,dir,label){
+  const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=()=>rej(new Error("Gagal membaca video"));r.readAsDataURL(file)});
+  const ext=(file.name.split(".").pop()||"mp4").toLowerCase().replace(/[^a-z0-9]/g,"")||"mp4",name=`assets/${dir}/${slug(label)}-${Date.now()}.${ext}`;
+  const rr=await fetch(`https://api.github.com/repos/${$("#repo").value.trim()}/contents/${name}`,{method:"PUT",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify({message:"Video "+label,content:b64,branch:br()})});
+  if(!rr.ok)throw new Error("Upload video gagal ("+rr.status+")");return name;
 }
 async function putImg(file,maxSide,dir,label){
   const b64=await new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const k=Math.min(1,maxSide/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.86).split(",")[1])};im.onerror=()=>rej(new Error("Foto tidak bisa dibaca"));im.src=u});
