@@ -27,6 +27,8 @@ export function buildNotifications({
   ytEvents,
   meta,
   state,
+  mvs = [],
+  latest = {},
   now = new Date(),
   site = ""
 }) {
@@ -187,6 +189,25 @@ if (v.deadline_at) {
     );
   }
 }
+  // 6. Setiap MV lama/baru yang menembus 100 juta views (hanya saat benar-benar melewati, bukan yang sudah lama di atas 100 juta).
+  const seen = st.mv_seen || {};
+  for (const m of mvs) {
+    const v = Number(latest[m.id]);
+    if (!m.id || !Number.isFinite(v)) continue;
+    const prev = seen[m.id];
+    if (prev !== undefined && prev < 1e8 && v >= 1e8 && !sent.has("m100:" + m.id)) {
+      sent.add("m100:" + m.id);
+      out.push({
+        key: "m100:" + m.id,
+        heading: "💯 100M VIEWS!",
+        body: `${m.title}${m.member ? " (" + m.member + ")" : ""} MV has reached 100,000,000 views!\nCongrats, NCTzen! 🤍`,
+        url: "https://youtu.be/" + m.id
+      });
+    }
+    seen[m.id] = v;
+  }
+  st.mv_seen = seen;
+
   st.init = true;
   st.sent = [...sent].slice(-300);
 
