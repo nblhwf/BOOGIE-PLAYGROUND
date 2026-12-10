@@ -276,11 +276,11 @@ function winText(show,phase,rank,votes,pct){
 
 /* ---------- RELEASE ---------- */
 const relOpts=(sel)=>`<option value="">(rilisan aktif)</option>`+seed.releases.map(r=>`<option value="${esc(r.id)}" ${r.id===sel?"selected":""}>${esc(r.title)}</option>`).join("");
-const relSel=(v)=>seed.releases.length?`<label>Rilisan / era</label><select id="f_rel">${relOpts(v.release||"")}</select>`:"";
+const relSel=(v,cats)=>seed.releases.length?`<label>Rilisan / era${cats?" / di luar comeback":""}</label><select id="f_rel">${relOpts(v.release||"")}${cats?catOptsDest(cats===true?"":cats):""}</select>`:"";
 const memChk=(sel=[])=>`<label>Member terkait (kosong = ikut rilisan)</label><div class="chips">${MEMB.map(m=>`<label><input type="checkbox" name="mem" value="${m}" ${sel.includes(m)?"checked":""}>${m}</label>`).join("")}</div>`;
 const pickedMem=()=>[...document.querySelectorAll('input[name=mem]:checked')].map(x=>x.value);
 const relMem=()=>({release:($("#f_rel")&&$("#f_rel").value)||undefined,members:pickedMem().length?pickedMem():undefined});
-const applyRM=(o)=>{const x=relMem();if(x.release)o.release=x.release;else delete o.release;if(x.members)o.members=x.members;else delete o.members;return o};
+const applyRM=(o)=>{const x=relMem();if(x.release&&/^cat:/.test(x.release))o.release="none";else if(x.release)o.release=x.release;else delete o.release;if(x.members)o.members=x.members;else delete o.members;return o};
 const slug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"rel-"+Date.now();
 function relForm(i){
   const r=i==null?{type:"group",member:"NCT DREAM",mv:{},wins:[],active:false}:seed.releases[i];
@@ -304,11 +304,11 @@ function relForm(i){
     const wins=w.map((x,k)=>{const rk=val("w_r"+k);return{show:val("w_s"+k),rank:rk===""?null:+rk.replace(/\D/g,""),date:val("w_d"+k)}}).filter(x=>x.show);
     const num=id=>{const v=val(id).replace(/\D/g,"");return v?+v:undefined};
     const mv={video_id:val("f_mv")||undefined,target_views:num("f_tv"),final_views:num("f_fv")};Object.keys(mv).forEach(k=>mv[k]===undefined&&delete mv[k]);
-    const o={...r,id:r.id||slug(t),active:$("#f_ac").checked,type:$("#f_ty").value,member:$("#f_mb").value,title:t,album:val("f_al"),tagline:val("f_tg"),banner,release_at:val("f_ra")?val("f_ra")+":00+07:00":r.release_at,mv,wins,bpos:PE.get()};
+    const o={...r,id:r.id||slug(t),active:$("#f_ac").checked,type:$("#f_ty").value,member:$("#f_mb").value,title:t,album:val("f_al"),tagline:val("f_tg"),banner,release_at:val("f_ra")?val("f_ra")+":00+07:00":r.release_at,mv,wins,bpos:PE.get(),bposm:PE.getM()};
     if(o.active)seed.releases.forEach(x=>x.active=false);
     if(i==null){if(seed.releases.some(x=>x.id===o.id))o.id+="-"+Date.now();seed.releases.push(o)}else seed.releases[i]=o;
     return (i==null?"Tambah":"Edit")+" rilisan: "+t});
-  PE=peInit(r.bpos);
+  PE=peInit(r.bpos,r.bposm);
 }
 function cropBanner(file){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{
   const W=1400,H=800,k=Math.max(W/im.width,H/im.height),sw=W/k,sh=H/k,sx=(im.width-sw)/2,sy=Math.max(0,(im.height-sh)*.25);
@@ -425,10 +425,11 @@ function contentForm(i){
   <label>Link YouTube (channel mana pun)</label><div style="display:flex;gap:8px"><input id="f_l" value="${c.id?"https://youtu.be/"+esc(c.id):""}" placeholder="https://youtu.be/..." style="flex:1"><button type="button" class="g" id="f_auto">Isi otomatis</button></div><p class="muted" id="f_ast">Judul dan label terisi dari YouTube. Cek lagi hasilnya.</p>
   <label>Judul (kosongkan agar otomatis dari YouTube)</label><input id="f_t" value="${esc(c.title||"")}">
   <label>Label singkat (mis. Teaser, Na PD)</label><input id="f_g" value="${esc(c.tag||"")}">
-  ${relSel(c)}${memChk(c.members||[])}<p class="muted" style="margin-top:8px">Urutan di web mengikuti tanggal tayang di YouTube, terbaru paling depan.</p>`,
+  ${relSel(c,catOfContent(c.id)||true)}${memChk(c.members||[])}<p class="muted" style="margin-top:8px">Pilih kategori di bagian "Di luar comeback" kalau video ini kegiatan solo, brand, atau sudah bukan era comeback. Urutan di web mengikuti tanggal tayang di YouTube, terbaru paling depan.</p>`,
   async()=>{const id=ytId(val("f_l"));if(!id)throw new Error("Link YouTube tidak dikenali.");let title=val("f_t"),tag=val("f_g");
     if(!title||!tag){const info=await ytInfo(id);if(info){title=title||info.title;tag=tag||String(info.author_name||"").slice(0,18)}}
-    const o=applyRM({...(i==null?{}:seed.content[i]),id,title:title||"",tag:tag||""});if(i==null)seed.content.unshift(o);else seed.content[i]=o;return (i==null?"Tambah":"Edit")+" konten YouTube"});
+    const o=applyRM({...(i==null?{}:seed.content[i]),id,title:title||"",tag:tag||""});const dest=$("#f_rel")?$("#f_rel").value:"";if(dl&&dl.yt){const before=JSON.stringify(dl.yt.videos);syncCat(id,dest,o.members);if(JSON.stringify(dl.yt.videos)!==before)await saveDl("Kategori konten YouTube")}
+    if(i==null)seed.content.unshift(o);else seed.content[i]=o;return (i==null?"Tambah":"Edit")+" konten YouTube"});
   $("#f_auto").onclick=async()=>{const st=$("#f_ast"),id=ytId(val("f_l"));if(!id){st.textContent="Link YouTube tidak dikenali.";return}
     try{st.textContent="Mengambil data...";const r=await ytInfo(id);if(r){if(!val("f_t"))$("#f_t").value=r.title;if(!val("f_g"))$("#f_g").value=String(r.author_name||"").slice(0,18);st.textContent="Terisi dari YouTube. Cek lagi hasilnya."}else st.textContent="Tidak ketemu otomatis. Isi manual saja."}catch(x){st.textContent="Gagal ("+x.message+"). Isi manual saja."}};
 }
@@ -589,9 +590,9 @@ function bannerForm(i){
   async()=>{const t=val("b_t");if(!t)throw new Error("Isi judul dulu.");const u=val("b_u");if(u&&!/^https:\/\//.test(u))throw new Error("Link harus diawali https://");
     let image=b.image||"";const f=PE.file();if(f)image=await putImg(f,1800,"banners","ad-"+t);
     if(!image)throw new Error("Pilih gambar dulu.");
-    const o={...b,id:b.id||"b"+Date.now(),title:t,text:val("b_x"),label:val("b_l")||"See details",url:u,from:val("b_f"),to:val("b_e"),image,pos:PE.get(),active:$("#b_a").checked};
+    const o={...b,id:b.id||"b"+Date.now(),title:t,text:val("b_x"),label:val("b_l")||"See details",url:u,from:val("b_f"),to:val("b_e"),image,pos:PE.get(),posm:PE.getM(),active:$("#b_a").checked};
     if(i==null)seed.banners.push(o);else seed.banners[i]=o;return (i==null?"Tambah":"Edit")+" slide banner: "+t});
-  PE=peInit(b.pos);
+  PE=peInit(b.pos,b.posm);
 }
 function tabBanner(){
   const L=seed.banners,t=today();
@@ -709,17 +710,17 @@ async function putImg(file,maxSide,dir,label){
 }
 /* ---- photo editor: drag to move, wheel / pinch to zoom, no buttons ---- */
 function peHtml(p,kind){
-  if(kind==="b")return `<div style="display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;justify-content:center;margin:6px 0"><div style="flex:1;min-width:240px;max-width:430px"><div id="pe" style="position:relative;width:100%;aspect-ratio:2.6/1;overflow:hidden;border-radius:18px;background:#2a2840;touch-action:none;cursor:grab;box-shadow:0 8px 22px rgba(30,30,70,.25);user-select:none"><img id="pe_i" alt="" ${p&&p.src?`src="${esc(p.src)}"`:""} draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"></div><p class="muted" style="text-align:center;margin:4px 0 0">Desktop</p></div><div><div style="width:92px;aspect-ratio:1/1.1;overflow:hidden;border-radius:14px;background:#2a2840;position:relative;box-shadow:0 6px 16px rgba(30,30,70,.2)"><img id="pe_i2" alt="" ${p&&p.src?`src="${esc(p.src)}"`:""} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"></div><p class="muted" style="text-align:center;margin:4px 0 0">HP</p></div></div><p class="muted" style="text-align:center;margin:2px 0 8px">Seret foto di kotak Desktop untuk menggeser. Scroll mouse atau cubit dua jari untuk zoom. Pratinjau HP ikut berubah, jadi atur titik tengah yang pas di dua-duanya.</p><label>Ganti foto (opsional)</label><input id="pe_f" type="file" accept="image/*">`;
+  if(kind==="b")return `<div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin:6px 0"><div style="width:100%;max-width:430px"><div id="pe" style="position:relative;width:100%;aspect-ratio:2.6/1;overflow:hidden;border-radius:18px;background:#2a2840;touch-action:none;cursor:grab;box-shadow:0 8px 22px rgba(30,30,70,.25);user-select:none"><img id="pe_i" alt="" ${p&&p.src?`src="${esc(p.src)}"`:""} draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"></div><p class="muted" style="text-align:center;margin:4px 0 0"><b>Banner web (desktop)</b></p></div><div style="width:100%;max-width:250px"><div id="pe2" style="position:relative;width:100%;aspect-ratio:1.2/1;overflow:hidden;border-radius:18px;background:#2a2840;touch-action:none;cursor:grab;box-shadow:0 8px 22px rgba(30,30,70,.25);user-select:none"><img id="pe_i2" alt="" ${p&&p.src?`src="${esc(p.src)}"`:""} draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"></div><p class="muted" style="text-align:center;margin:4px 0 0"><b>Banner HP</b></p></div></div><p class="muted" style="text-align:center;margin:2px 0 8px">Dua bingkai ini diatur sendiri-sendiri. Seret foto untuk menggeser, scroll mouse atau cubit dua jari untuk zoom.</p><label>Ganti foto (opsional)</label><input id="pe_f" type="file" accept="image/*">`;
   const w=kind==="g"?340:260;
   return `<div id="pe" style="position:relative;width:${w}px;${kind==="g"?"aspect-ratio:21/9":"height:260px"};max-width:100%;overflow:hidden;border-radius:${kind==="g"?"22px":"50%"};background:#2a2840;touch-action:none;cursor:grab;margin:6px auto;box-shadow:0 8px 22px rgba(30,30,70,.25);user-select:none">
   <img id="pe_i" alt="" ${p&&p.src?`src="${esc(p.src)}"`:""} draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none"></div>
   <p class="muted" style="text-align:center;margin:2px 0 8px">Seret foto untuk menggeser. Scroll mouse atau cubit dua jari untuk zoom. ${kind==="g"?"Bingkai ini rasio 21:9, sama persis dengan kartu di web (HP dan desktop).":"Bulatan = bagian yang tampil di web."}</p>
   <input id="pe_f" type="file" accept="image/*">`;
 }
-function peInit(p){
-  const box=$("#pe"),img=$("#pe_i"),S={x:p&&p.x!=null?+p.x:50,y:p&&p.y!=null?+p.y:30,z:p&&p.z?+p.z:1,file:null};
+function peCtl(p,boxId,imgId){
+  const box=$("#"+boxId),img=$("#"+imgId),S={x:p&&p.x!=null?+p.x:50,y:p&&p.y!=null?+p.y:30,z:p&&p.z?+p.z:1};
   const W=()=>box.clientWidth,H=()=>box.clientHeight;
-  const img2=$("#pe_i2"),apply=()=>{[img,img2].forEach(m=>{if(!m)return;m.style.objectPosition=`${S.x}% ${S.y}%`;m.style.transformOrigin=`${S.x}% ${S.y}%`;m.style.transform=`scale(${S.z})`})};
+  const apply=()=>{img.style.objectPosition=`${S.x}% ${S.y}%`;img.style.transformOrigin=`${S.x}% ${S.y}%`;img.style.transform=`scale(${S.z})`};
   const ov=()=>{const nw=img.naturalWidth||W(),nh=img.naturalHeight||H(),k=Math.max(W()/nw,H()/nh);return [Math.max(0,nw*k-W()),Math.max(0,nh*k-H())]};
   const pan=(dx,dy)=>{const [ox,oy]=ov(),z=S.z,sx=Math.max(24,z*ox+(z-1)*W()),sy=Math.max(24,z*oy+(z-1)*H());
     S.x=Math.min(100,Math.max(0,S.x-dx/sx*100));S.y=Math.min(100,Math.max(0,S.y-dy/sy*100));apply()};
@@ -731,9 +732,13 @@ function peInit(p){
     if(P.size===2&&d0){const a=[...P.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);S.z=Math.min(4,Math.max(1,z0*d/d0));apply()}});
   const up=e=>{P.delete(e.pointerId);box.style.cursor="grab";d0=0};box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up);
   box.addEventListener("wheel",e=>{e.preventDefault();S.z=Math.min(4,Math.max(1,S.z*Math.exp(-e.deltaY*.0015)));apply()},{passive:false});
-  $("#pe_f").onchange=e=>{const f=e.target.files[0];if(!f)return;S.file=f;S.x=50;S.y=30;S.z=1;const u=URL.createObjectURL(f);img.src=u;if(img2)img2.src=u;img.onload=apply};
   apply();
-  return {get:()=>({x:Math.round(S.x*10)/10,y:Math.round(S.y*10)/10,z:Math.round(S.z*100)/100}),file:()=>S.file};
+  return {get:()=>({x:Math.round(S.x*10)/10,y:Math.round(S.y*10)/10,z:Math.round(S.z*100)/100}),reset:u=>{S.x=50;S.y=30;S.z=1;img.src=u;img.onload=apply;apply()}};
+}
+function peInit(p,pm){
+  const A=peCtl(p,"pe","pe_i"),B=$("#pe2")?peCtl(pm||p,"pe2","pe_i2"):null;let file=null;
+  $("#pe_f").onchange=e=>{const f=e.target.files[0];if(!f)return;file=f;const u=URL.createObjectURL(f);A.reset(u);if(B)B.reset(u)};
+  return {get:A.get,getM:B?B.get:()=>undefined,file:()=>file};
 }
 /* ---------------- Members ---------------- */
 const ROLES=["Lyrics","Composition","Lyrics, Composition","Arrangement","Producer"],KINDS=["Drama","Film","Variety","Hosting","Radio","Musical","Exhibition","Unit album","Solo album","Fan meeting","Brand","Other"];
@@ -766,6 +771,13 @@ document.addEventListener("click",async ev=>{
         set(".e_t",ti);st.textContent=ti?"Judul terisi. Isi keterangan dan jenis sendiri.":"Tidak ketemu otomatis. Isi manual saja."}
     }catch(x){st.textContent="Gagal ("+x.message+"). Isi manual saja."}}
 });
+function catOptsDest(sel){return dl&&dl.yt&&dl.yt.categories.length?`<optgroup label="Di luar comeback (kategori YouTube Dreamlog)">${dl.yt.categories.map(c=>`<option value="cat:${esc(c.id)}" ${sel==="cat:"+c.id?"selected":""}>${esc(c.title)}</option>`).join("")}</optgroup>`:""}
+function catOfContent(id){const v=dl&&dl.yt&&dl.yt.videos.find(x=>x.id===id&&x.category);return v?"cat:"+v.category:""}
+function syncCat(id,dest,members){
+  const V=dl.yt.videos,i=V.findIndex(v=>v.id===id),cat=/^cat:/.test(dest||"")?dest.slice(4):"";
+  if(cat){const o={...(i>=0?V[i]:{from:"konten"}),id,category:cat};if(members&&members.length)o.members=members;else delete o.members;if(i>=0)V[i]=o;else V.push(o)}
+  else if(i>=0&&V[i].from==="konten")V.splice(i,1);
+}
 function memForm(name){
   const m=dl.members.find(x=>x.name===name),st=m.studio||{};
   ask("Profil "+name,`${peHtml(m.photo,"m")}
