@@ -2298,6 +2298,16 @@
    "ios": "",
    "play": "M Ground",
    "active": true
+  },
+  {
+   "name": "my1pick",
+   "ic": "my",
+   "color": "#2a1a5e",
+   "icon": "assets/vote/my1pick.png",
+   "site": "https://www.my1pick.com",
+   "ios": "",
+   "play": "my1pick",
+   "active": true
   }
  ],
  "fan_projects": [],
