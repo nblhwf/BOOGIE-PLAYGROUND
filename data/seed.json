@@ -2260,6 +2260,44 @@
    "ios": "",
    "play": "Fandora",
    "active": true
+  },
+  {
+   "name": "Berriz",
+   "active": false
+  },
+  {
+   "name": "IDOL CHAMP",
+   "active": false
+  },
+  {
+   "name": "Mubeat",
+   "active": false
+  },
+  {
+   "name": "Muniverse",
+   "active": false
+  },
+  {
+   "name": "LiNC",
+   "active": false
+  },
+  {
+   "name": "Mnet Plus",
+   "active": false
+  },
+  {
+   "name": "Coogoong",
+   "active": false
+  },
+  {
+   "name": "M Ground",
+   "ic": "MG",
+   "color": "#2a1a5e",
+   "icon": "assets/vote/m-ground.png",
+   "site": "https://mground.imbc.com/imgc/",
+   "ios": "",
+   "play": "M Ground",
+   "active": true
   }
  ],
  "fan_projects": [],
