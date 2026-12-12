@@ -589,6 +589,7 @@ html.dlock{overflow:hidden}
 @media(max-width:860px){.car .ad .bgimg{background-position:var(--pm,var(--p,right 20%));transform:scale(var(--pmz,var(--pz,1)));transform-origin:var(--pm,var(--p,right 20%))}.hero::before{background-position:var(--hposm,var(--hpos,center 28%));transform:scale(var(--hzm,var(--hz,1)));transform-origin:var(--hposm,var(--hpos,center 28%))}}
 .car .ad .bgimg .bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,right 20%);pointer-events:none}
 @media(max-width:860px){.car .ad .bgimg .bgvid{object-position:var(--pm,var(--p,right 20%))}}
+@media(min-width:861px) and (max-width:1200px){.app{position:relative}.mtop{display:flex;position:absolute;top:14px;right:22px;z-index:5;padding:0;background:transparent;width:auto}.mtop .wm{display:none}main{padding-top:70px}.stat{padding:12px 14px}.stat .v{font-size:clamp(17px,2.1vw,22px);letter-spacing:-.4px;white-space:nowrap}.stat .s,.stat .l{font-size:11.5px}}
 </style></head>
 <body><div id="spl" aria-hidden="true"><img alt="" src="assets/icons/open-phone.webp?v=5"></div><script>(function(){var e=document.getElementById("spl");var ph=matchMedia("(max-width:860px) and (orientation:portrait)").matches;try{if(!ph||sessionStorage.getItem("spl")){e.remove();return}sessionStorage.setItem("spl","1")}catch(x){if(!ph){e.remove();return}}var done=0,im=e.querySelector("img");var t=function(){if(done)return;done=1;e.classList.add("out");setTimeout(function(){e.remove()},600)};im.addEventListener("load",function(){setTimeout(t,2100)});im.addEventListener("error",t);setTimeout(t,4500)})()</script>
 <div class="app">
@@ -1225,6 +1226,9 @@ function bannerVideos(tr){
   const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector("video.bgvid");if(!v)return;if(e.isIntersecting&&e.intersectionRatio>=.5&&document.visibilityState==="visible"){v.preload="auto";const p=v.play();if(p&&p.catch)p.catch(()=>{})}else{v.pause()}}),{threshold:[0,.5,1]});
   vs.forEach(v=>{v.muted=true;v._ad=v.closest(".ad")||v;io.observe(v._ad)});
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")vs.forEach(v=>v.pause())});
+  /* Safari (mode hemat daya) bisa menolak autoplay: coba lagi saat ada interaksi pertama */
+  const kick=()=>{vs.forEach(v=>{const r=v._ad.getBoundingClientRect(),w=innerWidth;if(v.paused&&r.left<w*.5&&r.right>w*.5){const p=v.play();if(p&&p.catch)p.catch(()=>{})}})};
+  ["pointerdown","keydown","touchstart","wheel"].forEach(t=>addEventListener(t,kick,{passive:true,once:false}));
 }
 function carHtml(){
   const R=REL(),ex=extraSlides();
