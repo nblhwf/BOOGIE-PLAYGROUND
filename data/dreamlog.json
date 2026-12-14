@@ -706,6 +706,18 @@
    "album": "Echoes Between Us",
    "tt": true,
    "release_at": "2026-06-01T18:00:00+09:00"
+  },
+  {
+   "type": "solo",
+   "member": "Chenle",
+   "mv": {
+    "video_id": "aGkJCRax498"
+   },
+   "id": "nct-chenle-lucid-mxng0s8o",
+   "title": "NCT CHENLE '灿 (Lucid)'",
+   "album": "灿 (Lucid)",
+   "tt": false,
+   "release_at": "2025-05-05T18:00:00+09:00"
   }
  ],
  "albums": [
