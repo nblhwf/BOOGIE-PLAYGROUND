@@ -1385,15 +1385,15 @@
     "open": false
    },
    {
-    "id": "haechan-crzy-8414",
-    "title": "HAECHAN | CRZY",
-    "desc": "Promotional activities, events, and behind-the-scenes moments from the CRZY era.",
-    "open": false
-   },
-   {
     "id": "jnjm-both-sides-1045",
     "title": "JNJM | BOTH SIDES",
     "desc": "Promotional activities, events, and behind-the-scenes moments from the BOTH SIDES era.",
+    "open": false
+   },
+   {
+    "id": "haechan-crzy-8414",
+    "title": "HAECHAN | CRZY",
+    "desc": "Promotional activities, events, and behind-the-scenes moments from the CRZY era.",
     "open": false
    },
    {
