@@ -1379,6 +1379,12 @@
  "yt": {
   "categories": [
    {
+    "id": "idol-s-table-9279",
+    "title": "Solo Activities",
+    "desc": "Individual activities and schedules featuring NCT DREAM members outside of group promotions and events.",
+    "open": false
+   },
+   {
     "id": "just-do-it",
     "title": "Just Do It",
     "desc": "A variety series with JENO and JAEMIN trying new activities and taking on fun challenges together.",
@@ -1473,12 +1479,6 @@
     "title": "Documentary",
     "desc": "Other apps",
     "order": "new",
-    "open": false
-   },
-   {
-    "id": "idol-s-table-9279",
-    "title": "Solo Activities",
-    "desc": "Individual activities and schedules featuring NCT DREAM members outside of group promotions and events.",
     "open": false
    }
   ],
