@@ -1439,6 +1439,12 @@
     "open": false
    },
    {
+    "id": "chenle-lucid-3221",
+    "title": "CHENLE | LUCID",
+    "desc": "Behind the scenes footage, promotional activities, and special moments from CHENLE's LUCID era.",
+    "open": false
+   },
+   {
     "id": "chenji",
     "title": "천지의 이것저것",
     "desc": "ChenJi's This & That is a variety series featuring CHENLE and JISUNG as they explore fun activities, games, challenges, and new experiences together.",
@@ -1533,12 +1539,6 @@
     "id": "the-way-i-hate-you-4522",
     "title": "The Way I Hate You",
     "desc": "A campus romance web drama starring JAEMIN as Han Dae-gang, exploring the ups and downs of love and friendship among college students.",
-    "open": false
-   },
-   {
-    "id": "chenle-lucid-3221",
-    "title": "CHENLE | LUCID",
-    "desc": "Behind the scenes footage, promotional activities, and special moments from CHENLE's LUCID era.",
     "open": false
    }
   ],
