@@ -305,7 +305,7 @@ function relForm(i){
     const num=id=>{const v=val(id).replace(/\D/g,"");return v?+v:undefined};
     const mv={video_id:val("f_mv")||undefined,target_views:num("f_tv"),final_views:num("f_fv")};Object.keys(mv).forEach(k=>mv[k]===undefined&&delete mv[k]);
     const o={...r,id:r.id||slug(t),active:$("#f_ac").checked,type:$("#f_ty").value,member:$("#f_mb").value,title:t,album:val("f_al"),tagline:val("f_tg"),banner,release_at:val("f_ra")?val("f_ra")+":00+07:00":r.release_at,mv,wins,bpos:PE.get(),bposm:PE.getM()};
-    if(o.active)seed.releases.forEach(x=>x.active=false);
+    if(o.active){stampEra();seed.releases.forEach(x=>x.active=false)}
     if(i==null){if(seed.releases.some(x=>x.id===o.id))o.id+="-"+Date.now();seed.releases.push(o)}else seed.releases[i]=o;
     return (i==null?"Tambah":"Edit")+" rilisan: "+t});
   PE=peInit(r.bpos,r.bposm);
@@ -433,8 +433,12 @@ function contentForm(i){
   $("#f_auto").onclick=async()=>{const st=$("#f_ast"),id=ytId(val("f_l"));if(!id){st.textContent="Link YouTube tidak dikenali.";return}
     try{st.textContent="Mengambil data...";const r=await ytInfo(id);if(r){if(!val("f_t"))$("#f_t").value=r.title;if(!val("f_g"))$("#f_g").value=String(r.author_name||"").slice(0,18);st.textContent="Terisi dari YouTube. Cek lagi hasilnya."}else st.textContent="Tidak ketemu otomatis. Isi manual saja."}catch(x){st.textContent="Gagal ("+x.message+"). Isi manual saja."}};
 }
+let CERA="";
 function tabContent(){
-  return seed.content.map((c,i)=>({c,i})).filter(({c})=>mfOK(c)&&(!q||(c.title+c.tag+c.id).toLowerCase().includes(q))).map(({c,i})=>`<div class="it" style="--c:#1b8f96"><img class="th" loading="lazy" src="https://i.ytimg.com/vi/${esc(c.id)}/mqdefault.jpg" alt="" onerror="this.style.visibility='hidden'"><div class="t"><b>${esc(c.title||"(judul diisi otomatis di web)")}</b><div style="margin:3px 0">${memPills(c)}</div><div class="muted">${esc(c.tag||"tanpa label")} · youtu.be/${esc(c.id)}</div></div><div class="a"><button class="g sm" data-act="cedit" data-i="${i}">Edit</button><button class="r sm" data-act="cdel" data-i="${i}">Hapus</button></div></div>`).join("")||'<div class="empty">Belum ada konten.</div>';
+  const ar=actRel()||{id:""},cur=CERA||ar.id,ro=seed.releases.map(r=>`<option value="${esc(r.id)}" ${cur===r.id?"selected":""}>${esc(r.title)}${r.id===ar.id?" (aktif)":" (era lama)"}</option>`).join("");
+  const bar=seed.releases.length?`<div class="bar"><select id="cera" style="width:100%">${ro}<option value="none" ${cur==="none"?"selected":""}>Di luar comeback</option><option value="*" ${cur==="*"?"selected":""}>Semua era</option></select></div>`:"";
+  const inEra=c=>cur==="*"||(cur==="none"?c.release==="none":(c.release||ar.id)===cur);
+  return bar+(seed.content.map((c,i)=>({c,i})).filter(({c})=>inEra(c)&&mfOK(c)&&(!q||(c.title+c.tag+c.id).toLowerCase().includes(q))).map(({c,i})=>`<div class="it" style="--c:#1b8f96"><img class="th" loading="lazy" src="https://i.ytimg.com/vi/${esc(c.id)}/mqdefault.jpg" alt="" onerror="this.style.visibility='hidden'"><div class="t"><b>${esc(c.title||"(judul diisi otomatis di web)")}</b><div style="margin:3px 0">${memPills(c)}</div><div class="muted">${esc(c.tag||"tanpa label")} · youtu.be/${esc(c.id)}</div></div><div class="a"><button class="g sm" data-act="cedit" data-i="${i}">Edit</button><button class="r sm" data-act="cdel" data-i="${i}">Hapus</button></div></div>`).join("")||'<div class="empty">Belum ada konten di era ini.</div>');
 }
 
 /* ---------- LAGU ---------- */
@@ -502,6 +506,7 @@ const P={home:'<path d="M4 11l8-7 8 7v9H4z"/>',vote:'<path d="M5 12l5 5 9-10"/>'
 const SUBS={r:["Rilisan","Banner, MV, dan win tiap comeback"],f:["Foto","Comeback moments"],s:["Lagu","Daftar lagu untuk DREAM PICK!"],a:["Pengumuman","Isi panel lonceng di web"],x:["Pesan pembaca","Dari LOOP POSTBOX"],p:["Pengaturan","Target, statistik, notifikasi"]};
 const fmtWinDate=()=>new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jakarta",day:"numeric",month:"short"}).format(new Date());
 const actRel=()=>seed.releases.find(r=>r.active)||seed.releases[0];
+const stampEra=()=>{const a=actRel();if(!a)return;["votes","moments","content","events"].forEach(k=>(seed[k]||[]).forEach(x=>{if(!x.release)x.release=a.id}))};
 const ord=n=>({1:"1st",2:"2nd",3:"3rd"}[n]||"");
 const winTpl=(r,show,rank)=>{
   const who=r.member||"NCT DREAM",o=ord(+rank);
@@ -1020,6 +1025,7 @@ function render(){
   $("#pane").innerHTML=head+search+body;if(keep){const x=$("#q");x.focus();x.setSelectionRange(99,99)}
   const on=$("#tabs .gi .on");if(on&&on.scrollIntoView&&innerWidth<900)on.scrollIntoView({inline:"center",block:"nearest"});
 }
+document.addEventListener("change",e=>{if(e.target.id==="cera"){CERA=e.target.value;render()}});
 document.addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value.toLowerCase().trim();render()}});
 const ADD={b:()=>{if(seed.banners.length>=5)return msg("Maksimal 5 slide tambahan. Hapus satu dulu.","bad");bannerForm()},j:()=>fanForm(),a:()=>annForm(),r:()=>relForm(),v:()=>voteForm(),e:()=>eventForm(),c:()=>contentForm(),s:()=>songForm()};
 document.addEventListener("click",async ev=>{
@@ -1065,7 +1071,7 @@ document.addEventListener("click",async ev=>{
     seed.releases.push({id:"boogie-woogie",active:true,type:"group",member:"NCT DREAM",title:"Boogie Woogie",album:"DREAM AFTER DREAM",tagline:"Track, stream, vote and follow every NCT DREAM and member activity.",banner:"assets/hero.jpg",release_at:seed.release_at||"2026-11-09T16:00:00+07:00",mv:{video_id:vid,target_views:st.target_views||10000000},wins:["The Show","Show Champion","M Countdown","Music Bank","Inkigayo","Music Core"].map(x=>({show:x,rank:null,date:""}))});
     seed.votes.forEach(v=>v.release=v.release||"boogie-woogie");seed.moments.forEach(m=>m.release=m.release||"boogie-woogie");seed.content.forEach(c=>c.release=c.release||"boogie-woogie");
     await save("Buat rilisan pertama");return}
-  if(a==="ract"){seed.releases.forEach(r=>r.active=false);seed.releases[i].active=true;await save("Aktifkan rilisan: "+seed.releases[i].title)}
+  if(a==="ract"){stampEra();seed.releases.forEach(r=>r.active=false);seed.releases[i].active=true;await save("Aktifkan rilisan: "+seed.releases[i].title)}
   if(a==="rdel"&&confirm("Hapus rilisan ini?\n"+seed.releases[i].title+"\n(vote/konten yang menempel tetap ada)")){const was=seed.releases[i].active;seed.releases.splice(i,1);if(was&&seed.releases[0])seed.releases[0].active=true;await save("Hapus rilisan")}
   if(t.id==="pup"){const fs=[...$("#pf").files];if(!fs.length)return msg("Pilih foto dulu.","bad");t.disabled=true;let n=0;
     for(const f of fs){const b64=await cropJpeg(f),name=`assets/photos/u-${Date.now()}-${n++}.jpg`;
