@@ -1391,15 +1391,15 @@
     "open": false
    },
    {
-    "id": "haechan-crzy-8414",
-    "title": "HAECHAN | CRZY",
-    "desc": "Promotional activities, events, and behind-the-scenes moments from the CRZY era.",
-    "open": false
-   },
-   {
     "id": "jnjm-wind-up-1563",
     "title": "JNJM | WIND UP",
     "desc": "Behind the scenes footage, filming highlights, and special moments with JENO and JAEMIN from the WIND UP drama.",
+    "open": false
+   },
+   {
+    "id": "haechan-crzy-8414",
+    "title": "HAECHAN | CRZY",
+    "desc": "Promotional activities, events, and behind-the-scenes moments from the CRZY era.",
     "open": false
    },
    {
