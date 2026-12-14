@@ -1433,15 +1433,15 @@
     "open": false
    },
    {
-    "id": "just-do-it",
-    "title": "Just Do It",
-    "desc": "A variety series with JENO and JAEMIN trying new activities and taking on fun challenges together.",
-    "open": false
-   },
-   {
     "id": "chenle-lucid-3221",
     "title": "CHENLE | LUCID",
     "desc": "Behind the scenes footage, promotional activities, and special moments from CHENLE's LUCID era.",
+    "open": false
+   },
+   {
+    "id": "just-do-it",
+    "title": "Just Do It",
+    "desc": "A variety series with JENO and JAEMIN trying new activities and taking on fun challenges together.",
     "open": false
    },
    {
