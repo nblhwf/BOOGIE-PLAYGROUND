@@ -1469,15 +1469,15 @@
     "open": false
    },
    {
-    "id": "jsmr-4640",
-    "title": "JSMR",
-    "desc": "An ASMR series where JENO creates soothing sounds through different objects, activities, and experiences.",
-    "open": false
-   },
-   {
     "id": "dream-x-dream",
     "title": "DREAM x DREAM",
     "desc": "NCT DREAM content series featuring interactions, games, and fun activities among the members.",
+    "open": false
+   },
+   {
+    "id": "jsmr-4640",
+    "title": "JSMR",
+    "desc": "An ASMR series where JENO creates soothing sounds through different objects, activities, and experiences.",
     "open": false
    },
    {
