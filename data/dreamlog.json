@@ -1499,12 +1499,6 @@
     "open": false
    },
    {
-    "id": "nct-life",
-    "title": "NCT LIFE",
-    "desc": "A reality variety series where NCT members travel to different destinations and enjoy fun activities, games, and challenges in each episode.",
-    "open": false
-   },
-   {
     "id": "save-me-save-nct-dream-7268",
     "title": "Save Me: SAVE NCT DREAM",
     "desc": "interactive live escape game series where members complete missions and solve hidden clues, with viewers helping them through real-time votes and comments.",
@@ -1514,6 +1508,12 @@
     "id": "dream-asmr-3271",
     "title": "DREAM ASMR",
     "desc": "A relaxing ASMR series featuring NCT DREAM members as they explore soothing sounds and satisfying experiences.",
+    "open": false
+   },
+   {
+    "id": "nct-life",
+    "title": "NCT LIFE",
+    "desc": "A reality variety series where NCT members travel to different destinations and enjoy fun activities, games, and challenges in each episode.",
     "open": false
    },
    {
