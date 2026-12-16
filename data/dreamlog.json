@@ -1511,15 +1511,15 @@
     "open": false
    },
    {
-    "id": "nct-life",
-    "title": "NCT LIFE",
-    "desc": "A reality variety series where NCT members travel to different destinations and enjoy fun activities, games, and challenges in each episode.",
-    "open": false
-   },
-   {
     "id": "dream-challenge-3985",
     "title": "DREAM Challenge",
     "desc": "A creative challenge series where NCT DREAM members try new projects and bring their unique ideas to life.",
+    "open": false
+   },
+   {
+    "id": "nct-life",
+    "title": "NCT LIFE",
+    "desc": "A reality variety series where NCT members travel to different destinations and enjoy fun activities, games, and challenges in each episode.",
     "open": false
    },
    {
