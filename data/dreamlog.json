@@ -1511,12 +1511,6 @@
     "open": false
    },
    {
-    "id": "dream-asmr-3271",
-    "title": "DREAM ASMR",
-    "desc": "A relaxing ASMR series featuring NCT DREAM members as they explore soothing sounds and satisfying experiences.",
-    "open": false
-   },
-   {
     "id": "dream-challenge-3985",
     "title": "DREAM Challenge",
     "desc": "A creative challenge series where NCT DREAM members try new projects and bring their unique ideas to life.",
@@ -1551,6 +1545,12 @@
     "id": "we-boom-621",
     "title": "We Boom",
     "desc": "Promotional activities, events, and behind-the-scenes moments from the We Boom era",
+    "open": false
+   },
+   {
+    "id": "dream-asmr-3271",
+    "title": "DREAM ASMR",
+    "desc": "A relaxing ASMR series featuring NCT DREAM members as they explore soothing sounds and satisfying experiences.",
     "open": false
    },
    {
