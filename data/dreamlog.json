@@ -1548,6 +1548,12 @@
     "open": false
    },
    {
+    "id": "hot-sauce-1327",
+    "title": "Hot Sauce (맛)",
+    "desc": "",
+    "open": false
+   },
+   {
     "id": "bu-quest-of-nct-dream-912",
     "title": "Bu:QUEST of NCT DREAM",
     "desc": "A fun variety series where NCT DREAM takes on various challenges, missions, and adventures together.",
@@ -1593,12 +1599,6 @@
     "id": "chewing-gum-2431",
     "title": "Chewing Gum",
     "desc": "Promotional activities, events, and behind-the-scenes moments from the Chewing Gum era",
-    "open": false
-   },
-   {
-    "id": "hot-sauce-1327",
-    "title": "Hot Sauce (맛)",
-    "desc": "",
     "open": false
    }
   ],
