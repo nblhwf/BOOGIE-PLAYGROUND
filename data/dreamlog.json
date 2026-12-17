@@ -1487,12 +1487,6 @@
     "open": false
    },
    {
-    "id": "idol-troops-camp-3502",
-    "title": "Idol Troops Camp",
-    "desc": "A variety show where NCT DREAM take part in fun games, skill tests, and teamwork challenges to become variety show experts.",
-    "open": false
-   },
-   {
     "id": "variety",
     "title": "Variety Shows",
     "desc": "A variety show appearance featuring NCT DREAM as guests, taking part in interviews, games, and fun challenges.",
@@ -1509,6 +1503,12 @@
     "id": "hot-sauce-1327",
     "title": "Hot Sauce (맛)",
     "desc": "",
+    "open": false
+   },
+   {
+    "id": "idol-troops-camp-3502",
+    "title": "Idol Troops Camp",
+    "desc": "A variety show where NCT DREAM take part in fun games, skill tests, and teamwork challenges to become variety show experts.",
     "open": false
    },
    {
