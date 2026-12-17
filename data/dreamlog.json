@@ -1524,12 +1524,6 @@
     "open": false
    },
    {
-    "id": "jsmr-4640",
-    "title": "JSMR",
-    "desc": "An ASMR series where JENO creates soothing sounds through different objects, activities, and experiences.",
-    "open": false
-   },
-   {
     "id": "dream-challenge-3985",
     "title": "DREAM Challenge",
     "desc": "A creative challenge series where NCT DREAM members try new projects and bring their unique ideas to life.",
@@ -1557,6 +1551,12 @@
     "id": "dream-asmr-3271",
     "title": "DREAM ASMR",
     "desc": "A relaxing ASMR series featuring NCT DREAM members as they explore soothing sounds and satisfying experiences.",
+    "open": false
+   },
+   {
+    "id": "jsmr-4640",
+    "title": "JSMR",
+    "desc": "An ASMR series where JENO creates soothing sounds through different objects, activities, and experiences.",
     "open": false
    },
    {
