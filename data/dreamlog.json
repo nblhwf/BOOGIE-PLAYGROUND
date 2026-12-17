@@ -1542,6 +1542,12 @@
     "open": false
    },
    {
+    "id": "we-boom-621",
+    "title": "We Boom",
+    "desc": "Promotional activities, events, and behind-the-scenes moments from the We Boom era",
+    "open": false
+   },
+   {
     "id": "we-go-up-825",
     "title": "We Go Up",
     "desc": "Promotional activities, events, and behind-the-scenes moments from the We Go Up era",
@@ -1569,12 +1575,6 @@
     "id": "chewing-gum-2431",
     "title": "Chewing Gum",
     "desc": "Promotional activities, events, and behind-the-scenes moments from the Chewing Gum era",
-    "open": false
-   },
-   {
-    "id": "we-boom-621",
-    "title": "We Boom",
-    "desc": "Promotional activities, events, and behind-the-scenes moments from the We Boom era",
     "open": false
    }
   ],
