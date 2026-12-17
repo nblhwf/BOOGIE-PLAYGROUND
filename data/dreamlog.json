@@ -1536,15 +1536,15 @@
     "open": false
    },
    {
-    "id": "reload-2024",
-    "title": "Reload",
-    "desc": "Promotional activities, events, and behind-the-scenes moments from the Reload era",
-    "open": false
-   },
-   {
     "id": "hot-sauce-1327",
     "title": "Hot Sauce (맛)",
     "desc": "",
+    "open": false
+   },
+   {
+    "id": "reload-2024",
+    "title": "Reload",
+    "desc": "Promotional activities, events, and behind-the-scenes moments from the Reload era",
     "open": false
    },
    {
