@@ -1542,15 +1542,15 @@
     "open": false
    },
    {
-    "id": "dream-specials-4785",
-    "title": "DREAM Specials",
-    "desc": "A collection of NCT DREAM's special projects, collaborations, behind the scenes moments, and promotional content.",
-    "open": false
-   },
-   {
     "id": "we-boom-621",
     "title": "We Boom",
     "desc": "Promotional activities, events, and behind-the-scenes moments from the We Boom era",
+    "open": false
+   },
+   {
+    "id": "dream-specials-4785",
+    "title": "DREAM Specials",
+    "desc": "A collection of NCT DREAM's special projects, collaborations, behind the scenes moments, and promotional content.",
     "open": false
    },
    {
