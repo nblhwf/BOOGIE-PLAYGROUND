@@ -1548,12 +1548,6 @@
     "open": false
    },
    {
-    "id": "dream-specials-4785",
-    "title": "DREAM Specials",
-    "desc": "A collection of NCT DREAM's special projects, collaborations, behind the scenes moments, and promotional content.",
-    "open": false
-   },
-   {
     "id": "bu-quest-of-nct-dream-912",
     "title": "Bu:QUEST of NCT DREAM",
     "desc": "A fun variety series where NCT DREAM takes on various challenges, missions, and adventures together.",
@@ -1569,6 +1563,12 @@
     "id": "we-go-up-825",
     "title": "We Go Up",
     "desc": "Promotional activities, events, and behind-the-scenes moments from the We Go Up era",
+    "open": false
+   },
+   {
+    "id": "dream-specials-4785",
+    "title": "DREAM Specials",
+    "desc": "A collection of NCT DREAM's special projects, collaborations, behind the scenes moments, and promotional content.",
     "open": false
    },
    {
