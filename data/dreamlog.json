@@ -1493,12 +1493,6 @@
     "open": false
    },
    {
-    "id": "boys-mental-training-camp-1034",
-    "title": "Boys Mental Training Camp",
-    "desc": "A reality variety series where NCT DREAM take part in mental training, personality tests, fun games, and heartfelt conversations.",
-    "open": false
-   },
-   {
     "id": "variety",
     "title": "Variety Shows",
     "desc": "A variety show appearance featuring NCT DREAM as guests, taking part in interviews, games, and fun challenges.",
@@ -1515,6 +1509,12 @@
     "id": "hot-sauce-1327",
     "title": "Hot Sauce (맛)",
     "desc": "",
+    "open": false
+   },
+   {
+    "id": "boys-mental-training-camp-1034",
+    "title": "Boys Mental Training Camp",
+    "desc": "A reality variety series where NCT DREAM take part in mental training, personality tests, fun games, and heartfelt conversations.",
     "open": false
    },
    {
