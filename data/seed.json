@@ -1332,11 +1332,11 @@
    "source": "",
    "type": "Guest Appearance",
    "title": "JNJM at SHOW! Music Core in Japan",
-   "all_day": false,
+   "all_day": true,
    "note": "",
    "url": null,
-   "verified_at": "2026-12-18T18:27:52.297Z",
-   "start": "2027-03-14T10:00:00+07:00",
+   "verified_at": "2026-12-18T18:28:05.325Z",
+   "start": "2027-03-14T00:00:00+07:00",
    "members": [
     "Jeno",
     "Jaemin"
