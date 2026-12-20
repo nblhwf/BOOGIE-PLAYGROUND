@@ -2477,6 +2477,16 @@
    "ios": "",
    "play": "my1pick",
    "active": true
+  },
+  {
+   "name": "PODOAL",
+   "ic": "PD",
+   "color": "#2a1a5e",
+   "icon": "assets/vote/podoal.png",
+   "site": "https://podoal.io/en",
+   "ios": "",
+   "play": "PODOAL",
+   "active": true
   }
  ],
  "fan_projects": [],
