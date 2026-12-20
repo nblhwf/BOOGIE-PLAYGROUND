@@ -2533,6 +2533,16 @@
    "ios": "",
    "play": "PODOAL",
    "active": true
+  },
+  {
+   "name": "Queeri",
+   "ic": "Qr",
+   "color": "#2a1a5e",
+   "icon": "assets/vote/queeri.png",
+   "site": "https://www.queeri.id",
+   "ios": "",
+   "play": "Queeri",
+   "active": true
   }
  ],
  "fan_projects": [],
