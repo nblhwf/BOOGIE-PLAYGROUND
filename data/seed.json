@@ -303,7 +303,7 @@
    "guide_url": null,
    "source": "",
    "show": "MKMA 2027",
-   "phase": "Fandora Choice - Group [Male]",
+   "phase": "Pre-Round 1 Group [Male]",
    "apps": [
     "Fandora"
    ],
@@ -311,8 +311,15 @@
    "end_date": "2026-12-07",
    "deadline_at": "2026-12-07T22:00:00+07:00",
    "url": null,
-   "result": null,
-   "verified_at": "2026-11-25T13:27:48.199Z",
+   "result": {
+    "rank": 1,
+    "note": "Congratulations, DREAMzens! We did it! DREAM successfully secured 1st place in the MKMA 2027 Pre-Round 1 Group [Male] with 18,664,354 votes! 🎉🏆",
+    "url": "",
+    "votes": 18664354,
+    "pct": null,
+    "at": "2026-12-20T15:11:47.623Z"
+   },
+   "verified_at": "2026-12-20T15:11:47.623Z",
    "members": [
     "NCT DREAM"
    ]
