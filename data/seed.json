@@ -471,14 +471,15 @@
    "phase": "TOP 10",
    "apps": [
     "Mnet Plus",
-    "Coogoong"
+    "Coogoong",
+    "Whosfan"
    ],
    "start_date": "2026-12-18",
    "end_date": "2026-12-30",
    "deadline_at": "2026-12-30T21:59:00+07:00",
    "url": null,
    "result": null,
-   "verified_at": "2026-12-20T15:35:41.713Z",
+   "verified_at": "2026-12-20T15:38:00.182Z",
    "members": [
     "NCT DREAM"
    ]
