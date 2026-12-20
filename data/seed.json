@@ -2583,6 +2583,16 @@
    "ios": "",
    "play": "Queeri",
    "active": true
+  },
+  {
+   "name": "Whosfan",
+   "ic": "Wf",
+   "color": "#2a1a5e",
+   "icon": "assets/vote/whosfan.png",
+   "site": "",
+   "ios": "",
+   "play": "Whosfan",
+   "active": true
   }
  ],
  "fan_projects": [],
