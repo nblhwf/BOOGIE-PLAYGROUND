@@ -337,8 +337,15 @@
    "end_date": "2026-12-20",
    "deadline_at": "2026-12-20T10:00:00+07:00",
    "url": null,
-   "result": null,
-   "verified_at": "2026-12-20T15:03:43.427Z",
+   "result": {
+    "rank": 2,
+    "note": "Great job, DREAMzens! NCT JNJM secured 2nd place in the SBS  INKIGAYO YEARLY 2026 Hot Stage! Thank you to everyone who took the time to vote and give their best! Let's keep supporting JNJM!👏",
+    "url": "",
+    "votes": null,
+    "pct": null,
+    "at": "2026-12-24T14:47:01.166Z"
+   },
+   "verified_at": "2026-12-24T14:47:01.167Z",
    "members": [
     "Jeno",
     "Jaemin"
