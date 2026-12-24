@@ -140,8 +140,12 @@
    "guide_url": null,
    "result": null,
    "source": "",
-   "verified_at": "2026-11-12T04:30:00+07:00",
-   "release": "boogie-woogie"
+   "verified_at": "2026-12-24T14:52:58.856Z",
+   "deadline_at": null,
+   "members": [
+    "Jeno",
+    "Jaemin"
+   ]
   },
   {
    "slug": "v-1794940599380",
