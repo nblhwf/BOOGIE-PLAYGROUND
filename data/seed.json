@@ -454,8 +454,15 @@
    "end_date": "2026-12-24",
    "deadline_at": "2026-12-24T15:00:00+07:00",
    "url": "https://queeri.onelink.me/4Pi1/bxoeh19x?af_dp=myapp://open&deep_link_value=vote?voteId=46234",
-   "result": null,
-   "verified_at": "2026-12-20T15:22:26.249Z",
+   "result": {
+    "rank": 2,
+    "note": "Great job! JAEMIN secured 2nd place in the HALL OF FAME Idol Of The Year with 59,311 votes! Thank you to everyone who took the time to vote and give their best! Let's keep supporting JAEMIN!👏",
+    "url": "",
+    "votes": 59311,
+    "pct": null,
+    "at": "2026-12-24T15:06:21.183Z"
+   },
+   "verified_at": "2026-12-24T15:06:21.183Z",
    "members": [
     "Renjun",
     "Jaemin"
