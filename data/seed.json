@@ -365,8 +365,15 @@
    "end_date": "2026-12-22",
    "deadline_at": "2026-12-22T21:59:00+07:00",
    "url": null,
-   "result": null,
-   "verified_at": "2026-12-11T07:07:57.536Z",
+   "result": {
+    "rank": 1,
+    "note": "Congratulations!  We did it! Soloist HAECHAN has successfully secured 1st place in the [IMGC] IMBC M GROUND CHOICE 2026 Best Solo with 62,414 votes (59.9%)! 🎉🏆",
+    "url": "",
+    "votes": 62414,
+    "pct": 59.9,
+    "at": "2026-12-24T14:50:53.142Z"
+   },
+   "verified_at": "2026-12-24T14:50:53.142Z",
    "members": [
     "Haechan"
    ]
