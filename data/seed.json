@@ -2775,22 +2775,6 @@
   {
    "label": "See details",
    "active": true,
-   "from": "2026-12-02",
-   "id": "b1796198528608",
-   "title": "IDOL'S TABLE",
-   "text": "JAEMIN and CHENLE appear on Idol's Table, a 12-episode variety show. Watch it now!",
-   "url": "https://www.viu.com/ott/id/id/vod/3526763/IDOLS-TABLE?utm_source=viu_web&utm_medium=vod_share_btn&utm_campaign=d35c2eb2-4936-45d6-9aee-033a68b8e83c&utm_content=link",
-   "to": "",
-   "image": "assets/banners/ad-idol-s-table-1796198861839.jpg",
-   "pos": {
-    "x": 50.8,
-    "y": 34.5,
-    "z": 1
-   }
-  },
-  {
-   "label": "See details",
-   "active": true,
    "from": "2026-12-07",
    "id": "b1796659096204",
    "title": "NCT JNJM Japan 1st Single",
@@ -2808,6 +2792,22 @@
     "x": 36.6,
     "y": 0.1,
     "z": 1.21
+   }
+  },
+  {
+   "label": "See details",
+   "active": true,
+   "from": "2026-12-02",
+   "id": "b1796198528608",
+   "title": "IDOL'S TABLE",
+   "text": "JAEMIN and CHENLE appear on Idol's Table, a 12-episode variety show. Watch it now!",
+   "url": "https://www.viu.com/ott/id/id/vod/3526763/IDOLS-TABLE?utm_source=viu_web&utm_medium=vod_share_btn&utm_campaign=d35c2eb2-4936-45d6-9aee-033a68b8e83c&utm_content=link",
+   "to": "",
+   "image": "assets/banners/ad-idol-s-table-1796198861839.jpg",
+   "pos": {
+    "x": 50.8,
+    "y": 34.5,
+    "z": 1
    }
   }
  ]
